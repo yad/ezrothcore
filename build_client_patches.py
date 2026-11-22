@@ -44,7 +44,8 @@ dans la liste PATCHES plus bas, dans l'ordre d'exécution voulu.
 correspondant pour le serveur.
 Les patchs des sous-modules mod-visible-bags, mod-retail-druid-forms,
 mod-retail-shaman-totems, mod-retail-warlock-pets et mod-retail-pets sont ajoutés
-automatiquement. Les packs de créatures et les animaux partagent le cache --retail-cache.
+automatiquement. Le pack Shirvallah de mod-retail-druid-forms est construit à part,
+à la fin, sur les DBC déjà fusionnés. Les packs partagent le cache --retail-cache.
 """
 from __future__ import annotations
 
@@ -733,6 +734,50 @@ class Builder:
         self.stage_mpq(out, f"{name} · client patch")
         return out
 
+    def _build_shirvallah(self, env: Dict[str, str]) -> None:
+        """Construit le pack indépendant Shirvallah sur les DBC déjà fusionnés."""
+        module = self._module("mod-retail-druid-forms")
+        pack = module / "shirvallah"
+        if not (pack / "pack.json").is_file() or not (pack / "looks.tsv").is_file():
+            raise StormError(
+                "Pack Shirvallah incomplet : pack.json ou looks.tsv introuvable dans "
+                f"{pack}"
+            )
+
+        converter = self._prepare_wide_tool_repo(
+            "tool-retail-creatures", self.converter_dir, ["tools/build_patch.py"],
+        )
+        # Reprendre les versions déjà mises en staging est essentiel : le MPQ final
+        # remplace les DBC entiers, il doit donc conserver les lignes des packs bâtis
+        # avant Shirvallah (formes druidiques, sons et animaux). Sinon, on repart du
+        # dernier MPQ client qui fournit chaque DBC.
+        dbc = self._dbc_directory(
+            "shirvallah",
+            [
+                "CreatureDisplayInfo.dbc",
+                "CreatureModelData.dbc",
+                "ParticleColor.dbc",
+                "CreatureSoundData.dbc",
+                "SoundEntries.dbc",
+                "AnimationData.dbc",
+            ],
+        )
+        out = self.steps_dir / "shirvallah.MPQ"
+        build_work = self.work / "creature-builds" / "shirvallah"
+        if build_work.exists():
+            shutil.rmtree(build_work)
+
+        sql = pack / "data" / "sql" / "db-world" / "mod_retail_druid_forms_shirvallah.sql"
+        sql.parent.mkdir(parents=True, exist_ok=True)
+        self._run_tool(converter / "tools" / "build_patch.py", [
+            "--pack", pack, "--dbc", dbc, "--cache", self.retail_cache,
+            "--work", build_work, "--out", out, "--sql", sql,
+        ], converter, env)
+        if not out.is_file():
+            raise StormError(f"Le builder Shirvallah n'a pas produit {out}")
+        self.stage_mpq(out, "Shirvallah · formes Saberon")
+        log(f"  SQL Shirvallah généré : {sql}")
+
     def _build_retail_pets(self, env: Dict[str, str]) -> None:
         repo = self._prepare_wide_tool_repo(
             "tool-retail-pets", self._module("mod-retail-pets"),
@@ -862,6 +907,13 @@ class Builder:
             self._build_look_sounds(creature_packs, env)
         if "retail-pets" in client_patches:
             self._build_retail_pets(env)
+
+        # Shirvallah partage le module druid, mais possède son propre pack.json,
+        # ses propres blocs d'IDs et ses DBC. Le construire en dernier permet de
+        # partir des tables déjà enrichies par tous les autres packs sélectionnés.
+        if "retail-druid-forms" in client_patches:
+            log("\n=== retail-druid-forms · Shirvallah ===")
+            self._build_shirvallah(env)
 
         if not self.staged:
             raise StormError("Rien à empaqueter.")
