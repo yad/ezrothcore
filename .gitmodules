@@ -1,6 +1,7 @@
 [submodule "modules/mod-aoe-loot"]
 	path = modules/mod-aoe-loot
 	url = https://github.com/azerothcore/mod-aoe-loot.git
+	branch = master
 [submodule "modules/mod-individual-progression"]
 	path = modules/mod-individual-progression
 	url = https://github.com/ZhengPeiRu21/mod-individual-progression.git
@@ -8,6 +9,7 @@
 [submodule "modules/mod-playerbots"]
 	path = modules/mod-playerbots
 	url = https://github.com/mod-playerbots/mod-playerbots.git
+	branch = master
 [submodule "modules/mod-autobalance"]
 	path = modules/mod-autobalance
 	url = https://github.com/azerothcore/mod-autobalance.git
@@ -15,87 +17,116 @@
 [submodule "modules/mod-ah-bot-plus"]
 	path = modules/mod-ah-bot-plus
 	url = https://github.com/NathanHandley/mod-ah-bot-plus.git
+	branch = master
 [submodule "modules/mod-gain-honor-guard"]
 	path = modules/mod-gain-honor-guard
 	url = https://github.com/azerothcore/mod-gain-honor-guard.git
+	branch = master
 [submodule "modules/mod-solo-lfg"]
 	path = modules/mod-solo-lfg
 	url = https://github.com/azerothcore/mod-solo-lfg.git
+	branch = master
 [submodule "modules/mod-TimeIsTime"]
 	path = modules/mod-TimeIsTime
 	url = https://github.com/dunjeon/mod-TimeIsTime.git
+	branch = master
 [submodule "modules/mod-autofishing"]
 	path = modules/mod-autofishing
 	url = https://github.com/Karmiven/mod-autofishing.git
+	branch = main
 [submodule "modules/mod-dungeon-clear"]
 	path = modules/mod-dungeon-clear
 	url = https://github.com/jrad7/mod-dungeon-clear.git
+	branch = master
 [submodule "modules/mod-auto-resurrect"]
 	path = modules/mod-auto-resurrect
 	url = https://github.com/Elmegaard/mod-auto-resurrect.git
+	branch = master
 [submodule "modules/mod-instant-swing"]
 	path = modules/mod-instant-swing
 	url = https://github.com/Stefan2102/mod-instant-swing.git
+	branch = main
 [submodule "modules/mod-forever-periodic-crit"]
 	path = modules/mod-forever-periodic-crit
 	url = https://github.com/buildthehomelab/wow-mod-forever-periodic-crit.git
+	branch = main
 [submodule "modules/mod-forever-racials"]
 	path = modules/mod-forever-racials
 	url = https://github.com/buildthehomelab/wow-mod-forever-racials.git
+	branch = main
 [submodule "modules/mod-forever-shaman"]
 	path = modules/mod-forever-shaman
 	url = https://github.com/buildthehomelab/wow-mod-forever-shaman.git
+	branch = main
 [submodule "modules/mod-forever-druid"]
 	path = modules/mod-forever-druid
 	url = https://github.com/buildthehomelab/wow-mod-forever-druid.git
+	branch = main
 [submodule "modules/mod-forever-rogue"]
 	path = modules/mod-forever-rogue
 	url = https://github.com/buildthehomelab/wow-mod-forever-rogue.git
+	branch = main
 [submodule "modules/mod-forever-paladin"]
 	path = modules/mod-forever-paladin
 	url = https://github.com/buildthehomelab/wow-mod-forever-paladin.git
+	branch = main
 [submodule "modules/mod-forever-hunter"]
 	path = modules/mod-forever-hunter
 	url = https://github.com/buildthehomelab/wow-mod-forever-hunter.git
+	branch = main
 [submodule "modules/mod-mount-scaling"]
 	path = modules/mod-mount-scaling
 	url = https://github.com/buildthehomelab/wow-mod-mount-scaling.git
+	branch = master
 [submodule "modules/mod-questie-bridge"]
 	path = modules/mod-questie-bridge
 	url = https://github.com/Aldori15/mod-questie-bridge.git
+	branch = main
 [submodule "modules/mod-weather"]
 	path = modules/mod-weather
 	url = https://github.com/buildthehomelab/wow-mod-weather.git
+	branch = main
 [submodule "modules/mod-transmog-plus"]
 	path = modules/mod-transmog-plus
 	url = https://github.com/buildthehomelab/wow-mod-transmog-plus
+	branch = main
 [submodule "modules/mod-missing-objectives"]
 	path = modules/mod-missing-objectives
 	url = https://github.com/Trimitor/mod-missing-objectives
+	branch = master
 [submodule "modules/mod-dungeon-quest-npc"]
 	path = modules/mod-dungeon-quest-npc
 	url = https://github.com/Tntdruid/mod-dungeon-quest-npc.git
+	branch = main
 [submodule "modules/mod-visible-bags"]
 	path = modules/mod-visible-bags
 	url = https://github.com/buildthehomelab/wow-mod-visible-bags.git
+	branch = main
 [submodule "modules/mod-retail-druid-forms"]
 	path = modules/mod-retail-druid-forms
 	url = https://github.com/buildthehomelab/wow-mod-retail-druid-forms.git
+	branch = claude/shirvallah-upright
 [submodule "modules/mod-retail-shaman-totems"]
 	path = modules/mod-retail-shaman-totems
 	url = https://github.com/buildthehomelab/wow-mod-retail-shaman-totems.git
+	branch = main
 [submodule "modules/mod-retail-warlock-pets"]
 	path = modules/mod-retail-warlock-pets
 	url = https://github.com/buildthehomelab/wow-mod-retail-warlock-pets.git
+	branch = main
 [submodule "modules/mod-retail-pets"]
 	path = modules/mod-retail-pets
 	url = https://github.com/buildthehomelab/wow-mod-retail-pets.git
+	branch = main
 [submodule "tools/mod-retail-creatures"]
 	path = tools/mod-retail-creatures
 	url = https://github.com/buildthehomelab/wow-mod-retail-creatures.git
+	branch = main
 [submodule "modules/mod-progression-scaling"]
 	path = modules/mod-progression-scaling
 	url = https://github.com/Ildourol/mod-progression-scaling.git
+	branch = main
 [submodule "modules/mod-cities-conflicts"]
 	path = modules/mod-cities-conflicts
 	url = https://github.com/Ildourol/mod-cities-conflicts.git
+	branch = main
