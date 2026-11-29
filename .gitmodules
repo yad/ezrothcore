@@ -4,12 +4,14 @@
 [submodule "modules/mod-individual-progression"]
 	path = modules/mod-individual-progression
 	url = https://github.com/ZhengPeiRu21/mod-individual-progression.git
+	branch = master
 [submodule "modules/mod-playerbots"]
 	path = modules/mod-playerbots
 	url = https://github.com/mod-playerbots/mod-playerbots.git
 [submodule "modules/mod-autobalance"]
 	path = modules/mod-autobalance
 	url = https://github.com/azerothcore/mod-autobalance.git
+	branch = master
 [submodule "modules/mod-ah-bot-plus"]
 	path = modules/mod-ah-bot-plus
 	url = https://github.com/NathanHandley/mod-ah-bot-plus.git
