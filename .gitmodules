@@ -91,3 +91,9 @@
 [submodule "tools/mod-retail-creatures"]
 	path = tools/mod-retail-creatures
 	url = https://github.com/buildthehomelab/wow-mod-retail-creatures.git
+[submodule "modules/mod-progression-scaling"]
+	path = modules/mod-progression-scaling
+	url = https://github.com/Ildourol/mod-progression-scaling.git
+[submodule "modules/mod-cities-conflicts"]
+	path = modules/mod-cities-conflicts
+	url = https://github.com/Ildourol/mod-cities-conflicts.git
