@@ -128,5 +128,5 @@
 	branch = main
 [submodule "modules/mod-cities-conflicts"]
 	path = modules/mod-cities-conflicts
-	url = https://github.com/Ildourol/mod-cities-conflicts.git
+	url = https://github.com/yad/mod-cities-conflicts.git
 	branch = main
