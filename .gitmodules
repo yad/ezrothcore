@@ -34,9 +34,6 @@
 [submodule "modules/mod-instant-swing"]
 	path = modules/mod-instant-swing
 	url = https://github.com/Stefan2102/mod-instant-swing.git
-[submodule "modules/mod-city-siege"]
-	path = modules/mod-city-siege
-	url = https://github.com/DustinHendrickson/mod-city-siege.git
 [submodule "modules/mod-playerbots-city-life"]
 	path = modules/mod-playerbots-city-life
 	url = https://github.com/GScilingo/mod-playerbots-city-life.git
