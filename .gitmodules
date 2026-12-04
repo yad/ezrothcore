@@ -122,7 +122,7 @@
 	path = tools/mod-retail-creatures
 	url = https://github.com/buildthehomelab/wow-mod-retail-creatures.git
 	branch = main
-[submodule "modules/mod-city-bots"]
-	path = modules/mod-city-bots
-	url = https://github.com/yad/mod-city-bots.git
+[submodule "modules/mod-playerbots-city-life"]
+	path = modules/mod-playerbots-city-life
+	url = https://github.com/yad/mod-playerbots-city-life.git
 	branch = main
