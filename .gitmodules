@@ -4,7 +4,7 @@
 	branch = master
 [submodule "modules/mod-individual-progression"]
 	path = modules/mod-individual-progression
-	url = https://github.com/ZhengPeiRu21/mod-individual-progression.git
+	url = https://github.com/yad/mod-individual-progression.git
 	branch = master
 [submodule "modules/mod-playerbots"]
 	path = modules/mod-playerbots
@@ -68,11 +68,11 @@
 	branch = main
 [submodule "modules/mod-forever-paladin"]
 	path = modules/mod-forever-paladin
-	url = https://github.com/buildthehomelab/wow-mod-forever-paladin.git
+	url = https://github.com/yad/wow-mod-forever-paladin.git
 	branch = main
 [submodule "modules/mod-forever-hunter"]
 	path = modules/mod-forever-hunter
-	url = https://github.com/buildthehomelab/wow-mod-forever-hunter.git
+	url = https://github.com/yad/wow-mod-forever-hunter.git
 	branch = main
 [submodule "modules/mod-mount-scaling"]
 	path = modules/mod-mount-scaling
