@@ -57,3 +57,9 @@ sync_fork \
     https://github.com/yad/wow-mod-forever-hunter.git \
     https://github.com/buildthehomelab/wow-mod-forever-hunter.git \
     main
+
+sync_fork \
+    modules/mod-playerbots-city-life \
+    https://github.com/yad/mod-playerbots-city-life.git \
+    https://github.com/GScilingo/mod-playerbots-city-life.git \
+    main
