@@ -1,0 +1,3 @@
+# Rare Scout module
+# Reports exact creature spawn coordinates for rank 2 and rank 4.
+RareScout.Enabled = 1
