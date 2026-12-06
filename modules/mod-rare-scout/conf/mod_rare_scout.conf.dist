@@ -1,0 +1,6 @@
+# Rare Scout module
+# Reports exact creature spawn coordinates for rank 2 and rank 4.
+RareScout.Enabled = 1
+# Additional creature_template entries to track even when their database rank is not rare.
+# This includes event-only rares such as Spirit of the Damned (16379).
+RareScout.ExtraCreatureEntries = 16379

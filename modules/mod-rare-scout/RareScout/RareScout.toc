@@ -1,0 +1,9 @@
+## Interface: 30300
+## Title: RareScout
+## Notes: Server-provided rare spawn pins on the minimap and world map.
+## Author: Custom
+## Version: 0.4.0
+## RequiredDeps: Questie-335
+## SavedVariables: RareScoutDB
+
+Core.lua

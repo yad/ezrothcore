@@ -35,8 +35,8 @@
 !/modules/mod-level-bag-reward
 !/modules/mod-loot-beam
 !/modules/mod-player-boost
+!/modules/mod-rare-scout
 !/modules/mod-spell-autotarget
-
 /*.override.yml
 /*.override.yaml
 
