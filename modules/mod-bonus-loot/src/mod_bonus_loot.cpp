@@ -146,9 +146,27 @@ namespace
             && (proto->Class == ITEM_CLASS_WEAPON || proto->Class == ITEM_CLASS_ARMOR);
     }
 
-    std::vector<Player*> GetRecipients(Player* looter)
+    std::vector<Player*> GetRecipients(Player* looter, Roll* roll = nullptr)
     {
         std::vector<Player*> recipients;
+        if (roll)
+        {
+            // The vote map includes all participants, regardless of whether they passed or lost.
+            for (Roll::PlayerVote::const_iterator itr = roll->playerVote.begin(); itr != roll->playerVote.end(); ++itr)
+            {
+                Player* member = ObjectAccessor::FindPlayer(itr->first);
+                if (!member || !member->IsInWorld() || member->GetMap() != looter->GetMap())
+                    continue;
+
+                if (BonusLootConfig::ExcludeBots && IsPlayerBot(member))
+                    continue;
+
+                recipients.push_back(member);
+            }
+
+            return recipients;
+        }
+
         Group* group = looter->GetGroup();
         if (!group)
         {
@@ -235,7 +253,8 @@ namespace
         return nullptr;
     }
 
-    uint32 SelectBonusItem(Player* player, LootStore const* lootStore, uint32 lootId, uint32 quality)
+    uint32 SelectBonusItem(Player* player, LootStore const* lootStore, uint32 lootId, uint32 quality,
+        uint32 excludedItemId)
     {
         std::vector<LootStoreItem const*> possibleItems;
         lootStore->CollectPossibleItems(lootId, possibleItems);
@@ -244,6 +263,9 @@ namespace
         std::vector<uint32> fallbackCandidates;
         for (LootStoreItem const* lootItem : possibleItems)
         {
+            if (lootItem->itemid == excludedItemId)
+                continue;
+
             ItemTemplate const* proto = sObjectMgr->GetItemTemplate(lootItem->itemid);
             if (!proto || proto->Quality != quality || proto->RequiredLevel > player->GetLevel()
                 || !(IsUsefulArmor(proto, player) || IsUsefulWeapon(proto, player)))
@@ -262,7 +284,7 @@ namespace
         return candidates[urand(0, static_cast<uint32>(candidates.size() - 1))];
     }
 
-    void ProcessBonus(Player* looter, Item* item, ObjectGuid lootGuid)
+    void ProcessBonus(Player* looter, Item* item, ObjectGuid lootGuid, Roll* roll = nullptr)
     {
         if (!BonusLootConfig::Enable || !looter)
             return;
@@ -276,9 +298,9 @@ namespace
         if (!lootStore || !lootId)
             return;
 
-        for (Player* recipient : GetRecipients(looter))
+        for (Player* recipient : GetRecipients(looter, roll))
         {
-            uint32 itemId = SelectBonusItem(recipient, lootStore, lootId, triggerProto->Quality);
+            uint32 itemId = SelectBonusItem(recipient, lootStore, lootId, triggerProto->Quality, triggerProto->ItemId);
             if (itemId)
                 GiveBonus(recipient, itemId);
             else if (BonusLootConfig::Announce)
@@ -319,7 +341,7 @@ public:
         RollVote /*voteType*/, Roll* roll) override
     {
         if (roll && roll->getLoot())
-            ProcessBonus(player, item, roll->getLoot()->sourceWorldObjectGUID);
+            ProcessBonus(player, item, roll->getLoot()->sourceWorldObjectGUID, roll);
     }
 };
 
