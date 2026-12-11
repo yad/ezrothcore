@@ -1,0 +1,37 @@
+# Diablo Elites module.
+# Enable the feature. Elite selection and all settings are loaded at server startup.
+DiabloElites.Enable = 0
+
+# Minimum number of static spawns of the same creature entry in the same map and zone.
+# Range: 2-100000
+# Default: 10
+DiabloElites.MinPoolSize = 10
+
+# Each eligible spawn has a 1-in-N chance to become elite at startup.
+# Range: 1-10000
+# Default: 20
+DiabloElites.RatioDenominator = 20
+
+# Elite multipliers. Health is applied after creature stats are selected, including on respawn.
+# Range: 1-100
+# Default: 5.0
+DiabloElites.HealthMultiplier = 5.0
+# Range: 1-100
+# Default: 3.0
+DiabloElites.DamageMultiplier = 3.0
+# Range: 1-5
+# Default: 2.0
+DiabloElites.SizeMultiplier = 2.0
+# Range: 1-100
+# Default: 5.0
+DiabloElites.ExperienceMultiplier = 5.0
+
+# Normal creature loot only. The quantity multiplier leaves quest items unchanged.
+# Extra stacks are prioritized epic, then rare, then all other qualities and respect the 18-slot client limit.
+# Rare and epic item chances are multiplied by this value (capped at 100%).
+# Range: 1-18
+# Default: 5
+DiabloElites.LootQuantityMultiplier = 5
+# Range: 1-100
+# Default: 5.0
+DiabloElites.RareEpicChanceMultiplier = 5.0
