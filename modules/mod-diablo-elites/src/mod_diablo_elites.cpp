@@ -17,6 +17,7 @@
 
 #include "AllCreatureScript.h"
 #include "CellImpl.h"
+#include "Chat.h"
 #include "Config.h"
 #include "Creature.h"
 #include "CreatureData.h"
@@ -35,11 +36,13 @@
 #include "Random.h"
 #include "TemporarySummon.h"
 #include "UnitScript.h"
+#include "WorldPacket.h"
 #include "WorldScript.h"
 
 #include <algorithm>
 #include <array>
 #include <atomic>
+#include <charconv>
 #include <chrono>
 #include <cmath>
 #include <cstddef>
@@ -48,6 +51,8 @@
 #include <map>
 #include <mutex>
 #include <set>
+#include <string>
+#include <string_view>
 #include <tuple>
 #include <utility>
 #include <vector>
@@ -88,6 +93,8 @@ struct DiabloElitesConfig
 
 using SpawnEntry = std::pair<ObjectGuid::LowType, uint32>;
 using SpawnPoolKey = std::tuple<uint16, uint32, uint32>;
+
+constexpr std::string_view AddonQueryPrefix = "DEUI\tQUERY~1~";
 
 // Adapted from Old-Man-Warcraft/mod-mythic-enhanced by silviu20092; see the module README for the MIT notice.
 enum class EliteAffix : uint8
@@ -260,6 +267,51 @@ bool HasAffix(Creature const* creature, EliteAffix affix)
     auto itr = EliteAffixes.find({creature->GetSpawnId(), creature->GetEntry()});
     return itr != EliteAffixes.end()
         && std::find(itr->second.begin(), itr->second.end(), affix) != itr->second.end();
+}
+
+bool ParseAddonQuery(std::string const& message, uint32& requestId)
+{
+    std::string_view const messageView(message);
+    if (!messageView.starts_with(AddonQueryPrefix))
+        return false;
+
+    std::string_view const requestView = messageView.substr(AddonQueryPrefix.size());
+    auto const result = std::from_chars(requestView.data(), requestView.data() + requestView.size(), requestId);
+    return result.ec == std::errc{} && result.ptr == requestView.data() + requestView.size()
+        && requestId > 0 && requestId <= 999999;
+}
+
+void AppendAddonAffixCode(std::string& codes, char code)
+{
+    if (!codes.empty())
+        codes += ',';
+
+    codes += code;
+}
+
+std::string GetAddonAffixCodes(Creature const* creature)
+{
+    std::string codes;
+    CreatureStatAffix const statAffix = GetCreatureStatAffix(creature);
+    if (statAffix == CreatureStatAffix::Fortified)
+        AppendAddonAffixCode(codes, 'F');
+    else if (statAffix == CreatureStatAffix::Tyrannical)
+        AppendAddonAffixCode(codes, 'T');
+
+    if (HasAffix(creature, EliteAffix::MultipleEnemies))
+        AppendAddonAffixCode(codes, 'M');
+    if (HasAffix(creature, EliteAffix::Enrage))
+        AppendAddonAffixCode(codes, 'E');
+    if (HasAffix(creature, EliteAffix::EntanglingRoots))
+        AppendAddonAffixCode(codes, 'R');
+    if (HasAffix(creature, EliteAffix::Sanguine))
+        AppendAddonAffixCode(codes, 'S');
+    if (HasAffix(creature, EliteAffix::Bursting))
+        AppendAddonAffixCode(codes, 'B');
+    if (HasAffix(creature, EliteAffix::Bolstering))
+        AppendAddonAffixCode(codes, 'O');
+
+    return codes;
 }
 
 uint32 MultiplyAndClamp(uint32 value, float multiplier)
@@ -620,6 +672,27 @@ void TryCreateEliteClone(Creature* creature)
     clone->SetFullHealth();
 }
 
+void SendAddonTargetState(Player* player, uint32 requestId)
+{
+    Unit* selectedUnit = player->GetSelectedUnit();
+    Creature* creature = selectedUnit ? selectedUnit->ToCreature() : nullptr;
+    bool const isElite = IsElite(creature);
+    std::string affixCodes = isElite ? GetAddonAffixCodes(creature) : std::string{};
+
+    std::string message = "DEUI\t";
+    message += isElite ? "STATE~1~" : "NONE~1~";
+    message += std::to_string(requestId);
+    if (isElite)
+    {
+        message += '~';
+        message += affixCodes;
+    }
+
+    WorldPacket packet;
+    ChatHandler::BuildChatPacket(packet, CHAT_MSG_WHISPER, LANG_ADDON, player, player, message);
+    player->SendDirectMessage(&packet);
+}
+
 void ClearCreatureAffixState(Creature* creature)
 {
     if (!creature)
@@ -830,7 +903,22 @@ class DiabloElitesPlayerScript final : public PlayerScript
 public:
     DiabloElitesPlayerScript()
         : PlayerScript("DiabloElitesPlayerScript",
-            {PLAYERHOOK_ON_GIVE_EXP, PLAYERHOOK_ON_UPDATE, PLAYERHOOK_ON_LOGOUT}) { }
+            {PLAYERHOOK_CAN_PLAYER_USE_PRIVATE_CHAT, PLAYERHOOK_ON_GIVE_EXP, PLAYERHOOK_ON_UPDATE,
+                PLAYERHOOK_ON_LOGOUT}) { }
+
+    bool OnPlayerCanUseChat(Player* player, uint32 type, uint32 language, std::string& message,
+        Player* receiver) override
+    {
+        if (language != LANG_ADDON || !std::string_view(message).starts_with("DEUI\t"))
+            return true;
+
+        uint32 requestId = 0;
+        if (!player || receiver != player || type != CHAT_MSG_WHISPER || !ParseAddonQuery(message, requestId))
+            return false;
+
+        SendAddonTargetState(player, requestId);
+        return false;
+    }
 
     void OnPlayerGiveXP(Player* /*player*/, uint32& amount, Unit* victim, uint8 xpSource) override
     {

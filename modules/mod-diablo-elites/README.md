@@ -26,6 +26,16 @@ remain fixed until the next server restart. Runtime state is in memory only, and
 The module is enabled by default. Set `DiabloElites.Enable = 0` in its configuration file to disable it. Restart the
 server to apply configuration changes.
 
+## Client addon
+
+The optional `addon/DiabloElitesUI` folder contains a standalone WoW 3.3.5a addon. Copy `DiabloElitesUI` into the
+client's `Interface/AddOns` directory. When the target is a server-selected elite, it shows the built-in elite target
+frame tinted red and a subtitle listing its affixes. Use `/deui style retail` or `/deui style forever` to switch its
+visual style; `/deui off` and `/deui on` toggle it.
+
+The addon gets affixes from the server module and uses the client's built-in UI texture. DragonUI's retail and WoW
+Forever styles were visual inspiration; no DragonUI code or artwork is included.
+
 ## Third-party attribution
 
 The affix mechanics are adapted from
