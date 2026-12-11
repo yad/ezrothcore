@@ -3,6 +3,7 @@
 
 # Whitespace rules
 # strict (no trailing, no tabs)
+modules/mod-diablo-elites/addon/DiabloElitesUI/Textures/*.tga binary
 *.cpp    whitespace=trailing-space,space-before-tab,tab-in-indent,cr-at-eol
 *.h      whitespace=trailing-space,space-before-tab,tab-in-indent,cr-at-eol
 

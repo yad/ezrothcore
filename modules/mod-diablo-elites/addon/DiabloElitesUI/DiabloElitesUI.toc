@@ -1,6 +1,6 @@
 ## Interface: 30300
-## Title: Diablo Elites - Dragon Portrait
-## Notes: Red dragon target frame and affix title for Diablo Elites.
+## Title: Diablo Elites - Red-Copper Frames
+## Notes: Red-copper elite portrait frame, icon, and affix title for Diablo Elites.
 ## Author: AzerothCore module
 ## Version: 1.0.0
 ## SavedVariables: DiabloElitesUIDB

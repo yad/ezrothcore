@@ -23,12 +23,10 @@
 #include "CreatureData.h"
 #include "GlobalScript.h"
 #include "GridNotifiers.h"
-#include "Group.h"
 #include "ItemTemplate.h"
 #include "LootMgr.h"
 #include "Log.h"
 #include "MapMgr.h"
-#include "MiscScript.h"
 #include "ObjectAccessor.h"
 #include "ObjectMgr.h"
 #include "Player.h"
@@ -66,7 +64,6 @@ struct DiabloElitesConfig
     uint32 RatioDenominator = 20;
     float SizeMultiplier = 2.0f;
     float ExperienceMultiplier = 5.0f;
-    uint32 LootQuantityMultiplier = 5;
     float RareEpicChanceMultiplier = 5.0f;
     bool AffixesEnabled = true;
     uint32 AffixesPerElite = 1;
@@ -176,7 +173,6 @@ void LoadConfig()
     Config.RatioDenominator = ReadBoundedOption<uint32>("DiabloElites.RatioDenominator", 20, 1, 10000);
     Config.SizeMultiplier = ReadBoundedOption<float>("DiabloElites.SizeMultiplier", 2.0f, 1.0f, 5.0f);
     Config.ExperienceMultiplier = ReadBoundedOption<float>("DiabloElites.ExperienceMultiplier", 5.0f, 1.0f, 100.0f);
-    Config.LootQuantityMultiplier = ReadBoundedOption<uint32>("DiabloElites.LootQuantityMultiplier", 5, 1, 18);
     Config.RareEpicChanceMultiplier = ReadBoundedOption<float>("DiabloElites.RareEpicChanceMultiplier", 5.0f, 1.0f, 100.0f);
     Config.AffixesEnabled = sConfigMgr->GetOption<bool>("DiabloElites.Affixes.Enable", true);
     Config.AffixesPerElite = ReadBoundedOption<uint32>("DiabloElites.Affixes.PerElite", 1, 1, 6);
@@ -758,38 +754,6 @@ void BuildEliteSpawnList()
         EliteSpawnEntries.size(), eligibleSpawns, EliteAffixes.size() * Config.AffixesPerElite);
 }
 
-bool CanBeLootedByAnyGroupMember(LootItem const& item, Loot const& loot, Player* lootOwner)
-{
-    if (Group* group = lootOwner->GetGroup())
-    {
-        for (GroupReference* itr = group->GetFirstMember(); itr != nullptr; itr = itr->next())
-            if (Player* member = itr->GetSource())
-                if (item.AllowedForPlayer(member, loot.sourceWorldObjectGUID))
-                    return true;
-
-        return false;
-    }
-
-    return item.AllowedForPlayer(lootOwner, loot.sourceWorldObjectGUID);
-}
-
-uint32 GetLootPriority(ItemTemplate const* itemTemplate)
-{
-    if (itemTemplate->Quality == ITEM_QUALITY_EPIC)
-        return 2;
-
-    if (itemTemplate->Quality == ITEM_QUALITY_RARE)
-        return 1;
-
-    return 0;
-}
-
-struct ExtraLootStack
-{
-    uint32 Priority;
-    LootItem Item;
-};
-
 class DiabloElitesWorldScript final : public WorldScript
 {
 public:
@@ -964,77 +928,14 @@ public:
             return true;
 
         ItemTemplate const* itemTemplate = sObjectMgr->GetItemTemplate(lootItem->itemid);
-        if (itemTemplate && (itemTemplate->Quality == ITEM_QUALITY_RARE || itemTemplate->Quality == ITEM_QUALITY_EPIC))
+        if (itemTemplate && (itemTemplate->Quality == ITEM_QUALITY_UNCOMMON
+            || itemTemplate->Quality == ITEM_QUALITY_RARE || itemTemplate->Quality == ITEM_QUALITY_EPIC))
             chance = std::min(chance * Config.RareEpicChanceMultiplier, 100.0f);
 
         return true;
     }
 };
 
-class DiabloElitesLootQuantityScript final : public MiscScript
-{
-public:
-    DiabloElitesLootQuantityScript()
-        : MiscScript("DiabloElitesLootQuantityScript", {MISCHOOK_ON_AFTER_LOOT_TEMPLATE_PROCESS}) { }
-
-    void OnAfterLootTemplateProcess(Loot* loot, LootTemplate const* /*lootTemplate*/, LootStore const& store,
-        Player* lootOwner, bool /*personal*/, bool /*noEmptyError*/, uint16 /*lootMode*/) override
-    {
-        if (!Config.Enabled || &store != &LootTemplates_Creature || !loot || !lootOwner || !loot->sourceWorldObjectGUID
-            || Config.LootQuantityMultiplier <= 1)
-            return;
-
-        Creature* creature = ObjectAccessor::GetCreature(*lootOwner, loot->sourceWorldObjectGUID);
-        if (!IsElite(creature))
-            return;
-
-        std::vector<ExtraLootStack> extraStacks;
-        for (LootItem& item : loot->items)
-        {
-            ItemTemplate const* itemTemplate = sObjectMgr->GetItemTemplate(item.itemid);
-            if (!itemTemplate || !item.count)
-                continue;
-
-            uint64 desiredCount = uint64(item.count) * Config.LootQuantityMultiplier;
-            uint32 maxStackSize = itemTemplate->GetMaxStackSize();
-            uint32 firstStackCount = static_cast<uint32>(std::min<uint64>(desiredCount, maxStackSize));
-            uint64 remainingCount = desiredCount - firstStackCount;
-            item.count = firstStackCount;
-
-            while (remainingCount && loot->items.size() + extraStacks.size() < MAX_NR_LOOT_ITEMS)
-            {
-                LootItem extraItem = item;
-                extraItem.count = static_cast<uint32>(std::min<uint64>(remainingCount, maxStackSize));
-                extraStacks.push_back({GetLootPriority(itemTemplate), std::move(extraItem)});
-                remainingCount -= extraStacks.back().Item.count;
-            }
-
-            if (remainingCount)
-                LOG_WARN("module", "[mod-diablo-elites] Loot slot limit prevented full quantity bonus for elite spawn {}.",
-                    creature->GetSpawnId());
-        }
-
-        std::stable_sort(extraStacks.begin(), extraStacks.end(), [](ExtraLootStack const& left, ExtraLootStack const& right)
-        {
-            return left.Priority > right.Priority;
-        });
-
-        for (ExtraLootStack& extraStack : extraStacks)
-        {
-            extraStack.Item.itemIndex = uint32(loot->items.size());
-            loot->items.push_back(std::move(extraStack.Item));
-
-            LootItem const& addedItem = loot->items.back();
-            ItemTemplate const* itemTemplate = sObjectMgr->GetItemTemplate(addedItem.itemid);
-            if (!itemTemplate || addedItem.needs_quest || !addedItem.conditions.empty()
-                || itemTemplate->HasFlag(ITEM_FLAG_MULTI_DROP))
-                continue;
-
-            if (CanBeLootedByAnyGroupMember(addedItem, *loot, lootOwner))
-                ++loot->unlootedCount;
-        }
-    }
-};
 }
 
 void AddSC_diablo_elites()
@@ -1044,5 +945,4 @@ void AddSC_diablo_elites()
     new DiabloElitesUnitScript();
     new DiabloElitesPlayerScript();
     new DiabloElitesLootChanceScript();
-    new DiabloElitesLootQuantityScript();
 }

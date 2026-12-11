@@ -11,9 +11,9 @@ Only spawns selected as elites by the pool-size and ratio roll receive affixes. 
 previous custom health/damage multipliers: Fortified affects selected non-boss elites, while Tyrannical affects selected
 bosses. Defaults are +400% health and +200% damage (equivalent to the former ×5 and ×3). Random affixes are not
 assigned to boss templates and are suppressed at runtime for dungeon bosses as well. Selected elites additionally
-receive the configured size and XP multipliers. Their normal creature loot favors epic and rare items by multiplying
-their drop chances and increasing quantities. Extra item stacks are ordered epic first and rare second, and are limited
-by the WotLK client's 18-slot loot window. Quest loot, skinning, and pickpocket loot are not multiplied.
+receive the configured size and XP multipliers. Their normal creature loot favors green (uncommon), rare, and epic items
+by increasing their drop chances, while item stack counts remain unchanged. Quest loot, skinning, and pickpocket loot
+are unaffected.
 
 Each eligible non-boss elite is assigned a random, non-repeating affix set at startup. By default, it gets one of
 Multiple Enemies, Enrage, Entangling Roots, Sanguine, Bursting, or Bolstering. Multiple Enemies creates one copy by
@@ -28,13 +28,16 @@ server to apply configuration changes.
 
 ## Client addon
 
-The optional `addon/DiabloElitesUI` folder contains a standalone WoW 3.3.5a addon. Copy `DiabloElitesUI` into the
-client's `Interface/AddOns` directory. When the target is a server-selected elite, it shows the built-in elite target
-frame tinted red and a subtitle listing its affixes. Use `/deui style retail` or `/deui style forever` to switch its
-visual style; `/deui off` and `/deui on` toggle it.
+The optional `addon/DiabloElitesUI` folder contains a WoW 3.3.5a addon. Copy `DiabloElitesUI` into the
+client's `Interface/AddOns` directory. When the target is a server-selected elite, it shows a red-copper portrait
+frame and an elite icon before the health bar, plus a subtitle listing its affixes. Use `/deui style retail` or
+`/deui style forever` to switch between the two included frame styles; `/deui off` and `/deui on` toggle it.
 
-The addon gets affixes from the server module and uses the client's built-in UI texture. DragonUI's retail and WoW
-Forever styles were visual inspiration; no DragonUI code or artwork is included.
+The addon gets affixes from the server module. Its red-copper TGA frames are cropped and recolored:
+Retail uses the elite cell from the RetailUI-derived `UnitFrames/uiunitframeboss2x.blp` sheet, while Forever uses the
+standard-gold cell from WoW Forever's `Forever/uiunitframeboss2x.tga` sheet. The red-copper elite icon is copied from
+DragonUI's `Textures/Nameplates/elite-icon.tga` and recolored. The addon packages only the
+derived TGA assets; no DragonUI installation or code is required.
 
 ## Third-party attribution
 

@@ -20,12 +20,8 @@ DiabloElites.SizeMultiplier = 2.0
 # Default: 5.0
 DiabloElites.ExperienceMultiplier = 5.0
 
-# Normal creature loot only. The quantity multiplier leaves quest items unchanged.
-# Extra stacks are prioritized epic, then rare, then all other qualities and respect the 18-slot client limit.
-# Rare and epic item chances are multiplied by this value (capped at 100%).
-# Range: 1-18
-# Default: 5
-DiabloElites.LootQuantityMultiplier = 5
+# Normal creature loot only. Green (uncommon), rare, and epic drop chances are multiplied by this value, capped at 100%.
+# Item stack counts are unchanged; quest loot, skinning, and pickpocket loot are unaffected.
 # Range: 1-100
 # Default: 5.0
 DiabloElites.RareEpicChanceMultiplier = 5.0
