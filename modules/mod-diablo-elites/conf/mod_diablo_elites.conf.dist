@@ -1,6 +1,6 @@
 # Diablo Elites module.
-# Enable the feature. Elite selection and all settings are loaded at server startup.
-DiabloElites.Enable = 0
+# Enable the feature. Set to 0 to disable. Settings are loaded at server startup.
+DiabloElites.Enable = 1
 
 # Minimum number of static spawns of the same creature entry in the same map and zone.
 # Range: 2-100000
@@ -12,13 +12,7 @@ DiabloElites.MinPoolSize = 10
 # Default: 20
 DiabloElites.RatioDenominator = 20
 
-# Elite multipliers. Health is applied after creature stats are selected, including on respawn.
-# Range: 1-100
-# Default: 5.0
-DiabloElites.HealthMultiplier = 5.0
-# Range: 1-100
-# Default: 3.0
-DiabloElites.DamageMultiplier = 3.0
+# Size and XP multipliers for selected elites.
 # Range: 1-5
 # Default: 2.0
 DiabloElites.SizeMultiplier = 2.0
@@ -35,3 +29,87 @@ DiabloElites.LootQuantityMultiplier = 5
 # Range: 1-100
 # Default: 5.0
 DiabloElites.RareEpicChanceMultiplier = 5.0
+
+# Fortified/Tyrannical apply only to spawns selected as elites by MinPoolSize and RatioDenominator.
+# Fortified affects non-boss elites; Tyrannical affects bosses.
+# The defaults preserve the former elite multipliers: +400% health is x5, +200% damage is x3.
+# Random affixes are not assigned to boss templates and are suppressed for dungeon bosses at runtime.
+# Out-of-range values are logged and replaced with the option's default.
+# Range: 0-1000
+# Default: 400.0
+DiabloElites.Affixes.FortifiedHealthPct = 400.0
+# Range: 0-1000
+# Default: 200.0
+DiabloElites.Affixes.FortifiedDamagePct = 200.0
+# Range: 0-1000
+# Default: 400.0
+DiabloElites.Affixes.TyrannicalHealthPct = 400.0
+# Range: 0-1000
+# Default: 200.0
+DiabloElites.Affixes.TyrannicalDamagePct = 200.0
+
+# Enable stat and random affixes on selected elite spawns.
+# Random affixes are excluded from bosses; selected bosses may still receive Tyrannical.
+# Out-of-range values are logged and replaced with the option's default.
+DiabloElites.Affixes.Enable = 1
+# Number of different affixes assigned to each elite.
+# Range: 1-6
+# Default: 1
+DiabloElites.Affixes.PerElite = 1
+# Multiple Enemies: chance for an affixed elite to spawn one extra copy.
+# Copies receive no affixes, loot, or kill rewards.
+# Range: 0-100
+# Default: 100.0
+DiabloElites.Affixes.MultipleEnemiesChance = 100.0
+
+# Enrage: chance checked at the configured interval while the elite fights a player.
+# Range: 0-100
+# Default: 6.5
+DiabloElites.Affixes.EnrageChance = 6.5
+# Range: 1000-60000
+# Default: 2000
+DiabloElites.Affixes.EnrageIntervalMs = 2000
+
+# Entangling Roots: chance checked at the configured interval while the elite fights a player.
+# Range: 0-100
+# Default: 15.33
+DiabloElites.Affixes.RootsChance = 15.33
+# Range: 1000-60000
+# Default: 10000
+DiabloElites.Affixes.RootsIntervalMs = 10000
+
+# Sanguine: a slain elite leaves a pool that damages players and heals nearby selected elites by this percentage.
+# Range: 0-100
+# Default: 6.0
+DiabloElites.Affixes.SanguineEffectPct = 6.0
+# Range: 1000-120000
+# Default: 12000
+DiabloElites.Affixes.SanguineDurationMs = 12000
+# Range: 0.1-100
+# Default: 4.0
+DiabloElites.Affixes.SanguineRadius = 4.0
+
+# Bursting: a slain elite applies a stacking damage effect to players within the radius.
+# Range: 0-100
+# Default: 2.5
+DiabloElites.Affixes.BurstingDamagePct = 2.5
+# Range: 1000-120000
+# Default: 5000
+DiabloElites.Affixes.BurstingDurationMs = 5000
+# Range: 1-10
+# Default: 6
+DiabloElites.Affixes.BurstingMaxStacks = 6
+# Range: 1-200
+# Default: 40.0
+DiabloElites.Affixes.BurstingRadius = 40.0
+
+# Bolstering: a slain elite empowers nearby selected normal-rank elites.
+# Range: 0-100
+# Default: 20.0
+DiabloElites.Affixes.BolsteringHealthPct = 20.0
+# Range: 0-100
+# Default: 20.0
+DiabloElites.Affixes.BolsteringDamagePct = 20.0
+# Range: 1-100
+# Default: 20.0
+DiabloElites.Affixes.BolsteringRadius = 20.0

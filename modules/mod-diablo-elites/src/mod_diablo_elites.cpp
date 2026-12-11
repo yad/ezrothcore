@@ -16,10 +16,12 @@
  */
 
 #include "AllCreatureScript.h"
+#include "CellImpl.h"
 #include "Config.h"
 #include "Creature.h"
 #include "CreatureData.h"
 #include "GlobalScript.h"
+#include "GridNotifiers.h"
 #include "Group.h"
 #include "ItemTemplate.h"
 #include "LootMgr.h"
@@ -31,15 +33,20 @@
 #include "Player.h"
 #include "PlayerScript.h"
 #include "Random.h"
+#include "TemporarySummon.h"
 #include "UnitScript.h"
 #include "WorldScript.h"
 
 #include <algorithm>
 #include <array>
+#include <atomic>
+#include <chrono>
 #include <cmath>
 #include <cstddef>
+#include <list>
 #include <limits>
 #include <map>
+#include <mutex>
 #include <set>
 #include <tuple>
 #include <utility>
@@ -52,19 +59,96 @@ struct DiabloElitesConfig
     bool Enabled = false;
     uint32 MinPoolSize = 10;
     uint32 RatioDenominator = 20;
-    float HealthMultiplier = 5.0f;
-    float DamageMultiplier = 3.0f;
     float SizeMultiplier = 2.0f;
     float ExperienceMultiplier = 5.0f;
     uint32 LootQuantityMultiplier = 5;
     float RareEpicChanceMultiplier = 5.0f;
+    bool AffixesEnabled = true;
+    uint32 AffixesPerElite = 1;
+    float FortifiedHealthPct = 400.0f;
+    float FortifiedDamagePct = 200.0f;
+    float TyrannicalHealthPct = 400.0f;
+    float TyrannicalDamagePct = 200.0f;
+    float MultipleEnemiesChance = 100.0f;
+    float EnrageChance = 6.5f;
+    uint32 EnrageIntervalMs = 2000;
+    float RootsChance = 15.33f;
+    uint32 RootsIntervalMs = 10000;
+    float SanguineEffectPct = 6.0f;
+    uint32 SanguineDurationMs = 12000;
+    float SanguineRadius = 4.0f;
+    float BurstingDamagePct = 2.5f;
+    uint32 BurstingDurationMs = 5000;
+    uint32 BurstingMaxStacks = 6;
+    float BurstingRadius = 40.0f;
+    float BolsteringHealthPct = 20.0f;
+    float BolsteringDamagePct = 20.0f;
+    float BolsteringRadius = 20.0f;
 };
 
 using SpawnEntry = std::pair<ObjectGuid::LowType, uint32>;
 using SpawnPoolKey = std::tuple<uint16, uint32, uint32>;
 
+// Adapted from Old-Man-Warcraft/mod-mythic-enhanced by silviu20092; see the module README for the MIT notice.
+enum class EliteAffix : uint8
+{
+    MultipleEnemies,
+    Enrage,
+    EntanglingRoots,
+    Sanguine,
+    Bursting,
+    Bolstering
+};
+
+enum class CreatureStatAffix : uint8
+{
+    None,
+    Fortified,
+    Tyrannical
+};
+
+struct CreatureAffixTimers
+{
+    uint32 Enrage = 0;
+    uint32 Roots = 0;
+};
+
+struct SanguinePool
+{
+    uint32 MapId = 0;
+    uint32 InstanceId = 0;
+    float X = 0.0f;
+    float Y = 0.0f;
+    std::chrono::steady_clock::time_point ExpiresAt;
+};
+
+struct BurstingPlayerState
+{
+    uint8 Stacks = 0;
+    uint32 TickTimer = 0;
+    uint32 MapId = 0;
+    uint32 InstanceId = 0;
+    std::chrono::steady_clock::time_point ExpiresAt;
+};
+
+struct BolsteringCreatureState
+{
+    uint32 BaseHealth = 0;
+    uint32 Stacks = 0;
+};
+
 DiabloElitesConfig Config;
 std::set<SpawnEntry> EliteSpawnEntries;
+std::map<SpawnEntry, std::vector<EliteAffix>> EliteAffixes;
+std::mutex RuntimeStateMutex;
+std::map<uint64, CreatureAffixTimers> CreatureAffixTimerStates;
+std::vector<SanguinePool> SanguinePools;
+std::map<uint64, uint32> SanguineTickTimers;
+std::map<uint64, BurstingPlayerState> BurstingPlayerStates;
+std::map<uint64, BolsteringCreatureState> BolsteringCreatureStates;
+std::atomic_bool HasActiveSanguinePools = false;
+std::atomic_bool HasActiveBurstingPlayers = false;
+std::atomic_bool HasActiveBolstering = false;
 
 template <typename T>
 T ReadBoundedOption(char const* name, T defaultValue, T minimum, T maximum)
@@ -83,12 +167,47 @@ void LoadConfig()
     Config.Enabled = sConfigMgr->GetOption<bool>("DiabloElites.Enable", false);
     Config.MinPoolSize = ReadBoundedOption<uint32>("DiabloElites.MinPoolSize", 10, 2, 100000);
     Config.RatioDenominator = ReadBoundedOption<uint32>("DiabloElites.RatioDenominator", 20, 1, 10000);
-    Config.HealthMultiplier = ReadBoundedOption<float>("DiabloElites.HealthMultiplier", 5.0f, 1.0f, 100.0f);
-    Config.DamageMultiplier = ReadBoundedOption<float>("DiabloElites.DamageMultiplier", 3.0f, 1.0f, 100.0f);
     Config.SizeMultiplier = ReadBoundedOption<float>("DiabloElites.SizeMultiplier", 2.0f, 1.0f, 5.0f);
     Config.ExperienceMultiplier = ReadBoundedOption<float>("DiabloElites.ExperienceMultiplier", 5.0f, 1.0f, 100.0f);
     Config.LootQuantityMultiplier = ReadBoundedOption<uint32>("DiabloElites.LootQuantityMultiplier", 5, 1, 18);
     Config.RareEpicChanceMultiplier = ReadBoundedOption<float>("DiabloElites.RareEpicChanceMultiplier", 5.0f, 1.0f, 100.0f);
+    Config.AffixesEnabled = sConfigMgr->GetOption<bool>("DiabloElites.Affixes.Enable", true);
+    Config.AffixesPerElite = ReadBoundedOption<uint32>("DiabloElites.Affixes.PerElite", 1, 1, 6);
+    Config.FortifiedHealthPct = ReadBoundedOption<float>(
+        "DiabloElites.Affixes.FortifiedHealthPct", 400.0f, 0.0f, 1000.0f);
+    Config.FortifiedDamagePct = ReadBoundedOption<float>(
+        "DiabloElites.Affixes.FortifiedDamagePct", 200.0f, 0.0f, 1000.0f);
+    Config.TyrannicalHealthPct = ReadBoundedOption<float>(
+        "DiabloElites.Affixes.TyrannicalHealthPct", 400.0f, 0.0f, 1000.0f);
+    Config.TyrannicalDamagePct = ReadBoundedOption<float>(
+        "DiabloElites.Affixes.TyrannicalDamagePct", 200.0f, 0.0f, 1000.0f);
+    Config.MultipleEnemiesChance = ReadBoundedOption<float>(
+        "DiabloElites.Affixes.MultipleEnemiesChance", 100.0f, 0.0f, 100.0f);
+    Config.EnrageChance = ReadBoundedOption<float>(
+        "DiabloElites.Affixes.EnrageChance", 6.5f, 0.0f, 100.0f);
+    Config.EnrageIntervalMs = ReadBoundedOption<uint32>(
+        "DiabloElites.Affixes.EnrageIntervalMs", 2000, 1000, 60000);
+    Config.RootsChance = ReadBoundedOption<float>(
+        "DiabloElites.Affixes.RootsChance", 15.33f, 0.0f, 100.0f);
+    Config.RootsIntervalMs = ReadBoundedOption<uint32>(
+        "DiabloElites.Affixes.RootsIntervalMs", 10000, 1000, 60000);
+    Config.SanguineEffectPct = ReadBoundedOption<float>(
+        "DiabloElites.Affixes.SanguineEffectPct", 6.0f, 0.0f, 100.0f);
+    Config.SanguineDurationMs = ReadBoundedOption<uint32>(
+        "DiabloElites.Affixes.SanguineDurationMs", 12000, 1000, 120000);
+    Config.SanguineRadius = ReadBoundedOption<float>(
+        "DiabloElites.Affixes.SanguineRadius", 4.0f, 0.1f, 100.0f);
+    Config.BurstingDamagePct = ReadBoundedOption<float>("DiabloElites.Affixes.BurstingDamagePct", 2.5f, 0.0f, 100.0f);
+    Config.BurstingDurationMs = ReadBoundedOption<uint32>(
+        "DiabloElites.Affixes.BurstingDurationMs", 5000, 1000, 120000);
+    Config.BurstingMaxStacks = ReadBoundedOption<uint32>("DiabloElites.Affixes.BurstingMaxStacks", 6, 1, 10);
+    Config.BurstingRadius = ReadBoundedOption<float>(
+        "DiabloElites.Affixes.BurstingRadius", 40.0f, 1.0f, 200.0f);
+    Config.BolsteringHealthPct = ReadBoundedOption<float>(
+        "DiabloElites.Affixes.BolsteringHealthPct", 20.0f, 0.0f, 100.0f);
+    Config.BolsteringDamagePct = ReadBoundedOption<float>(
+        "DiabloElites.Affixes.BolsteringDamagePct", 20.0f, 0.0f, 100.0f);
+    Config.BolsteringRadius = ReadBoundedOption<float>("DiabloElites.Affixes.BolsteringRadius", 20.0f, 1.0f, 100.0f);
 }
 
 bool IsElite(Creature const* creature)
@@ -97,15 +216,427 @@ bool IsElite(Creature const* creature)
         && EliteSpawnEntries.contains({creature->GetSpawnId(), creature->GetEntry()});
 }
 
+bool IsBossTemplate(CreatureTemplate const* creatureTemplate)
+{
+    return creatureTemplate && (creatureTemplate->rank == CREATURE_ELITE_WORLDBOSS
+        || (creatureTemplate->type_flags & CREATURE_TYPE_FLAG_BOSS_MOB));
+}
+
+bool IsBossCreature(Creature const* creature)
+{
+    if (!creature)
+        return false;
+
+    return creature->IsDungeonBoss() || creature->isWorldBoss()
+        || IsBossTemplate(sObjectMgr->GetCreatureTemplate(creature->GetEntry()));
+}
+
+CreatureStatAffix GetCreatureStatAffix(Creature const* creature)
+{
+    if (!Config.Enabled || !Config.AffixesEnabled || !IsElite(creature))
+        return CreatureStatAffix::None;
+
+    CreatureTemplate const* creatureTemplate = sObjectMgr->GetCreatureTemplate(creature->GetEntry());
+    if (!creatureTemplate || creatureTemplate->npcflag
+        || creatureTemplate->HasFlagsExtra(CREATURE_FLAG_EXTRA_TRIGGER)
+        || creatureTemplate->type == CREATURE_TYPE_CRITTER)
+        return CreatureStatAffix::None;
+
+    if (creature->IsDungeonBoss() || creature->isWorldBoss()
+        || creatureTemplate->rank == CREATURE_ELITE_WORLDBOSS)
+        return CreatureStatAffix::Tyrannical;
+
+    return CreatureStatAffix::Fortified;
+}
+
+bool HasAffix(Creature const* creature, EliteAffix affix)
+{
+    if (!Config.AffixesEnabled || !creature || IsBossCreature(creature))
+        return false;
+
+    if (!IsElite(creature))
+        return false;
+
+    auto itr = EliteAffixes.find({creature->GetSpawnId(), creature->GetEntry()});
+    return itr != EliteAffixes.end()
+        && std::find(itr->second.begin(), itr->second.end(), affix) != itr->second.end();
+}
+
 uint32 MultiplyAndClamp(uint32 value, float multiplier)
 {
     double scaled = std::ceil(static_cast<double>(value) * multiplier);
     return static_cast<uint32>(std::min(scaled, static_cast<double>(std::numeric_limits<uint32>::max())));
 }
 
+void ApplyCreatureStatAffix(Creature* creature, CreatureStatAffix statAffix)
+{
+    if (!creature || statAffix == CreatureStatAffix::None)
+        return;
+
+    float healthPct = 0.0f;
+    if (statAffix == CreatureStatAffix::Fortified)
+        healthPct = Config.FortifiedHealthPct;
+    else if (statAffix == CreatureStatAffix::Tyrannical)
+        healthPct = Config.TyrannicalHealthPct;
+
+    uint32 const baseHealth = creature->GetCreateHealth();
+    if (!baseHealth)
+        return;
+
+    float const healthMultiplier = 1.0f + healthPct / 100.0f;
+    uint32 const modifiedHealth = MultiplyAndClamp(baseHealth, healthMultiplier);
+    creature->SetCreateHealth(modifiedHealth);
+    creature->SetStatFlatModifier(UNIT_MOD_HEALTH, BASE_VALUE, static_cast<float>(modifiedHealth));
+    creature->UpdateAllStats();
+    creature->SetFullHealth();
+}
+
+bool IsWithinRadius(Unit const* first, Unit const* second, float radius)
+{
+    float const dx = first->GetPositionX() - second->GetPositionX();
+    float const dy = first->GetPositionY() - second->GetPositionY();
+    return dx * dx + dy * dy <= radius * radius;
+}
+
+bool IsWithinRadius(Unit const* unit, float x, float y, float radius)
+{
+    float const dx = unit->GetPositionX() - x;
+    float const dy = unit->GetPositionY() - y;
+    return dx * dx + dy * dy <= radius * radius;
+}
+
+void BuildEliteAffixList()
+{
+    EliteAffixes.clear();
+    if (!Config.AffixesEnabled)
+        return;
+
+    std::array<EliteAffix, 6> const affixPool =
+    {
+        EliteAffix::MultipleEnemies,
+        EliteAffix::Enrage,
+        EliteAffix::EntanglingRoots,
+        EliteAffix::Sanguine,
+        EliteAffix::Bursting,
+        EliteAffix::Bolstering
+    };
+
+    for (SpawnEntry const& spawn : EliteSpawnEntries)
+    {
+        if (IsBossTemplate(sObjectMgr->GetCreatureTemplate(spawn.second)))
+            continue;
+
+        std::vector<EliteAffix> remainingAffixes(affixPool.begin(), affixPool.end());
+        std::vector<EliteAffix> selectedAffixes;
+        selectedAffixes.reserve(Config.AffixesPerElite);
+
+        for (uint32 i = 0; i < Config.AffixesPerElite; ++i)
+        {
+            std::size_t const index = urand(0, static_cast<uint32>(remainingAffixes.size() - 1));
+            selectedAffixes.push_back(remainingAffixes[index]);
+            remainingAffixes.erase(remainingAffixes.begin() + static_cast<std::ptrdiff_t>(index));
+        }
+
+        EliteAffixes.emplace(spawn, std::move(selectedAffixes));
+    }
+}
+
+void UpdateSanguineUnit(Unit* unit, uint32 diff)
+{
+    if (!unit || !unit->GetMap() || !HasActiveSanguinePools.load(std::memory_order_relaxed))
+        return;
+
+    Creature* creature = unit->ToCreature();
+    if (creature && !IsElite(creature))
+        return;
+
+    bool shouldApplyEffect = false;
+    uint64 const guid = unit->GetGUID().GetRawValue();
+    uint32 const mapId = unit->GetMapId();
+    uint32 const instanceId = unit->GetMap()->GetInstanceId();
+    std::chrono::steady_clock::time_point const now = std::chrono::steady_clock::now();
+
+    {
+        std::lock_guard<std::mutex> lock(RuntimeStateMutex);
+        std::erase_if(SanguinePools, [now](SanguinePool const& pool)
+        {
+            return now >= pool.ExpiresAt;
+        });
+        HasActiveSanguinePools.store(!SanguinePools.empty(), std::memory_order_relaxed);
+
+        bool isInsidePool = std::any_of(SanguinePools.begin(), SanguinePools.end(),
+            [unit, mapId, instanceId](SanguinePool const& pool)
+            {
+                return pool.MapId == mapId && pool.InstanceId == instanceId
+                    && IsWithinRadius(unit, pool.X, pool.Y, Config.SanguineRadius);
+            });
+
+        if (isInsidePool)
+        {
+            uint64 const elapsed = uint64(SanguineTickTimers[guid]) + diff;
+            shouldApplyEffect = elapsed >= 1000;
+            SanguineTickTimers[guid] = static_cast<uint32>(elapsed % 1000);
+        }
+        else
+            SanguineTickTimers.erase(guid);
+    }
+
+    if (!shouldApplyEffect || !unit->IsAlive())
+        return;
+
+    uint32 const amount = std::max<uint32>(1, MultiplyAndClamp(unit->GetMaxHealth(),
+        Config.SanguineEffectPct / 100.0f));
+    int32 const effectAmount = static_cast<int32>(std::min<uint32>(amount,
+        static_cast<uint32>(std::numeric_limits<int32>::max())));
+
+    if (Player* player = unit->ToPlayer())
+    {
+        if (Config.SanguineEffectPct > 0.0f)
+            player->ModifyHealth(-effectAmount);
+
+        return;
+    }
+
+    CreatureTemplate const* creatureTemplate = creature
+        ? sObjectMgr->GetCreatureTemplate(creature->GetEntry())
+        : nullptr;
+    if (creature && creatureTemplate && creatureTemplate->rank == CREATURE_ELITE_NORMAL
+        && !IsBossCreature(creature)
+        && Config.SanguineEffectPct > 0.0f)
+        creature->ModifyHealth(effectAmount);
+}
+
+void UpdatePlayerAffixes(Player* player, uint32 diff)
+{
+    if (!player || !Config.Enabled || !Config.AffixesEnabled)
+        return;
+
+    UpdateSanguineUnit(player, diff);
+    if (!HasActiveBurstingPlayers.load(std::memory_order_relaxed))
+        return;
+
+    uint8 stacks = 0;
+    uint32 damageTicks = 0;
+    uint64 const guid = player->GetGUID().GetRawValue();
+    uint32 const mapId = player->GetMapId();
+    uint32 const instanceId = player->GetMap() ? player->GetMap()->GetInstanceId() : 0;
+    std::chrono::steady_clock::time_point const now = std::chrono::steady_clock::now();
+
+    {
+        std::lock_guard<std::mutex> lock(RuntimeStateMutex);
+        auto itr = BurstingPlayerStates.find(guid);
+        if (itr != BurstingPlayerStates.end())
+        {
+            if (now >= itr->second.ExpiresAt || itr->second.MapId != mapId || itr->second.InstanceId != instanceId)
+                BurstingPlayerStates.erase(itr);
+            else
+            {
+                uint64 const elapsed = uint64(itr->second.TickTimer) + diff;
+                damageTicks = static_cast<uint32>(std::min<uint64>(elapsed / 1000,
+                    Config.BurstingDurationMs / 1000));
+                itr->second.TickTimer = static_cast<uint32>(elapsed % 1000);
+                stacks = itr->second.Stacks;
+            }
+        }
+
+        HasActiveBurstingPlayers.store(!BurstingPlayerStates.empty(), std::memory_order_relaxed);
+    }
+
+    if (!player->IsAlive() || !stacks || !damageTicks || Config.BurstingDamagePct <= 0.0f)
+        return;
+
+    uint32 const damage = std::max<uint32>(1, MultiplyAndClamp(player->GetMaxHealth(),
+        Config.BurstingDamagePct * stacks / 100.0f));
+    int32 const damageAmount = static_cast<int32>(std::min<uint32>(damage,
+        static_cast<uint32>(std::numeric_limits<int32>::max())));
+
+    for (uint32 i = 0; i < damageTicks && player->IsAlive(); ++i)
+        player->ModifyHealth(-damageAmount);
+}
+
+void UpdateEliteCombatAffixes(Creature* creature, uint32 diff)
+{
+    if (!creature->IsAlive() || !creature->IsInCombat())
+        return;
+
+    Unit* victim = creature->GetVictim();
+    if (!victim || !victim->IsPlayer())
+        return;
+
+    bool const hasEnrage = HasAffix(creature, EliteAffix::Enrage);
+    bool const hasRoots = HasAffix(creature, EliteAffix::EntanglingRoots);
+    if (!hasEnrage && !hasRoots)
+        return;
+
+    bool checkEnrage = false;
+    bool checkRoots = false;
+    {
+        std::lock_guard<std::mutex> lock(RuntimeStateMutex);
+        CreatureAffixTimers& timers = CreatureAffixTimerStates[creature->GetGUID().GetRawValue()];
+
+        if (hasEnrage)
+        {
+            uint64 const elapsed = uint64(timers.Enrage) + diff;
+            checkEnrage = elapsed >= Config.EnrageIntervalMs;
+            timers.Enrage = static_cast<uint32>(elapsed % Config.EnrageIntervalMs);
+        }
+
+        if (hasRoots)
+        {
+            uint64 const elapsed = uint64(timers.Roots) + diff;
+            checkRoots = elapsed >= Config.RootsIntervalMs;
+            timers.Roots = static_cast<uint32>(elapsed % Config.RootsIntervalMs);
+        }
+    }
+
+    if (checkEnrage && Config.EnrageChance > 0.0f && roll_chance_f(Config.EnrageChance)
+        && !creature->HasAura(55285))
+        creature->CastSpell(creature, 55285, true);
+
+    if (checkRoots && Config.RootsChance > 0.0f && roll_chance_f(Config.RootsChance)
+        && !victim->HasAura(57095))
+        creature->CastSpell(victim, 57095, true);
+}
+
+void ApplyBolstering(Creature* creature)
+{
+    if (!creature || creature->isDead())
+        return;
+
+    float const healthPct = creature->GetHealthPct();
+    uint32 newMaxHealth = 0;
+    {
+        std::lock_guard<std::mutex> lock(RuntimeStateMutex);
+        BolsteringCreatureState& state = BolsteringCreatureStates[creature->GetGUID().GetRawValue()];
+        if (!state.BaseHealth)
+            state.BaseHealth = creature->GetCreateHealth();
+
+        if (!state.BaseHealth)
+            return;
+
+        ++state.Stacks;
+        float const multiplier = 1.0f + Config.BolsteringHealthPct * state.Stacks / 100.0f;
+        newMaxHealth = MultiplyAndClamp(state.BaseHealth, multiplier);
+        HasActiveBolstering.store(true, std::memory_order_relaxed);
+    }
+
+    creature->SetCreateHealth(newMaxHealth);
+    creature->SetMaxHealth(newMaxHealth);
+    creature->SetStatFlatModifier(UNIT_MOD_HEALTH, BASE_VALUE, static_cast<float>(newMaxHealth));
+    creature->SetHealth(static_cast<uint32>(newMaxHealth * (healthPct / 100.0f)));
+    creature->ResetPlayerDamageReq();
+    creature->CastSpell(creature, 55285, true);
+}
+
+void HandleEliteDeath(Creature* creature)
+{
+    if (HasAffix(creature, EliteAffix::Sanguine) && creature->GetMap())
+    {
+        SanguinePool pool;
+        pool.MapId = creature->GetMapId();
+        pool.InstanceId = creature->GetMap()->GetInstanceId();
+        pool.X = creature->GetPositionX();
+        pool.Y = creature->GetPositionY();
+        pool.ExpiresAt = std::chrono::steady_clock::now() + std::chrono::milliseconds(Config.SanguineDurationMs);
+
+        std::lock_guard<std::mutex> lock(RuntimeStateMutex);
+        SanguinePools.push_back(pool);
+        HasActiveSanguinePools.store(true, std::memory_order_relaxed);
+    }
+
+    if (HasAffix(creature, EliteAffix::Bursting) && creature->GetMap())
+    {
+        std::chrono::steady_clock::time_point const now = std::chrono::steady_clock::now();
+        Map::PlayerList const& players = creature->GetMap()->GetPlayers();
+        uint32 const mapId = creature->GetMapId();
+        uint32 const instanceId = creature->GetMap()->GetInstanceId();
+        std::lock_guard<std::mutex> lock(RuntimeStateMutex);
+        for (Map::PlayerList::const_iterator itr = players.begin(); itr != players.end(); ++itr)
+        {
+            Player* player = itr->GetSource();
+            if (!player || !player->IsAlive() || !IsWithinRadius(player, creature, Config.BurstingRadius))
+                continue;
+
+            BurstingPlayerState& state = BurstingPlayerStates[player->GetGUID().GetRawValue()];
+            if (now >= state.ExpiresAt)
+                state = {};
+
+            state.Stacks = static_cast<uint8>(std::min<uint32>(Config.BurstingMaxStacks, state.Stacks + 1));
+            state.MapId = mapId;
+            state.InstanceId = instanceId;
+            state.ExpiresAt = now + std::chrono::milliseconds(Config.BurstingDurationMs);
+        }
+
+        HasActiveBurstingPlayers.store(!BurstingPlayerStates.empty(), std::memory_order_relaxed);
+    }
+
+    if (!HasAffix(creature, EliteAffix::Bolstering) || !creature->GetMap())
+        return;
+
+    std::list<Unit*> nearbyUnits;
+    Acore::AnyFriendlyUnitInObjectRangeCheck check(creature, creature, Config.BolsteringRadius);
+    Acore::UnitListSearcher<Acore::AnyFriendlyUnitInObjectRangeCheck> searcher(creature, nearbyUnits, check);
+    Cell::VisitObjects(creature, searcher, Config.BolsteringRadius);
+
+    for (Unit* unit : nearbyUnits)
+    {
+        Creature* nearbyCreature = unit ? unit->ToCreature() : nullptr;
+        if (!nearbyCreature || nearbyCreature == creature || nearbyCreature->isDead()
+            || !IsElite(nearbyCreature) || IsBossCreature(nearbyCreature))
+            continue;
+
+        CreatureTemplate const* creatureTemplate = sObjectMgr->GetCreatureTemplate(nearbyCreature->GetEntry());
+        if (!creatureTemplate || creatureTemplate->rank != CREATURE_ELITE_NORMAL)
+            continue;
+
+        ApplyBolstering(nearbyCreature);
+    }
+}
+
+void TryCreateEliteClone(Creature* creature)
+{
+    if (!creature || creature->IsDungeonBoss() || creature->isWorldBoss()
+        || !HasAffix(creature, EliteAffix::MultipleEnemies)
+        || Config.MultipleEnemiesChance <= 0.0f
+        || !roll_chance_f(Config.MultipleEnemiesChance))
+        return;
+
+    float const x = creature->GetPositionX() + irand(-10, 10);
+    float const y = creature->GetPositionY() + irand(-10, 10);
+    TempSummon* clone = creature->SummonCreature(creature->GetEntry(), x, y, creature->GetPositionZ(),
+        creature->GetOrientation(), TEMPSUMMON_CORPSE_DESPAWN);
+    if (!clone)
+    {
+        LOG_WARN("module", "[mod-diablo-elites] Could not summon an extra enemy for elite spawn {}.",
+            creature->GetSpawnId());
+        return;
+    }
+
+    clone->SetLootRewardDisabled(true);
+    float const nativeScale = clone->GetNativeObjectScale();
+    if (nativeScale > 0.0f)
+        clone->SetObjectScale(nativeScale * Config.SizeMultiplier);
+
+    clone->SetFullHealth();
+}
+
+void ClearCreatureAffixState(Creature* creature)
+{
+    if (!creature)
+        return;
+
+    std::lock_guard<std::mutex> lock(RuntimeStateMutex);
+    uint64 const guid = creature->GetGUID().GetRawValue();
+    CreatureAffixTimerStates.erase(guid);
+    SanguineTickTimers.erase(guid);
+    BolsteringCreatureStates.erase(guid);
+    HasActiveBolstering.store(!BolsteringCreatureStates.empty(), std::memory_order_relaxed);
+}
+
 void BuildEliteSpawnList()
 {
     EliteSpawnEntries.clear();
+    EliteAffixes.clear();
     std::map<SpawnPoolKey, std::vector<SpawnEntry>> spawnPools;
 
     for (auto const& [spawnId, data] : sObjectMgr->GetAllCreatureData())
@@ -148,8 +679,10 @@ void BuildEliteSpawnList()
                 EliteSpawnEntries.insert(spawn);
     }
 
-    LOG_INFO("module", "[mod-diablo-elites] Selected {} elite spawns from {} eligible static spawns.",
-        EliteSpawnEntries.size(), eligibleSpawns);
+    BuildEliteAffixList();
+
+    LOG_INFO("module", "[mod-diablo-elites] Selected {} elite spawns from {} eligible static spawns with {} affixes.",
+        EliteSpawnEntries.size(), eligibleSpawns, EliteAffixes.size() * Config.AffixesPerElite);
 }
 
 bool CanBeLootedByAnyGroupMember(LootItem const& item, Loot const& loot, Player* lootOwner)
@@ -195,6 +728,7 @@ public:
         if (!Config.Enabled)
         {
             EliteSpawnEntries.clear();
+            EliteAffixes.clear();
             LOG_INFO("module", "[mod-diablo-elites] Disabled by configuration.");
             return;
         }
@@ -210,18 +744,8 @@ public:
 
     void OnCreatureSelectLevel(CreatureTemplate const* /*creatureTemplate*/, Creature* creature) override
     {
-        if (!IsElite(creature))
-            return;
-
-        uint32 baseHealth = creature->GetCreateHealth();
-        if (!baseHealth)
-            return;
-
-        uint32 eliteHealth = MultiplyAndClamp(baseHealth, Config.HealthMultiplier);
-        creature->SetCreateHealth(eliteHealth);
-        creature->SetStatFlatModifier(UNIT_MOD_HEALTH, BASE_VALUE, static_cast<float>(eliteHealth));
-        creature->UpdateAllStats();
-        creature->SetFullHealth();
+        ClearCreatureAffixState(creature);
+        ApplyCreatureStatAffix(creature, GetCreatureStatAffix(creature));
     }
 
     void OnCreatureAddWorld(Creature* creature) override
@@ -234,28 +758,79 @@ public:
             creature->SetObjectScale(nativeScale * Config.SizeMultiplier);
 
         creature->SetFullHealth();
+        TryCreateEliteClone(creature);
+    }
+
+    void OnAllCreatureUpdate(Creature* creature, uint32 diff) override
+    {
+        if (!Config.Enabled || !creature)
+            return;
+
+        if (HasActiveSanguinePools.load(std::memory_order_relaxed))
+            UpdateSanguineUnit(creature, diff);
+
+        if (Config.AffixesEnabled && IsElite(creature))
+            UpdateEliteCombatAffixes(creature, diff);
+    }
+
+    void OnCreatureRemoveWorld(Creature* creature) override
+    {
+        ClearCreatureAffixState(creature);
     }
 };
 
 class DiabloElitesUnitScript final : public UnitScript
 {
 public:
-    DiabloElitesUnitScript() : UnitScript("DiabloElitesUnitScript", true, {UNITHOOK_ON_DAMAGE}) { }
+    DiabloElitesUnitScript()
+        : UnitScript("DiabloElitesUnitScript", true, {UNITHOOK_ON_DAMAGE, UNITHOOK_ON_UNIT_DEATH}) { }
 
     void OnDamage(Unit* attacker, Unit* /*victim*/, uint32& damage) override
     {
-        if (!Config.Enabled || !damage || !attacker || !attacker->IsCreature()
-            || !IsElite(attacker->ToCreature()))
+        if (!Config.Enabled || !damage || !attacker || !attacker->IsCreature())
             return;
 
-        damage = MultiplyAndClamp(damage, Config.DamageMultiplier);
+        Creature* creature = attacker->ToCreature();
+        CreatureStatAffix statAffix = GetCreatureStatAffix(creature);
+        float damagePct = 0.0f;
+        if (statAffix == CreatureStatAffix::Fortified)
+            damagePct = Config.FortifiedDamagePct;
+        else if (statAffix == CreatureStatAffix::Tyrannical)
+            damagePct = Config.TyrannicalDamagePct;
+
+        if (damagePct > 0.0f)
+            damage = MultiplyAndClamp(damage, 1.0f + damagePct / 100.0f);
+
+        uint32 bolsterStacks = 0;
+        if (HasActiveBolstering.load(std::memory_order_relaxed))
+        {
+            std::lock_guard<std::mutex> lock(RuntimeStateMutex);
+            auto itr = BolsteringCreatureStates.find(creature->GetGUID().GetRawValue());
+            if (itr != BolsteringCreatureStates.end())
+                bolsterStacks = itr->second.Stacks;
+        }
+
+        if (bolsterStacks && Config.BolsteringDamagePct > 0.0f)
+            damage = MultiplyAndClamp(damage, 1.0f + Config.BolsteringDamagePct * bolsterStacks / 100.0f);
+    }
+
+    void OnUnitDeath(Unit* unit, Unit* /*killer*/) override
+    {
+        if (!Config.Enabled || !unit || !unit->IsCreature())
+            return;
+
+        Creature* creature = unit->ToCreature();
+        if (IsElite(creature))
+            HandleEliteDeath(creature);
     }
 };
 
 class DiabloElitesPlayerScript final : public PlayerScript
 {
 public:
-    DiabloElitesPlayerScript() : PlayerScript("DiabloElitesPlayerScript", {PLAYERHOOK_ON_GIVE_EXP}) { }
+    DiabloElitesPlayerScript()
+        : PlayerScript("DiabloElitesPlayerScript",
+            {PLAYERHOOK_ON_GIVE_EXP, PLAYERHOOK_ON_UPDATE, PLAYERHOOK_ON_LOGOUT}) { }
 
     void OnPlayerGiveXP(Player* /*player*/, uint32& amount, Unit* victim, uint8 xpSource) override
     {
@@ -264,6 +839,23 @@ public:
             return;
 
         amount = MultiplyAndClamp(amount, Config.ExperienceMultiplier);
+    }
+
+    void OnPlayerUpdate(Player* player, uint32 diff) override
+    {
+        UpdatePlayerAffixes(player, diff);
+    }
+
+    void OnPlayerLogout(Player* player) override
+    {
+        if (!player)
+            return;
+
+        std::lock_guard<std::mutex> lock(RuntimeStateMutex);
+        uint64 const guid = player->GetGUID().GetRawValue();
+        SanguineTickTimers.erase(guid);
+        BurstingPlayerStates.erase(guid);
+        HasActiveBurstingPlayers.store(!BurstingPlayerStates.empty(), std::memory_order_relaxed);
     }
 };
 
