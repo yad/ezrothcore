@@ -267,12 +267,12 @@ namespace
     // la durée d'une aura déjà présente.
     void ApplyDot(Unit* caster, uint32 spellId, uint8 stacks, Unit* enemy)
     {
-        if (enemy->GetAura(spellId, caster->GetGUID()))
-            return;
+        Aura* aura = enemy->GetAura(spellId, caster->GetGUID());
+        if (!aura)
+            aura = caster->AddAura(spellId, enemy);
 
-        if (Aura* aura = caster->AddAura(spellId, enemy))
-            if (stacks > aura->GetStackAmount())
-                aura->SetStackAmount(stacks);
+        if (aura && stacks > aura->GetStackAmount())
+            aura->SetStackAmount(stacks);
     }
 
     // DoT à distance : propage un DoT à tous les ennemis engagés qui ne l'ont pas
