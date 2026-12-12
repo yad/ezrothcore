@@ -1,0 +1,2380 @@
+-- CMake version: 4.5.1
+CMake Warning (deprecated) at CMakeLists.txt:22 (cmake_policy):
+  The OLD behavior for policy CMP0153 will be removed from a future version
+  of CMake.
+
+  The cmake-policies(7) manual explains that the OLD behaviors of all
+  policies are deprecated and that a policy should be set to OLD only under
+  specific short-term circumstances.  Projects should be ported to the NEW
+  behavior and not rely on setting a policy to OLD.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+-- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.26300.
+> Warning: module using deprecated add config file api
+> Warning: module using deprecated add config file api
+> Warning: module using deprecated add config file api
+-- Running cmake hook: AFTER_LOAD_CONF
+-- No hooks registered for AFTER_LOAD_CONF
+-- Enabled С++20 standard
+-- Detected 64-bit platform
+-- Detected amd64 processor architecture
+-- MSVC: Minimum version required is 19.24, found 19.52.37029.0 - ok!
+-- MSVC: Enabled standard conforming preprocessor
+-- MSVC: 64-bit platform, enforced -D_WIN64 parameter
+-- MSVC: Enabled extended object-support for debug-compiles
+-- MSVC: Overloaded standard names
+-- MSVC: Disabled NON-SECURE warnings
+-- MSVC: Disabled POSIX warnings
+-- MSVC: Disabled INTMAX_MAX warnings
+-- MSVC: Enable NOMINMAX
+-- MSVC: Disabled generic compiletime warnings
+-- Using installation path for configuration files
+-- Running cmake hook: AFTER_LOAD_CMAKE_MODULES
+-- No hooks registered for AFTER_LOAD_CMAKE_MODULES
+-- Found git binary : C:/Program Files/Git/cmd/git.exe
+
+* AzerothCore revision            : b54db6e981fe+ 2026-12-12 11:02:02 +0100 (main branch)
+
+* Install core to                 : C:/Program Files (x86)/AzerothCore
+* Install configs to              : C:/Program Files (x86)/AzerothCore
+
+* Build applications              : Yes (all)
+* Build tools                     : No
+* Build with scripts              : Yes (static)
+* Build with modules              : Yes (static)
+* Build unit tests                : No  (default)
+* Build core w/PCH                : Yes (default)
+* Build scripts w/PCH             : Yes (default)
+* Show compile-warnings           : No  (default)
+* Use coreside debug              : No  (default)
+* Use MySQL sourcetree            : No
+* Use GIT revision hash           : Yes (default)
+* Use stub for libsidecar         : Yes
+* Enable vmap DisableMgr checks   : Yes (default)
+* Show source tree                : Yes - "hierarchical"
+
+CMake Warning (policy) at deps/boost/CMakeLists.txt:42 (find_package):
+  Policy CMP0167 is not set: The FindBoost module is removed.  Run "cmake
+  --help-policy CMP0167" for policy details.  Use the cmake_policy command to
+  set the policy and suppress this warning.
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+-- Running cmake hook: BEFORE_SRC_LOAD
+-- No hooks registered for BEFORE_SRC_LOAD
+
+* Apps build list (all):
+  |
+  +- apps
+  |   +- authserver
+  |   +- worldserver
+  |
+
+-- Running cmake hook: BEFORE_GAME_LIBRARY
+-- No hooks registered for BEFORE_GAME_LIBRARY
+-- Running cmake hook: AFTER_GAME_LIBRARY
+-- No hooks registered for AFTER_GAME_LIBRARY
+-- Running cmake hook: BEFORE_SCRIPTS_LIBRARY
+-- No hooks registered for BEFORE_SCRIPTS_LIBRARY
+* Script configuration (static):
+  |
+  +- worldserver
+  |   +- Commands
+  |   +- Custom
+  |   +- EasternKingdoms
+  |   +- Events
+  |   +- Kalimdor
+  |   +- Northrend
+  |   +- OutdoorPvP
+  |   +- Outland
+  |   +- Pet
+  |   +- Spells
+  |   +- World
+  |
+
+* Modules configuration (static):
+  |
+  +- worldserver
+  |   +- mod-TimeIsTime
+  |   +- mod-ah-bot-plus
+  |   +- mod-aoe-loot
+  |   +- mod-auto-resurrect
+  |   +- mod-autobalance
+  |   +- mod-autofishing
+  |   +- mod-bonus-loot
+  |   +- mod-diablo-elites
+  |   +- mod-dot-infinite
+  |   +- mod-dungeon-clear
+  |   +- mod-dungeon-quest-npc
+  |   +- mod-flightmaster-whistle
+  |   +- mod-forever-druid
+  |   +- mod-forever-hunter
+  |   +- mod-forever-paladin
+  |   +- mod-forever-periodic-crit
+  |   +- mod-forever-racials
+  |   +- mod-forever-rogue
+  |   +- mod-forever-shaman
+  |   +- mod-gain-honor-guard
+  |   +- mod-individual-progression
+  |   +- mod-instant-swing
+  |   +- mod-junk-to-gold
+  |   +- mod-level-bag-reward
+  |   +- mod-loot-beam
+  |   +- mod-missing-objectives
+  |   +- mod-mount-scaling
+  |   +- mod-player-boost
+  |   +- mod-playerbots
+  |   +- mod-playerbots-city-life
+  |   +- mod-questie-bridge
+  |   +- mod-rare-scout
+  |   +- mod-retail-druid-forms
+  |   +- mod-retail-pets
+  |   +- mod-retail-shaman-totems
+  |   +- mod-retail-warlock-pets
+  |   +- mod-solo-lfg
+  |   +- mod-spell-autotarget
+  |   +- mod-transmog-plus
+  |   +- mod-weather
+  |
+
+-- * Modules config list:
+  |
+--   +- mod-TimeIsTime
+--   |  * mod-time_is_time.conf
+--   +- mod-ah-bot-plus
+--   |  * mod_ahbot.conf
+--   +- mod-aoe-loot
+--   |  * mod_aoe_loot.conf
+--   +- mod-auto-resurrect
+--   |  * mod-auto-resurrect.conf
+--   +- mod-autobalance
+--   |  * AutoBalance.conf
+--   +- mod-autofishing
+--   |  * mod_autofishing.conf
+--   +- mod-bonus-loot
+--   |  * mod-bonus-loot.conf
+--   +- mod-diablo-elites
+--   |  * mod_diablo_elites.conf
+--   +- mod-dot-infinite
+--   |  * mod_dot_infinite.conf
+--   +- mod-dungeon-clear
+--   |  * mod_dungeon_clear.conf
+--   +- mod-dungeon-quest-npc
+--   +- mod-flightmaster-whistle
+--   |  * mod_flightmaster_whistle.conf
+--   +- mod-forever-druid
+--   |  * mod_forever_druid.conf
+--   +- mod-forever-hunter
+--   |  * mod_forever_hunter.conf
+--   +- mod-forever-paladin
+--   |  * mod_forever_paladin.conf
+--   +- mod-forever-periodic-crit
+--   |  * mod_forever_periodic_crit.conf
+--   +- mod-forever-racials
+--   |  * mod_forever_racials.conf
+--   +- mod-forever-rogue
+--   |  * mod_forever_rogue.conf
+--   +- mod-forever-shaman
+--   |  * mod_forever_shaman.conf
+--   +- mod-gain-honor-guard
+--   |  * GainHonorGuard.conf
+--   +- mod-individual-progression
+--   |  * individualProgression.conf
+--   +- mod-instant-swing
+--   |  * mod_instant_swing.conf
+--   +- mod-junk-to-gold
+--   +- mod-level-bag-reward
+--   +- mod-loot-beam
+--   |  * mod_loot_beam.conf
+--   +- mod-missing-objectives
+--   +- mod-mount-scaling
+--   |  * mount_scaling.conf
+--   +- mod-player-boost
+--   |  * mod_player_boost.conf
+--   +- mod-playerbots
+--   |  * playerbots.conf
+--   +- mod-playerbots-city-life
+--   |  * mod_playerbots_city_life.conf
+--   +- mod-questie-bridge
+--   |  * QuestieBridge.conf
+--   +- mod-rare-scout
+--   |  * mod_rare_scout.conf
+--   +- mod-retail-druid-forms
+--   +- mod-retail-pets
+--   +- mod-retail-shaman-totems
+--   +- mod-retail-warlock-pets
+--   +- mod-solo-lfg
+--   |  * SoloLfg.conf
+--   +- mod-spell-autotarget
+--   |  * mod_spell_autotarget.conf
+--   +- mod-transmog-plus
+--   |  * mod_transmog_plus.conf
+--   +- mod-weather
+--   |  * mod_weather.conf
+
+-- Running cmake hook: AFTER_SRC_LOAD
+-- No hooks registered for AFTER_SRC_LOAD
+-- Configuring done (0.9s)
+-- Generating done (1.8s)
+-- Build files have been written to: D:/repo/ezrothcore/build
+Version MSBuild 18.12.3-1.26559.12+8df097b6f pour .NET Framework
+La génération a démarré 12/12/2026 11:09:07.
+
+Projet "D:\repo\ezrothcore\build\ALL_BUILD.vcxproj" sur le nœud 1 (cibles par défaut).
+Le projet "D:\repo\ezrothcore\build\ALL_BUILD.vcxproj" (1) génère "D:\repo\ezrothcore\build\ZERO_CHECK.vcxproj" (2) sur le nœud 1 (cibles par défaut).
+PrepareForBuild:
+  La sortie structurée est activée. La mise en forme du compilateur diagnostics reflète la hiérarchie des erreurs. Pour plus d’informations, consultez https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Création de "x64\RelWithDebInfo\ZERO_CHECK\ZERO_CHECK.tlog\unsuccessfulbuild", car "AlwaysCreate" a été spécifié.
+  Mise à jour de l'horodatage "x64\RelWithDebInfo\ZERO_CHECK\ZERO_CHECK.tlog\unsuccessfulbuild".
+CustomBuild:
+  Toutes les sorties sont à jour.
+  1>Checking Build System
+FinalizeBuildStatus:
+  Suppression du fichier "x64\RelWithDebInfo\ZERO_CHECK\ZERO_CHECK.tlog\unsuccessfulbuild".
+  Mise à jour de l'horodatage "x64\RelWithDebInfo\ZERO_CHECK\ZERO_CHECK.tlog\ZERO_CHECK.lastbuildstate".
+Génération du projet "D:\repo\ezrothcore\build\ZERO_CHECK.vcxproj" terminée (cibles par défaut).
+Le projet "D:\repo\ezrothcore\build\ALL_BUILD.vcxproj" (1) génère "D:\repo\ezrothcore\build\src\genrev\revision.h.vcxproj" (3) sur le nœud 1 (cibles par défaut).
+PrepareForBuild:
+  La sortie structurée est activée. La mise en forme du compilateur diagnostics reflète la hiérarchie des erreurs. Pour plus d’informations, consultez https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Création de "x64\RelWithDebInfo\revision.h\revision.h.tlog\unsuccessfulbuild", car "AlwaysCreate" a été spécifié.
+  Mise à jour de l'horodatage "x64\RelWithDebInfo\revision.h\revision.h.tlog\unsuccessfulbuild".
+FinalizeBuildStatus:
+  Suppression du fichier "x64\RelWithDebInfo\revision.h\revision.h.tlog\unsuccessfulbuild".
+  Mise à jour de l'horodatage "x64\RelWithDebInfo\revision.h\revision.h.tlog\revision.h.lastbuildstate".
+Génération du projet "D:\repo\ezrothcore\build\src\genrev\revision.h.vcxproj" terminée (cibles par défaut).
+Le projet "D:\repo\ezrothcore\build\ALL_BUILD.vcxproj" (1) génère "D:\repo\ezrothcore\build\deps\recastnavigation\Detour\Detour.vcxproj" (4) sur le nœud 1 (cibles par défaut).
+Le projet "D:\repo\ezrothcore\build\deps\recastnavigation\Detour\Detour.vcxproj" (4) génère "D:\repo\ezrothcore\build\deps\zlib\zlib.vcxproj" (5) sur le nœud 1 (cibles par défaut).
+PrepareForBuild:
+  La sortie structurée est activée. La mise en forme du compilateur diagnostics reflète la hiérarchie des erreurs. Pour plus d’informations, consultez https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Création de "zlib.dir\RelWithDebInfo\zlib.tlog\unsuccessfulbuild", car "AlwaysCreate" a été spécifié.
+  Mise à jour de l'horodatage "zlib.dir\RelWithDebInfo\zlib.tlog\unsuccessfulbuild".
+CustomBuild:
+  Toutes les sorties sont à jour.
+ComputeStdModulesCompileInputs:
+  Lecture du fichier manifeste de bibliothèque 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\modules.json' qui fournit des données pour les 'microsoft/STL' de bibliothèque.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.compat.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+ClCompile:
+  Toutes les sorties sont à jour.
+Lib:
+  Toutes les sorties sont à jour.
+  zlib.vcxproj -> D:\repo\ezrothcore\build\deps\zlib\RelWithDebInfo\zlib.lib
+FinalizeBuildStatus:
+  Suppression du fichier "zlib.dir\RelWithDebInfo\zlib.tlog\unsuccessfulbuild".
+  Mise à jour de l'horodatage "zlib.dir\RelWithDebInfo\zlib.tlog\zlib.lastbuildstate".
+Génération du projet "D:\repo\ezrothcore\build\deps\zlib\zlib.vcxproj" terminée (cibles par défaut).
+PrepareForBuild:
+  La sortie structurée est activée. La mise en forme du compilateur diagnostics reflète la hiérarchie des erreurs. Pour plus d’informations, consultez https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Création de "Detour.dir\RelWithDebInfo\Detour.tlog\unsuccessfulbuild", car "AlwaysCreate" a été spécifié.
+  Mise à jour de l'horodatage "Detour.dir\RelWithDebInfo\Detour.tlog\unsuccessfulbuild".
+CustomBuild:
+  Toutes les sorties sont à jour.
+ComputeStdModulesCompileInputs:
+  Lecture du fichier manifeste de bibliothèque 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\modules.json' qui fournit des données pour les 'microsoft/STL' de bibliothèque.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.compat.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+ClCompile:
+  Toutes les sorties sont à jour.
+Lib:
+  Toutes les sorties sont à jour.
+  Detour.vcxproj -> D:\repo\ezrothcore\build\deps\recastnavigation\Detour\RelWithDebInfo\Detour.lib
+FinalizeBuildStatus:
+  Suppression du fichier "Detour.dir\RelWithDebInfo\Detour.tlog\unsuccessfulbuild".
+  Mise à jour de l'horodatage "Detour.dir\RelWithDebInfo\Detour.tlog\Detour.lastbuildstate".
+Génération du projet "D:\repo\ezrothcore\build\deps\recastnavigation\Detour\Detour.vcxproj" terminée (cibles par défaut).
+Le projet "D:\repo\ezrothcore\build\ALL_BUILD.vcxproj" (1) génère "D:\repo\ezrothcore\build\deps\recastnavigation\Recast\Recast.vcxproj" (6) sur le nœud 1 (cibles par défaut).
+PrepareForBuild:
+  La sortie structurée est activée. La mise en forme du compilateur diagnostics reflète la hiérarchie des erreurs. Pour plus d’informations, consultez https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Création de "Recast.dir\RelWithDebInfo\Recast.tlog\unsuccessfulbuild", car "AlwaysCreate" a été spécifié.
+  Mise à jour de l'horodatage "Recast.dir\RelWithDebInfo\Recast.tlog\unsuccessfulbuild".
+CustomBuild:
+  Toutes les sorties sont à jour.
+ComputeStdModulesCompileInputs:
+  Lecture du fichier manifeste de bibliothèque 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\modules.json' qui fournit des données pour les 'microsoft/STL' de bibliothèque.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.compat.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+ClCompile:
+  Toutes les sorties sont à jour.
+Lib:
+  Toutes les sorties sont à jour.
+  Recast.vcxproj -> D:\repo\ezrothcore\build\deps\recastnavigation\Recast\RelWithDebInfo\Recast.lib
+FinalizeBuildStatus:
+  Suppression du fichier "Recast.dir\RelWithDebInfo\Recast.tlog\unsuccessfulbuild".
+  Mise à jour de l'horodatage "Recast.dir\RelWithDebInfo\Recast.tlog\Recast.lastbuildstate".
+Génération du projet "D:\repo\ezrothcore\build\deps\recastnavigation\Recast\Recast.vcxproj" terminée (cibles par défaut).
+Le projet "D:\repo\ezrothcore\build\ALL_BUILD.vcxproj" (1) génère "D:\repo\ezrothcore\build\deps\argon2\argon2.vcxproj" (7) sur le nœud 1 (cibles par défaut).
+PrepareForBuild:
+  La sortie structurée est activée. La mise en forme du compilateur diagnostics reflète la hiérarchie des erreurs. Pour plus d’informations, consultez https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Création de "argon2.dir\RelWithDebInfo\argon2.tlog\unsuccessfulbuild", car "AlwaysCreate" a été spécifié.
+  Mise à jour de l'horodatage "argon2.dir\RelWithDebInfo\argon2.tlog\unsuccessfulbuild".
+CustomBuild:
+  Toutes les sorties sont à jour.
+ComputeStdModulesCompileInputs:
+  Lecture du fichier manifeste de bibliothèque 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\modules.json' qui fournit des données pour les 'microsoft/STL' de bibliothèque.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.compat.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+ClCompile:
+  Toutes les sorties sont à jour.
+Lib:
+  Toutes les sorties sont à jour.
+  argon2.vcxproj -> D:\repo\ezrothcore\build\deps\argon2\RelWithDebInfo\argon2.lib
+FinalizeBuildStatus:
+  Suppression du fichier "argon2.dir\RelWithDebInfo\argon2.tlog\unsuccessfulbuild".
+  Mise à jour de l'horodatage "argon2.dir\RelWithDebInfo\argon2.tlog\argon2.lastbuildstate".
+Génération du projet "D:\repo\ezrothcore\build\deps\argon2\argon2.vcxproj" terminée (cibles par défaut).
+Le projet "D:\repo\ezrothcore\build\ALL_BUILD.vcxproj" (1) génère "D:\repo\ezrothcore\build\src\server\apps\authserver.vcxproj" (8) sur le nœud 1 (cibles par défaut).
+Le projet "D:\repo\ezrothcore\build\src\server\apps\authserver.vcxproj" (8) génère "D:\repo\ezrothcore\build\src\common\common.vcxproj" (9) sur le nœud 1 (cibles par défaut).
+Le projet "D:\repo\ezrothcore\build\src\common\common.vcxproj" (9) génère "D:\repo\ezrothcore\build\deps\fmt\fmt.vcxproj" (10) sur le nœud 1 (cibles par défaut).
+PrepareForBuild:
+  La sortie structurée est activée. La mise en forme du compilateur diagnostics reflète la hiérarchie des erreurs. Pour plus d’informations, consultez https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Création de "fmt.dir\RelWithDebInfo\fmt.tlog\unsuccessfulbuild", car "AlwaysCreate" a été spécifié.
+  Mise à jour de l'horodatage "fmt.dir\RelWithDebInfo\fmt.tlog\unsuccessfulbuild".
+CustomBuild:
+  Toutes les sorties sont à jour.
+ComputeStdModulesCompileInputs:
+  Lecture du fichier manifeste de bibliothèque 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\modules.json' qui fournit des données pour les 'microsoft/STL' de bibliothèque.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.compat.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+ClCompile:
+  Toutes les sorties sont à jour.
+Lib:
+  Toutes les sorties sont à jour.
+  fmt.vcxproj -> D:\repo\ezrothcore\build\deps\fmt\RelWithDebInfo\fmt.lib
+FinalizeBuildStatus:
+  Suppression du fichier "fmt.dir\RelWithDebInfo\fmt.tlog\unsuccessfulbuild".
+  Mise à jour de l'horodatage "fmt.dir\RelWithDebInfo\fmt.tlog\fmt.lastbuildstate".
+Génération du projet "D:\repo\ezrothcore\build\deps\fmt\fmt.vcxproj" terminée (cibles par défaut).
+Le projet "D:\repo\ezrothcore\build\src\common\common.vcxproj" (9) génère "D:\repo\ezrothcore\build\deps\g3dlite\g3dlib.vcxproj" (11) sur le nœud 1 (cibles par défaut).
+PrepareForBuild:
+  La sortie structurée est activée. La mise en forme du compilateur diagnostics reflète la hiérarchie des erreurs. Pour plus d’informations, consultez https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Création de "g3dlib.dir\RelWithDebInfo\g3dlib.tlog\unsuccessfulbuild", car "AlwaysCreate" a été spécifié.
+  Mise à jour de l'horodatage "g3dlib.dir\RelWithDebInfo\g3dlib.tlog\unsuccessfulbuild".
+CustomBuild:
+  Toutes les sorties sont à jour.
+ComputeStdModulesCompileInputs:
+  Lecture du fichier manifeste de bibliothèque 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\modules.json' qui fournit des données pour les 'microsoft/STL' de bibliothèque.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.compat.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+ClCompile:
+  Toutes les sorties sont à jour.
+Lib:
+  Toutes les sorties sont à jour.
+  g3dlib.vcxproj -> D:\repo\ezrothcore\build\deps\g3dlite\RelWithDebInfo\g3dlib.lib
+FinalizeBuildStatus:
+  Suppression du fichier "g3dlib.dir\RelWithDebInfo\g3dlib.tlog\unsuccessfulbuild".
+  Mise à jour de l'horodatage "g3dlib.dir\RelWithDebInfo\g3dlib.tlog\g3dlib.lastbuildstate".
+Génération du projet "D:\repo\ezrothcore\build\deps\g3dlite\g3dlib.vcxproj" terminée (cibles par défaut).
+Le projet "D:\repo\ezrothcore\build\src\common\common.vcxproj" (9) génère "D:\repo\ezrothcore\build\deps\SFMT\sfmt.vcxproj" (12) sur le nœud 1 (cibles par défaut).
+PrepareForBuild:
+  La sortie structurée est activée. La mise en forme du compilateur diagnostics reflète la hiérarchie des erreurs. Pour plus d’informations, consultez https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Création de "sfmt.dir\RelWithDebInfo\sfmt.tlog\unsuccessfulbuild", car "AlwaysCreate" a été spécifié.
+  Mise à jour de l'horodatage "sfmt.dir\RelWithDebInfo\sfmt.tlog\unsuccessfulbuild".
+CustomBuild:
+  Toutes les sorties sont à jour.
+ComputeStdModulesCompileInputs:
+  Lecture du fichier manifeste de bibliothèque 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\modules.json' qui fournit des données pour les 'microsoft/STL' de bibliothèque.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.compat.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+ClCompile:
+  Toutes les sorties sont à jour.
+Lib:
+  Toutes les sorties sont à jour.
+  sfmt.vcxproj -> D:\repo\ezrothcore\build\deps\SFMT\RelWithDebInfo\sfmt.lib
+FinalizeBuildStatus:
+  Suppression du fichier "sfmt.dir\RelWithDebInfo\sfmt.tlog\unsuccessfulbuild".
+  Mise à jour de l'horodatage "sfmt.dir\RelWithDebInfo\sfmt.tlog\sfmt.lastbuildstate".
+Génération du projet "D:\repo\ezrothcore\build\deps\SFMT\sfmt.vcxproj" terminée (cibles par défaut).
+PrepareForBuild:
+  La sortie structurée est activée. La mise en forme du compilateur diagnostics reflète la hiérarchie des erreurs. Pour plus d’informations, consultez https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Création de "common.dir\RelWithDebInfo\common.tlog\unsuccessfulbuild", car "AlwaysCreate" a été spécifié.
+  Mise à jour de l'horodatage "common.dir\RelWithDebInfo\common.tlog\unsuccessfulbuild".
+CustomBuild:
+  Toutes les sorties sont à jour.
+ComputeStdModulesCompileInputs:
+  Lecture du fichier manifeste de bibliothèque 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\modules.json' qui fournit des données pour les 'microsoft/STL' de bibliothèque.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.compat.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+ClCompile:
+  Toutes les sorties sont à jour.
+  C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\bin\HostX64\x64\CL.exe /c /ID:\repo\ezrothcore\build /ID:\repo\ezrothcore\src\common /ID:\repo\ezrothcore\src\common\Asio /ID:\repo\ezrothcore\src\common\Collision /ID:\repo\ezrothcore\src\common\Collision\Management /ID:\repo\ezrothcore\src\common\Collision\Maps /ID:\repo\ezrothcore\src\common\Collision\Models /ID:\repo\ezrothcore\src\common\Configuration /ID:\repo\ezrothcore\src\common\Cryptography /ID:\repo\ezrothcore\src\common\Cryptography\Authentication /ID:\repo\ezrothcore\src\common\DataStores /ID:\repo\ezrothcore\src\common\Debugging /ID:\repo\ezrothcore\src\common\Dynamic /ID:\repo\ezrothcore\src\common\Dynamic\LinkedReference /ID:\repo\ezrothcore\src\common\Encoding /ID:\repo\ezrothcore\src\common\IPLocation /ID:\repo\ezrothcore\src\common\Logging /ID:\repo\ezrothcore\src\common\Metric /ID:\repo\ezrothcore\src\common\Navigation /ID:\repo\ezrothcore\src\common\Platform /ID:\repo\ezrothcore\src\common\Threading /ID:\repo\ezrothcore\src\common\Utilities /ID:\repo\ezrothcore\build\src\common /IC:\local\boost_1_81_0 /ID:\repo\ezrothcore\deps\argon2 /ID:\repo\ezrothcore\deps\SFMT /ID:\repo\ezrothcore\deps\utf8cpp /ID:\repo\ezrothcore\deps\fmt\include /ID:\repo\ezrothcore\deps\g3dlite\include /ID:\repo\ezrothcore\deps\zlib /ID:\repo\ezrothcore\deps\recastnavigation\Detour\Include /Zi /nologo /W1 /WX- /diagnostics:column /MP /O2 /Ob1 /D _MBCS /D WIN32 /D _WINDOWS /D NDEBUG /D "_CONF_DIR=\"C:/Program Files (x86)/AzerothCore\"" /D ENABLE_VMAP_CHECKS /D "AC_BUILD_TYPE=\"RelWithDebInfo\"" /D AC_BUILD_HAS_DEBUG_INFO=1 /D _WIN64 /D _CRT_SECURE_CPP_OVERLOAD_STANDARD_NAMES /D _CRT_SECURE_NO_WARNINGS /D _CRT_NONSTDC_NO_WARNINGS /D __STDC_LIMIT_MACROS /D NOMINMAX /D BOOST_DATE_TIME_NO_LIB /D BOOST_REGEX_NO_LIB /D BOOST_CHRONO_NO_LIB /D BOOST_SERIALIZATION_NO_LIB /D BOOST_CONFIG_SUPPRESS_OUTDATED_MESSAGE /D BOOST_ASIO_NO_DEPRECATED /D BOOST_SYSTEM_USE_UTF8 /D BOOST_BIND_NO_PLACEHOLDERS /D SFMT_MEXP=19937 /D HAVE_SSE2 /D "CMAKE_INTDIR=\"RelWithDebInfo\"" /Zc:preprocessor /EHsc /MD /std:c++20 /Yu"D:/repo/ezrothcore/build/src/common/CMakeFiles/common.dir/RelWithDebInfo/cmake_pch.hxx" /Fp"D:/repo/ezrothcore/build/src/common/common.dir/RelWithDebInfo//cmake_pch.pch" /Fo"common.dir\RelWithDebInfo\\" /Fd"D:\repo\ezrothcore\build\src\common\RelWithDebInfo\common.pdb" /external:W0 /TP /wd4351 /wd4091 /wd4996 /wd4985 /wd4244 /wd4267 /wd4619 /wd4512 /FID:/repo/ezrothcore/build/src/common/CMakeFiles/common.dir/RelWithDebInfo/cmake_pch.hxx /errorReport:queue /we4263 /we4264  /external:I "C:/OpenSSL-Win64/include" /utf-8 /w34100 /w34101 /w34189 /w34389 D:\repo\ezrothcore\src\common\GitRevision.cpp
+  GitRevision.cpp
+Lib:
+  C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\bin\HostX64\x64\Lib.exe /OUT:"D:\repo\ezrothcore\build\src\common\RelWithDebInfo\common.lib" /NOLOGO /MACHINE:X64  /machine:x64 common.dir\RelWithDebInfo\cmake_pch.obj
+  common.dir\RelWithDebInfo\Banner.obj
+  common.dir\RelWithDebInfo\Common.obj
+  common.dir\RelWithDebInfo\GitRevision.obj
+  common.dir\RelWithDebInfo\IpAllowList.obj
+  common.dir\RelWithDebInfo\BoundingIntervalHierarchy.obj
+  common.dir\RelWithDebInfo\DynamicTree.obj
+  common.dir\RelWithDebInfo\MMapMgr.obj
+  common.dir\RelWithDebInfo\VMapFactory.obj
+  common.dir\RelWithDebInfo\VMapMgr2.obj
+  common.dir\RelWithDebInfo\WorldModelStore.obj
+  common.dir\RelWithDebInfo\MapTree.obj
+  common.dir\RelWithDebInfo\TileAssembler.obj
+  common.dir\RelWithDebInfo\GameObjectModel.obj
+  common.dir\RelWithDebInfo\ModelInstance.obj
+  common.dir\RelWithDebInfo\WorldModel.obj
+  common.dir\RelWithDebInfo\BuiltInConfig.obj
+  common.dir\RelWithDebInfo\Config.obj
+  common.dir\RelWithDebInfo\AES.obj
+  common.dir\RelWithDebInfo\ARC4.obj
+  common.dir\RelWithDebInfo\Argon2.obj
+  common.dir\RelWithDebInfo\BigNumber.obj
+  common.dir\RelWithDebInfo\CryptoRandom.obj
+  common.dir\RelWithDebInfo\OpenSSLCrypto.obj
+  common.dir\RelWithDebInfo\TOTP.obj
+  common.dir\RelWithDebInfo\AuthCrypt.obj
+  common.dir\RelWithDebInfo\SRP6.obj
+  common.dir\RelWithDebInfo\DBCFileLoader.obj
+  common.dir\RelWithDebInfo\Base32.obj
+  common.dir\RelWithDebInfo\Base64.obj
+  common.dir\RelWithDebInfo\IPLocation.obj
+  common.dir\RelWithDebInfo\Appender.obj
+  common.dir\RelWithDebInfo\AppenderConsole.obj
+  common.dir\RelWithDebInfo\AppenderFile.obj
+  common.dir\RelWithDebInfo\Log.obj
+  common.dir\RelWithDebInfo\LogMessage.obj
+  common.dir\RelWithDebInfo\LogOperation.obj
+  common.dir\RelWithDebInfo\Logger.obj
+  common.dir\RelWithDebInfo\enuminfo_AppenderConsole.obj
+  common.dir\RelWithDebInfo\enuminfo_LogCommon.obj
+  common.dir\RelWithDebInfo\Metric.obj
+  common.dir\RelWithDebInfo\DetourExtended.obj
+  common.dir\RelWithDebInfo\ProcessPriority.obj
+  common.dir\RelWithDebInfo\Threading.obj
+  common.dir\RelWithDebInfo\EventMap.obj
+  common.dir\RelWithDebInfo\EventProcessor.obj
+  common.dir\RelWithDebInfo\Random.obj
+  common.dir\RelWithDebInfo\SFMTRand.obj
+  common.dir\RelWithDebInfo\StartProcess.obj
+  common.dir\RelWithDebInfo\StringFormat.obj
+  common.dir\RelWithDebInfo\Systemd.obj
+  common.dir\RelWithDebInfo\TaskScheduler.obj
+  common.dir\RelWithDebInfo\Timer.obj
+  common.dir\RelWithDebInfo\Tokenize.obj
+  common.dir\RelWithDebInfo\Util.obj
+  common.dir\RelWithDebInfo\Errors.obj
+  common.vcxproj -> D:\repo\ezrothcore\build\src\common\RelWithDebInfo\common.lib
+FinalizeBuildStatus:
+  Suppression du fichier "common.dir\RelWithDebInfo\common.tlog\unsuccessfulbuild".
+  Mise à jour de l'horodatage "common.dir\RelWithDebInfo\common.tlog\common.lastbuildstate".
+Génération du projet "D:\repo\ezrothcore\build\src\common\common.vcxproj" terminée (cibles par défaut).
+Le projet "D:\repo\ezrothcore\build\src\server\apps\authserver.vcxproj" (8) génère "D:\repo\ezrothcore\build\src\server\database\database.vcxproj" (13) sur le nœud 1 (cibles par défaut).
+PrepareForBuild:
+  La sortie structurée est activée. La mise en forme du compilateur diagnostics reflète la hiérarchie des erreurs. Pour plus d’informations, consultez https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Création de "database.dir\RelWithDebInfo\database.tlog\unsuccessfulbuild", car "AlwaysCreate" a été spécifié.
+  Mise à jour de l'horodatage "database.dir\RelWithDebInfo\database.tlog\unsuccessfulbuild".
+CustomBuild:
+  Toutes les sorties sont à jour.
+ComputeStdModulesCompileInputs:
+  Lecture du fichier manifeste de bibliothèque 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\modules.json' qui fournit des données pour les 'microsoft/STL' de bibliothèque.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.compat.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+ClCompile:
+  Toutes les sorties sont à jour.
+  Toutes les sorties sont à jour.
+Lib:
+  Toutes les sorties sont à jour.
+  database.vcxproj -> D:\repo\ezrothcore\build\src\server\database\RelWithDebInfo\database.lib
+FinalizeBuildStatus:
+  Suppression du fichier "database.dir\RelWithDebInfo\database.tlog\unsuccessfulbuild".
+  Mise à jour de l'horodatage "database.dir\RelWithDebInfo\database.tlog\database.lastbuildstate".
+Génération du projet "D:\repo\ezrothcore\build\src\server\database\database.vcxproj" terminée (cibles par défaut).
+Le projet "D:\repo\ezrothcore\build\src\server\apps\authserver.vcxproj" (8) génère "D:\repo\ezrothcore\build\src\server\shared\shared.vcxproj" (14) sur le nœud 1 (cibles par défaut).
+PrepareForBuild:
+  La sortie structurée est activée. La mise en forme du compilateur diagnostics reflète la hiérarchie des erreurs. Pour plus d’informations, consultez https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Création de "shared.dir\RelWithDebInfo\shared.tlog\unsuccessfulbuild", car "AlwaysCreate" a été spécifié.
+  Mise à jour de l'horodatage "shared.dir\RelWithDebInfo\shared.tlog\unsuccessfulbuild".
+CustomBuild:
+  Toutes les sorties sont à jour.
+ComputeStdModulesCompileInputs:
+  Lecture du fichier manifeste de bibliothèque 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\modules.json' qui fournit des données pour les 'microsoft/STL' de bibliothèque.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.compat.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+ClCompile:
+  Toutes les sorties sont à jour.
+Lib:
+  Toutes les sorties sont à jour.
+  shared.vcxproj -> D:\repo\ezrothcore\build\src\server\shared\RelWithDebInfo\shared.lib
+FinalizeBuildStatus:
+  Suppression du fichier "shared.dir\RelWithDebInfo\shared.tlog\unsuccessfulbuild".
+  Mise à jour de l'horodatage "shared.dir\RelWithDebInfo\shared.tlog\shared.lastbuildstate".
+Génération du projet "D:\repo\ezrothcore\build\src\server\shared\shared.vcxproj" terminée (cibles par défaut).
+PrepareForBuild:
+  La sortie structurée est activée. La mise en forme du compilateur diagnostics reflète la hiérarchie des erreurs. Pour plus d’informations, consultez https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Création de "authserver.dir\RelWithDebInfo\authserver.tlog\unsuccessfulbuild", car "AlwaysCreate" a été spécifié.
+  Mise à jour de l'horodatage "authserver.dir\RelWithDebInfo\authserver.tlog\unsuccessfulbuild".
+CustomBuild:
+  Toutes les sorties sont à jour.
+ComputeStdModulesCompileInputs:
+  Lecture du fichier manifeste de bibliothèque 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\modules.json' qui fournit des données pour les 'microsoft/STL' de bibliothèque.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.compat.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+ClCompile:
+  Toutes les sorties sont à jour.
+  Toutes les sorties sont à jour.
+ResourceCompile:
+  C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\rc.exe /D WIN32 /D _WINDOWS /D NDEBUG /D "_CONF_DIR=\\\"C:/Program Files (x86)/AzerothCore\\\"" /D ENABLE_VMAP_CHECKS /D "AC_BUILD_TYPE=\\\"RelWithDebInfo\\\"" /D AC_BUILD_HAS_DEBUG_INFO=1 /D _WIN64 /D _CRT_SECURE_CPP_OVERLOAD_STANDARD_NAMES /D _CRT_SECURE_NO_WARNINGS /D _CRT_NONSTDC_NO_WARNINGS /D __STDC_LIMIT_MACROS /D NOMINMAX /D BOOST_DATE_TIME_NO_LIB /D BOOST_REGEX_NO_LIB /D BOOST_CHRONO_NO_LIB /D BOOST_SERIALIZATION_NO_LIB /D BOOST_CONFIG_SUPPRESS_OUTDATED_MESSAGE /D BOOST_ASIO_NO_DEPRECATED /D BOOST_SYSTEM_USE_UTF8 /D BOOST_BIND_NO_PLACEHOLDERS /D SFMT_MEXP=19937 /D HAVE_SSE2 /D "CMAKE_INTDIR=\\\"RelWithDebInfo\\\"" /l"0x0409" /ID:\repo\ezrothcore\src\server\apps /ID:\repo\ezrothcore\src\server\apps\authserver /ID:\repo\ezrothcore\src\server\apps\authserver\Authentication /ID:\repo\ezrothcore\src\server\apps\authserver\Server /ID:\repo\ezrothcore\build\src\server\apps\authserver /ID:\repo\ezrothcore\src\server\shared /ID:\repo\ezrothcore\src\server\shared\DataStores /ID:\repo\ezrothcore\src\server\shared\Network /ID:\repo\ezrothcore\src\server\shared\Packets /ID:\repo\ezrothcore\src\server\shared\Realms /ID:\repo\ezrothcore\src\server\shared\Secrets /ID:\repo\ezrothcore\src\server\database /ID:\repo\ezrothcore\src\server\database\Database /ID:\repo\ezrothcore\src\server\database\Database\Implementation /ID:\repo\ezrothcore\src\server\database\Logging /ID:\repo\ezrothcore\src\server\database\Updater /ID:\repo\ezrothcore\build /ID:\repo\ezrothcore\src\common /ID:\repo\ezrothcore\src\common\Asio /ID:\repo\ezrothcore\src\common\Collision /ID:\repo\ezrothcore\src\common\Collision\Management /ID:\repo\ezrothcore\src\common\Collision\Maps /ID:\repo\ezrothcore\src\common\Collision\Models /ID:\repo\ezrothcore\src\common\Configuration /ID:\repo\ezrothcore\src\common\Cryptography /ID:\repo\ezrothcore\src\common\Cryptography\Authentication /ID:\repo\ezrothcore\src\common\DataStores /ID:\repo\ezrothcore\src\common\Debugging /ID:\repo\ezrothcore\src\common\Dynamic /ID:\repo\ezrothcore\src\common\Dynamic\LinkedReference /ID:\repo\ezrothcore\src\common\Encoding /ID:\repo\ezrothcore\src\common\IPLocation /ID:\repo\ezrothcore\src\common\Logging /ID:\repo\ezrothcore\src\common\Metric /ID:\repo\ezrothcore\src\common\Navigation /ID:\repo\ezrothcore\src\common\Platform /ID:\repo\ezrothcore\src\common\Threading /ID:\repo\ezrothcore\src\common\Utilities /IC:\local\boost_1_81_0 /ID:\repo\ezrothcore\deps\argon2 /ID:\repo\ezrothcore\deps\SFMT /ID:\repo\ezrothcore\deps\utf8cpp /ID:\repo\ezrothcore\deps\fmt\include /ID:\repo\ezrothcore\deps\g3dlite\include /ID:\repo\ezrothcore\deps\zlib /ID:\repo\ezrothcore\deps\recastnavigation\Detour\Include /I"C:\OpenSSL-Win64\include" /nologo /fo"authserver.dir\RelWithDebInfo\authserver.res" D:\repo\ezrothcore\src\server\apps\authserver\authserver.rc 
+Link:
+  C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\bin\HostX64\x64\link.exe /OUT:"D:\repo\ezrothcore\build\bin\RelWithDebInfo\authserver.exe" /INCREMENTAL:NO /NOLOGO ..\shared\RelWithDebInfo\shared.lib ..\database\RelWithDebInfo\database.lib "C:\Program Files\MySQL\MySQL Server 8.4\lib\libmysql.lib" ..\..\common\RelWithDebInfo\common.lib "C:\local\boost_1_81_0\lib64-msvc-14.3\libboost_filesystem-vc143-mt-x64-1_81.lib" "C:\local\boost_1_81_0\lib64-msvc-14.3\libboost_program_options-vc143-mt-x64-1_81.lib" "C:\local\boost_1_81_0\lib64-msvc-14.3\libboost_iostreams-vc143-mt-x64-1_81.lib" "C:\local\boost_1_81_0\lib64-msvc-14.3\libboost_regex-vc143-mt-x64-1_81.lib" "C:\local\boost_1_81_0\lib64-msvc-14.3\libboost_thread-vc143-mt-x64-1_81.lib" "C:\local\boost_1_81_0\lib64-msvc-14.3\libboost_chrono-vc143-mt-x64-1_81.lib" "C:\local\boost_1_81_0\lib64-msvc-14.3\libboost_atomic-vc143-mt-x64-1_81.lib" ..\..\..\deps\argon2\RelWithDebInfo\argon2.lib ..\..\..\deps\SFMT\RelWithDebInfo\sfmt.lib "C:\OpenSSL-Win64\lib\VC\x64\MD\libssl.lib" "C:\OpenSSL-Win64\lib\VC\x64\MD\libcrypto.lib" ..\..\..\deps\fmt\RelWithDebInfo\fmt.lib ..\..\..\deps\g3dlite\RelWithDebInfo\g3dlib.lib ..\..\..\deps\recastnavigation\Detour\RelWithDebInfo\Detour.lib ..\..\..\deps\zlib\RelWithDebInfo\zlib.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:/repo/ezrothcore/build/bin/RelWithDebInfo/authserver.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"D:/repo/ezrothcore/build/src/server/apps/RelWithDebInfo/authserver.lib" /MACHINE:X64  /machine:x64 authserver.dir\RelWithDebInfo\authserver.res
+  authserver.dir\RelWithDebInfo\cmake_pch.obj
+  authserver.dir\RelWithDebInfo\Main.obj
+  authserver.dir\RelWithDebInfo\AuthCodes.obj
+  authserver.dir\RelWithDebInfo\AuthSession.obj
+  authserver.dir\RelWithDebInfo\WheatyExceptionReport.obj
+     Création de la bibliothèque D:/repo/ezrothcore/build/src/server/apps/RelWithDebInfo/authserver.lib et de l'objet D:/repo/ezrothcore/build/src/server/apps/RelWithDebInfo/authserver.exp
+  authserver.vcxproj -> D:\repo\ezrothcore\build\bin\RelWithDebInfo\authserver.exe
+PostBuildEvent:
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/src/server/apps/authserver/authserver.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  :VCEnd
+FinalizeBuildStatus:
+  Suppression du fichier "authserver.dir\RelWithDebInfo\authserver.tlog\unsuccessfulbuild".
+  Mise à jour de l'horodatage "authserver.dir\RelWithDebInfo\authserver.tlog\authserver.lastbuildstate".
+Génération du projet "D:\repo\ezrothcore\build\src\server\apps\authserver.vcxproj" terminée (cibles par défaut).
+Le projet "D:\repo\ezrothcore\build\ALL_BUILD.vcxproj" (1) génère "D:\repo\ezrothcore\build\src\server\game\game.vcxproj" (15) sur le nœud 1 (cibles par défaut).
+Le projet "D:\repo\ezrothcore\build\src\server\game\game.vcxproj" (15) génère "D:\repo\ezrothcore\build\deps\libsidecar\libsidecar.vcxproj" (16) sur le nœud 1 (cibles par défaut).
+PrepareForBuild:
+  La sortie structurée est activée. La mise en forme du compilateur diagnostics reflète la hiérarchie des erreurs. Pour plus d’informations, consultez https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Création de "libsidecar.dir\RelWithDebInfo\libsidecar.tlog\unsuccessfulbuild", car "AlwaysCreate" a été spécifié.
+  Mise à jour de l'horodatage "libsidecar.dir\RelWithDebInfo\libsidecar.tlog\unsuccessfulbuild".
+CustomBuild:
+  Toutes les sorties sont à jour.
+ComputeStdModulesCompileInputs:
+  Lecture du fichier manifeste de bibliothèque 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\modules.json' qui fournit des données pour les 'microsoft/STL' de bibliothèque.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.compat.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+ClCompile:
+  Toutes les sorties sont à jour.
+Lib:
+  Toutes les sorties sont à jour.
+  libsidecar.vcxproj -> D:\repo\ezrothcore\build\deps\libsidecar\RelWithDebInfo\libsidecar.lib
+FinalizeBuildStatus:
+  Suppression du fichier "libsidecar.dir\RelWithDebInfo\libsidecar.tlog\unsuccessfulbuild".
+  Mise à jour de l'horodatage "libsidecar.dir\RelWithDebInfo\libsidecar.tlog\libsidecar.lastbuildstate".
+Génération du projet "D:\repo\ezrothcore\build\deps\libsidecar\libsidecar.vcxproj" terminée (cibles par défaut).
+PrepareForBuild:
+  La sortie structurée est activée. La mise en forme du compilateur diagnostics reflète la hiérarchie des erreurs. Pour plus d’informations, consultez https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Création de "game.dir\RelWithDebInfo\game.tlog\unsuccessfulbuild", car "AlwaysCreate" a été spécifié.
+  Mise à jour de l'horodatage "game.dir\RelWithDebInfo\game.tlog\unsuccessfulbuild".
+CustomBuild:
+  Toutes les sorties sont à jour.
+ComputeStdModulesCompileInputs:
+  Lecture du fichier manifeste de bibliothèque 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\modules.json' qui fournit des données pour les 'microsoft/STL' de bibliothèque.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.compat.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+ClCompile:
+  Toutes les sorties sont à jour.
+  Toutes les sorties sont à jour.
+Lib:
+  Toutes les sorties sont à jour.
+  game.vcxproj -> D:\repo\ezrothcore\build\src\server\game\RelWithDebInfo\game.lib
+FinalizeBuildStatus:
+  Suppression du fichier "game.dir\RelWithDebInfo\game.tlog\unsuccessfulbuild".
+  Mise à jour de l'horodatage "game.dir\RelWithDebInfo\game.tlog\game.lastbuildstate".
+Génération du projet "D:\repo\ezrothcore\build\src\server\game\game.vcxproj" terminée (cibles par défaut).
+Le projet "D:\repo\ezrothcore\build\ALL_BUILD.vcxproj" (1) génère "D:\repo\ezrothcore\build\deps\gsoap\gsoap.vcxproj" (17) sur le nœud 1 (cibles par défaut).
+PrepareForBuild:
+  La sortie structurée est activée. La mise en forme du compilateur diagnostics reflète la hiérarchie des erreurs. Pour plus d’informations, consultez https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Création de "gsoap.dir\RelWithDebInfo\gsoap.tlog\unsuccessfulbuild", car "AlwaysCreate" a été spécifié.
+  Mise à jour de l'horodatage "gsoap.dir\RelWithDebInfo\gsoap.tlog\unsuccessfulbuild".
+CustomBuild:
+  Toutes les sorties sont à jour.
+ComputeStdModulesCompileInputs:
+  Lecture du fichier manifeste de bibliothèque 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\modules.json' qui fournit des données pour les 'microsoft/STL' de bibliothèque.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.compat.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+ClCompile:
+  Toutes les sorties sont à jour.
+Lib:
+  Toutes les sorties sont à jour.
+  gsoap.vcxproj -> D:\repo\ezrothcore\build\deps\gsoap\RelWithDebInfo\gsoap.lib
+FinalizeBuildStatus:
+  Suppression du fichier "gsoap.dir\RelWithDebInfo\gsoap.tlog\unsuccessfulbuild".
+  Mise à jour de l'horodatage "gsoap.dir\RelWithDebInfo\gsoap.tlog\gsoap.lastbuildstate".
+Génération du projet "D:\repo\ezrothcore\build\deps\gsoap\gsoap.vcxproj" terminée (cibles par défaut).
+Le projet "D:\repo\ezrothcore\build\ALL_BUILD.vcxproj" (1) génère "D:\repo\ezrothcore\build\modules\modules.vcxproj" (18) sur le nœud 1 (cibles par défaut).
+PrepareForBuild:
+  La sortie structurée est activée. La mise en forme du compilateur diagnostics reflète la hiérarchie des erreurs. Pour plus d’informations, consultez https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Création de "modules.dir\RelWithDebInfo\modules.tlog\unsuccessfulbuild", car "AlwaysCreate" a été spécifié.
+  Mise à jour de l'horodatage "modules.dir\RelWithDebInfo\modules.tlog\unsuccessfulbuild".
+CustomBuild:
+  Toutes les sorties sont à jour.
+ComputeStdModulesCompileInputs:
+  Lecture du fichier manifeste de bibliothèque 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\modules.json' qui fournit des données pour les 'microsoft/STL' de bibliothèque.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.compat.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+ClCompile:
+  C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\bin\HostX64\x64\CL.exe /c /ID:\repo\ezrothcore\modules /I"D:\repo\ezrothcore\modules\mod-TimeIsTime\src" /I"D:\repo\ezrothcore\modules\mod-ah-bot-plus\src" /I"D:\repo\ezrothcore\modules\mod-aoe-loot\src" /I"D:\repo\ezrothcore\modules\mod-auto-resurrect\src" /I"D:\repo\ezrothcore\modules\mod-autobalance\src" /I"D:\repo\ezrothcore\modules\mod-autofishing\src" /I"D:\repo\ezrothcore\modules\mod-bonus-loot\src" /I"D:\repo\ezrothcore\modules\mod-diablo-elites\src" /I"D:\repo\ezrothcore\modules\mod-dot-infinite\src" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\Ai" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\Ai\Dungeon" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\Ai\Dungeon\DungeonClear" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\Ai\Dungeon\DungeonClear\Action" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\Ai\Dungeon\DungeonClear\Data" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\Ai\Dungeon\DungeonClear\Data\Events" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\Ai\Dungeon\DungeonClear\Multiplier" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\Ai\Dungeon\DungeonClear\Overrides" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\Ai\Dungeon\DungeonClear\Settings" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\Ai\Dungeon\DungeonClear\Strategy" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\Ai\Dungeon\DungeonClear\Trigger" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\Ai\Dungeon\DungeonClear\Util" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\Ai\Dungeon\DungeonClear\Value" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\BgQueueFill" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\DungeonQueueFill" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\Lab" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\TestRun" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\Util" /I"D:\repo\ezrothcore\modules\mod-dungeon-quest-npc\src" /I"D:\repo\ezrothcore\modules\mod-flightmaster-whistle\src" /I"D:\repo\ezrothcore\modules\mod-forever-druid\src" /I"D:\repo\ezrothcore\modules\mod-forever-hunter\src" /I"D:\repo\ezrothcore\modules\mod-forever-paladin\src" /I"D:\repo\ezrothcore\modules\mod-forever-periodic-crit\src" /I"D:\repo\ezrothcore\modules\mod-forever-racials\src" /I"D:\repo\ezrothcore\modules\mod-forever-rogue\src" /I"D:\repo\ezrothcore\modules\mod-forever-shaman\src" /I"D:\repo\ezrothcore\modules\mod-gain-honor-guard\src" /I"D:\repo\ezrothcore\modules\mod-individual-progression\src" /I"D:\repo\ezrothcore\modules\mod-individual-progression\src\naxx40Scripts" /I"D:\repo\ezrothcore\modules\mod-individual-progression\src\spellScripts" /I"D:\repo\ezrothcore\modules\mod-individual-progression\src\tbcScripts" /I"D:\repo\ezrothcore\modules\mod-individual-progression\src\vanillaScripts" /I"D:\repo\ezrothcore\modules\mod-individual-progression\src\wotlkScripts" /I"D:\repo\ezrothcore\modules\mod-instant-swing\src" /I"D:\repo\ezrothcore\modules\mod-junk-to-gold\src" /I"D:\repo\ezrothcore\modules\mod-level-bag-reward\src" /I"D:\repo\ezrothcore\modules\mod-loot-beam\src" /I"D:\repo\ezrothcore\modules\mod-missing-objectives\src" /I"D:\repo\ezrothcore\modules\mod-mount-scaling\src" /I"D:\repo\ezrothcore\modules\mod-player-boost\src" /I"D:\repo\ezrothcore\modules\mod-playerbots\src" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Base" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Base\Actions" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Base\Strategy" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Base\Trigger" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Base\Util" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Base\Value" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Dk" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Dk\Strategy" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Druid" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Druid\Action" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Druid\Strategy" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Hunter" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Hunter\Strategy" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Mage" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Mage\Strategy" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Paladin" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Paladin\Actions" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Paladin\Strategy" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Priest" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Priest\Strategy" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Rogue" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Rogue\Action" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Rogue\Strategy" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Shaman" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Shaman\Strategy" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Warlock" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Warlock\Strategy" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Warrior" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Warrior\Strategy" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\AC" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\AK" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\AN" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\CoS" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\DTK" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\FoS" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\GD" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\HoL" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\HoS" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\Mech" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\MgT" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\Nex" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\OC" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\PoS" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\Ramp" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\Seth" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\TOC" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\UB" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\UK" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\UP" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\VH" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\Aq20" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\Aq40" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\Aq40\Util" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\BT" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\BWL" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\EoE" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\Gruul" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\Hyjal" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\Hyjal\Util" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\ICC" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\ICC\Action" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\Kara" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\MC" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\Mag" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\Mag\Util" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\Naxx" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\Naxx\Action" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\OS" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\Ony" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\RS" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\RS\Action" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\SSC" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\SSC\Util" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\TK" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\TK\Util" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\Uld" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\Uld\Util" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\VoA" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\ZA" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\ZG" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\World" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\World\Rpg" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\World\Rpg\Action" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\World\Rpg\Multiplier" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\World\Rpg\Strategy" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\World\Rpg\Trigger" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\World\Rpg\Value" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Bot" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Bot\Cmd" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Bot\Debug" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Bot\Engine" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Bot\Engine\Action" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Bot\Engine\Strategy" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Bot\Engine\Trigger" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Bot\Engine\Value" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Bot\Engine\WorldPacket" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Bot\Factory" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Db" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Mgr" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Mgr\GatherNode" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Mgr\Guild" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Mgr\Item" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Mgr\Move" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Mgr\Security" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Mgr\Talent" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Mgr\Text" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Mgr\Travel" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Script" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Script\WorldThr" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Util" /I"D:\repo\ezrothcore\modules\mod-playerbots-city-life\src" /I"D:\repo\ezrothcore\modules\mod-questie-bridge\src" /I"D:\repo\ezrothcore\modules\mod-rare-scout\src" /I"D:\repo\ezrothcore\modules\mod-retail-druid-forms\src" /I"D:\repo\ezrothcore\modules\mod-retail-pets\src" /I"D:\repo\ezrothcore\modules\mod-retail-shaman-totems\src" /I"D:\repo\ezrothcore\modules\mod-retail-warlock-pets\src" /I"D:\repo\ezrothcore\modules\mod-solo-lfg\src" /I"D:\repo\ezrothcore\modules\mod-spell-autotarget\src" /I"D:\repo\ezrothcore\modules\mod-transmog-plus\src" /I"D:\repo\ezrothcore\modules\mod-weather\src" /ID:\repo\ezrothcore\src\server\game /ID:\repo\ezrothcore\src\server\game\AI /ID:\repo\ezrothcore\src\server\game\AI\CoreAI /ID:\repo\ezrothcore\src\server\game\AI\ScriptedAI /ID:\repo\ezrothcore\src\server\game\AI\SmartScripts /ID:\repo\ezrothcore\src\server\game\Accounts /ID:\repo\ezrothcore\src\server\game\Achievements /ID:\repo\ezrothcore\src\server\game\Addons /ID:\repo\ezrothcore\src\server\game\ArenaSpectator /ID:\repo\ezrothcore\src\server\game\AuctionHouse /ID:\repo\ezrothcore\src\server\game\Autobroadcast /ID:\repo\ezrothcore\src\server\game\Battlefield /ID:\repo\ezrothcore\src\server\game\Battlefield\Zones /ID:\repo\ezrothcore\src\server\game\Battlegrounds /ID:\repo\ezrothcore\src\server\game\Battlegrounds\ArenaSeason /ID:\repo\ezrothcore\src\server\game\Battlegrounds\Zones /ID:\repo\ezrothcore\src\server\game\Cache /ID:\repo\ezrothcore\src\server\game\Calendar /ID:\repo\ezrothcore\src\server\game\Chat /ID:\repo\ezrothcore\src\server\game\Chat\Channels /ID:\repo\ezrothcore\src\server\game\Chat\ChatCommands /ID:\repo\ezrothcore\src\server\game\Combat /ID:\repo\ezrothcore\src\server\game\Conditions /ID:\repo\ezrothcore\src\server\game\DataStores /ID:\repo\ezrothcore\src\server\game\DungeonFinding /ID:\repo\ezrothcore\src\server\game\Entities /ID:\repo\ezrothcore\src\server\game\Entities\Corpse /ID:\repo\ezrothcore\src\server\game\Entities\Creature /ID:\repo\ezrothcore\src\server\game\Entities\DynamicObject /ID:\repo\ezrothcore\src\server\game\Entities\GameObject /ID:\repo\ezrothcore\src\server\game\Entities\Item /ID:\repo\ezrothcore\src\server\game\Entities\Item\Container /ID:\repo\ezrothcore\src\server\game\Entities\Object /ID:\repo\ezrothcore\src\server\game\Entities\Object\Updates /ID:\repo\ezrothcore\src\server\game\Entities\Pet /ID:\repo\ezrothcore\src\server\game\Entities\Player /ID:\repo\ezrothcore\src\server\game\Entities\Totem /ID:\repo\ezrothcore\src\server\game\Entities\Transport /ID:\repo\ezrothcore\src\server\game\Entities\Unit /ID:\repo\ezrothcore\src\server\game\Entities\Vehicle /ID:\repo\ezrothcore\src\server\game\Events /ID:\repo\ezrothcore\src\server\game\Globals /ID:\repo\ezrothcore\src\server\game\Grids /ID:\repo\ezrothcore\src\server\game\Grids\Cells /ID:\repo\ezrothcore\src\server\game\Grids\Notifiers /ID:\repo\ezrothcore\src\server\game\Groups /ID:\repo\ezrothcore\src\server\game\Guilds /ID:\repo\ezrothcore\src\server\game\Handlers /ID:\repo\ezrothcore\src\server\game\Instances /ID:\repo\ezrothcore\src\server\game\Loot /ID:\repo\ezrothcore\src\server\game\Mails /ID:\repo\ezrothcore\src\server\game\Maps /ID:\repo\ezrothcore\src\server\game\Misc /ID:\repo\ezrothcore\src\server\game\Miscellaneous /ID:\repo\ezrothcore\src\server\game\Modules /ID:\repo\ezrothcore\src\server\game\Motd /ID:\repo\ezrothcore\src\server\game\Movement /ID:\repo\ezrothcore\src\server\game\Movement\MovementGenerators /ID:\repo\ezrothcore\src\server\game\Movement\Spline /ID:\repo\ezrothcore\src\server\game\Movement\Waypoints /ID:\repo\ezrothcore\src\server\game\OutdoorPvP /ID:\repo\ezrothcore\src\server\game\Petitions /ID:\repo\ezrothcore\src\server\game\Pools /ID:\repo\ezrothcore\src\server\game\Quests /ID:\repo\ezrothcore\src\server\game\Reputation /ID:\repo\ezrothcore\src\server\game\Scripting /ID:\repo\ezrothcore\src\server\game\Scripting\ScriptDefines /ID:\repo\ezrothcore\src\server\game\Server /ID:\repo\ezrothcore\src\server\game\Server\Packets /ID:\repo\ezrothcore\src\server\game\Server\Protocol /ID:\repo\ezrothcore\src\server\game\Skills /ID:\repo\ezrothcore\src\server\game\Spells /ID:\repo\ezrothcore\src\server\game\Spells\Auras /ID:\repo\ezrothcore\src\server\game\TC9Sidecar /ID:\repo\ezrothcore\src\server\game\Texts /ID:\repo\ezrothcore\src\server\game\Tickets /ID:\repo\ezrothcore\src\server\game\Time /ID:\repo\ezrothcore\src\server\game\Tools /ID:\repo\ezrothcore\src\server\game\Warden /ID:\repo\ezrothcore\src\server\game\Warden\Modules /ID:\repo\ezrothcore\src\server\game\Weather /ID:\repo\ezrothcore\src\server\game\World /ID:\repo\ezrothcore\src\server\shared /ID:\repo\ezrothcore\src\server\shared\DataStores /ID:\repo\ezrothcore\src\server\shared\Network /ID:\repo\ezrothcore\src\server\shared\Packets /ID:\repo\ezrothcore\src\server\shared\Realms /ID:\repo\ezrothcore\src\server\shared\Secrets /ID:\repo\ezrothcore\src\server\database /ID:\repo\ezrothcore\src\server\database\Database /ID:\repo\ezrothcore\src\server\database\Database\Implementation /ID:\repo\ezrothcore\src\server\database\Logging /ID:\repo\ezrothcore\src\server\database\Updater /ID:\repo\ezrothcore\build /ID:\repo\ezrothcore\src\common /ID:\repo\ezrothcore\src\common\Asio /ID:\repo\ezrothcore\src\common\Collision /ID:\repo\ezrothcore\src\common\Collision\Management /ID:\repo\ezrothcore\src\common\Collision\Maps /ID:\repo\ezrothcore\src\common\Collision\Models /ID:\repo\ezrothcore\src\common\Configuration /ID:\repo\ezrothcore\src\common\Cryptography /ID:\repo\ezrothcore\src\common\Cryptography\Authentication /ID:\repo\ezrothcore\src\common\DataStores /ID:\repo\ezrothcore\src\common\Debugging /ID:\repo\ezrothcore\src\common\Dynamic /ID:\repo\ezrothcore\src\common\Dynamic\LinkedReference /ID:\repo\ezrothcore\src\common\Encoding /ID:\repo\ezrothcore\src\common\IPLocation /ID:\repo\ezrothcore\src\common\Logging /ID:\repo\ezrothcore\src\common\Metric /ID:\repo\ezrothcore\src\common\Navigation /ID:\repo\ezrothcore\src\common\Platform /ID:\repo\ezrothcore\src\common\Threading /ID:\repo\ezrothcore\src\common\Utilities /IC:\local\boost_1_81_0 /ID:\repo\ezrothcore\deps\argon2 /ID:\repo\ezrothcore\deps\SFMT /ID:\repo\ezrothcore\deps\utf8cpp /ID:\repo\ezrothcore\deps\fmt\include /ID:\repo\ezrothcore\deps\g3dlite\include /ID:\repo\ezrothcore\deps\zlib /ID:\repo\ezrothcore\deps\recastnavigation\Detour\Include /Zi /nologo /W1 /WX- /diagnostics:column /MP /O2 /Ob1 /D _MBCS /D WIN32 /D _WINDOWS /D NDEBUG /D _USE_MATH_DEFINES= /D MOD_PLAYERBOTS /D DC_CORE_HAS_ON_PACKET_SENT=1 /D "_CONF_DIR=\"C:/Program Files (x86)/AzerothCore\"" /D ENABLE_VMAP_CHECKS /D "AC_BUILD_TYPE=\"RelWithDebInfo\"" /D AC_BUILD_HAS_DEBUG_INFO=1 /D _WIN64 /D _CRT_SECURE_CPP_OVERLOAD_STANDARD_NAMES /D _CRT_SECURE_NO_WARNINGS /D _CRT_NONSTDC_NO_WARNINGS /D __STDC_LIMIT_MACROS /D NOMINMAX /D BOOST_DATE_TIME_NO_LIB /D BOOST_REGEX_NO_LIB /D BOOST_CHRONO_NO_LIB /D BOOST_SERIALIZATION_NO_LIB /D BOOST_CONFIG_SUPPRESS_OUTDATED_MESSAGE /D BOOST_ASIO_NO_DEPRECATED /D BOOST_SYSTEM_USE_UTF8 /D BOOST_BIND_NO_PLACEHOLDERS /D SFMT_MEXP=19937 /D HAVE_SSE2 /D "CMAKE_INTDIR=\"RelWithDebInfo\"" /Zc:preprocessor /EHsc /MD /std:c++20 /Fo"modules.dir\RelWithDebInfo\\" /Fd"D:\repo\ezrothcore\build\modules\RelWithDebInfo\modules.pdb" /external:W0 /TP /wd4351 /wd4091 /wd4996 /wd4985 /wd4244 /wd4267 /wd4619 /wd4512 /errorReport:queue /we4263 /we4264  /external:I "C:/Program Files/MySQL/MySQL Server 8.4/include" /external:I "C:/OpenSSL-Win64/include" /utf-8 /w34100 /w34101 /w34189 /w34389 "D:\repo\ezrothcore\modules\mod-diablo-elites\src\mod_diablo_elites.cpp"
+  mod_diablo_elites.cpp
+  Toutes les sorties sont à jour.
+  Toutes les sorties sont à jour.
+  Toutes les sorties sont à jour.
+Lib:
+  C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\bin\HostX64\x64\Lib.exe /OUT:"D:\repo\ezrothcore\build\modules\RelWithDebInfo\modules.lib" /NOLOGO /MACHINE:X64  /machine:x64 modules.dir\RelWithDebInfo\ModulesLoader.obj
+  modules.dir\RelWithDebInfo\TimeIsTime.obj
+  modules.dir\RelWithDebInfo\mod_TimeIsTime_loader.obj
+  modules.dir\RelWithDebInfo\AuctionHouseBot.obj
+  modules.dir\RelWithDebInfo\AuctionHouseBotScript.obj
+  modules.dir\RelWithDebInfo\ah_bot_loader.obj
+  modules.dir\RelWithDebInfo\aoe_loot.obj
+  modules.dir\RelWithDebInfo\aoe_loot_loader.obj
+  modules.dir\RelWithDebInfo\AR_loader.obj
+  modules.dir\RelWithDebInfo\mod_auto_resurrect.obj
+  modules.dir\RelWithDebInfo\ABAllCreatureScript.obj
+  modules.dir\RelWithDebInfo\ABAllMapScript.obj
+  modules.dir\RelWithDebInfo\ABCommandScript.obj
+  modules.dir\RelWithDebInfo\ABConfig.obj
+  modules.dir\RelWithDebInfo\ABGameObjectScript.obj
+  modules.dir\RelWithDebInfo\ABGlobalScript.obj
+  modules.dir\RelWithDebInfo\ABModuleScript.obj
+  modules.dir\RelWithDebInfo\ABPlayerScript.obj
+  modules.dir\RelWithDebInfo\ABScriptMgr.obj
+  modules.dir\RelWithDebInfo\ABUnitScript.obj
+  modules.dir\RelWithDebInfo\ABUtils.obj
+  modules.dir\RelWithDebInfo\ABWorldScript.obj
+  modules.dir\RelWithDebInfo\AB_loader.obj
+  modules.dir\RelWithDebInfo\AutoBalance.obj
+  modules.dir\RelWithDebInfo\Message.obj
+  modules.dir\RelWithDebInfo\mod_autofishing.obj
+  modules.dir\RelWithDebInfo\mod_bonus_loot.obj
+  modules.dir\RelWithDebInfo\mod_diablo_elites.obj
+  modules.dir\RelWithDebInfo\mod_dot_infinite.obj
+  modules.dir\RelWithDebInfo\mod_dot_infinite_loader.obj
+  modules.dir\RelWithDebInfo\DcModuleEnable.obj
+  modules.dir\RelWithDebInfo\DcStrategyGate.obj
+  modules.dir\RelWithDebInfo\DungeonClearAddonHook.obj
+  modules.dir\RelWithDebInfo\DungeonClearCommand.obj
+  modules.dir\RelWithDebInfo\DungeonClearModule.obj
+  modules.dir\RelWithDebInfo\mod_dungeon_clear_loader.obj
+  modules.dir\RelWithDebInfo\BetterLootRollAction.obj
+  modules.dir\RelWithDebInfo\DcActionShared.obj
+  modules.dir\RelWithDebInfo\DcAdvanceAction.obj
+  modules.dir\RelWithDebInfo\DcChessPieceAction.obj
+  modules.dir\RelWithDebInfo\DcEngageActions.obj
+  modules.dir\RelWithDebInfo\DcFollowerActions.obj
+  modules.dir\RelWithDebInfo\DcHakkar.obj
+  modules.dir\RelWithDebInfo\DcHorStayAheadAction.obj
+  modules.dir\RelWithDebInfo\DcIronHallSafeSpotAction.obj
+  modules.dir\RelWithDebInfo\DcLyceumCloseUpAction.obj
+  modules.dir\RelWithDebInfo\DcOculusRiderAction.obj
+  modules.dir\RelWithDebInfo\DcPullActions.obj
+  modules.dir\RelWithDebInfo\DcRazorgoreActions.obj
+  modules.dir\RelWithDebInfo\DcSuppressionTransitActions.obj
+  modules.dir\RelWithDebInfo\DungeonClearChatActions.obj
+  modules.dir\RelWithDebInfo\StayDeadAction.obj
+  modules.dir\RelWithDebInfo\BossPullbackRegistry.obj
+  modules.dir\RelWithDebInfo\BossSpawnIndex.obj
+  modules.dir\RelWithDebInfo\DcCombatPurgeRegistry.obj
+  modules.dir\RelWithDebInfo\DcHazardRegistry.obj
+  modules.dir\RelWithDebInfo\DcNavPenaltyRegistry.obj
+  modules.dir\RelWithDebInfo\DcNeverTargetRegistry.obj
+  modules.dir\RelWithDebInfo\DcSocialQuarantineRegistry.obj
+  modules.dir\RelWithDebInfo\DcTargetExclusionRegistry.obj
+  modules.dir\RelWithDebInfo\DungeonClearRouteRegistry.obj
+  modules.dir\RelWithDebInfo\DungeonEventRegistry.obj
+  modules.dir\RelWithDebInfo\DungeonSpawnGraph.obj
+  modules.dir\RelWithDebInfo\DungeonWingRegistry.obj
+  modules.dir\RelWithDebInfo\FightInPlaceRegistry.obj
+  modules.dir\RelWithDebInfo\HealLeashRegistry.obj
+  modules.dir\RelWithDebInfo\RoomAggroRegistry.obj
+  modules.dir\RelWithDebInfo\RouteSweepRegistry.obj
+  modules.dir\RelWithDebInfo\ScriptedPullRegistry.obj
+  modules.dir\RelWithDebInfo\SealedEncounterRegistry.obj
+  modules.dir\RelWithDebInfo\AhnkahetEvents.obj
+  modules.dir\RelWithDebInfo\ArcatrazEvents.obj
+  modules.dir\RelWithDebInfo\AzjolNerubEvents.obj
+  modules.dir\RelWithDebInfo\BlackMorassEvents.obj
+  modules.dir\RelWithDebInfo\BlackfathomDeepsEvents.obj
+  modules.dir\RelWithDebInfo\BlackrockDepthsEvents.obj
+  modules.dir\RelWithDebInfo\BlackrockSpireEvents.obj
+  modules.dir\RelWithDebInfo\BlackwingLairEvents.obj
+  modules.dir\RelWithDebInfo\BloodFurnaceEvents.obj
+  modules.dir\RelWithDebInfo\CullingOfStratholmeEvents.obj
+  modules.dir\RelWithDebInfo\DeadminesEvents.obj
+  modules.dir\RelWithDebInfo\DireMaulEvents.obj
+  modules.dir\RelWithDebInfo\DrakTharonKeepEvents.obj
+  modules.dir\RelWithDebInfo\GundrakEvents.obj
+  modules.dir\RelWithDebInfo\HallsOfLightningEvents.obj
+  modules.dir\RelWithDebInfo\HallsOfReflectionEvents.obj
+  modules.dir\RelWithDebInfo\HallsOfStoneEvents.obj
+  modules.dir\RelWithDebInfo\HellfireRampartsEvents.obj
+  modules.dir\RelWithDebInfo\KarazhanEvents.obj
+  modules.dir\RelWithDebInfo\MaraudonEvents.obj
+  modules.dir\RelWithDebInfo\MechanarEvents.obj
+  modules.dir\RelWithDebInfo\MoltenCoreEvents.obj
+  modules.dir\RelWithDebInfo\NexusEvents.obj
+  modules.dir\RelWithDebInfo\OculusEvents.obj
+  modules.dir\RelWithDebInfo\OldHillsbradEvents.obj
+  modules.dir\RelWithDebInfo\PitOfSaronEvents.obj
+  modules.dir\RelWithDebInfo\RazorfenDownsEvents.obj
+  modules.dir\RelWithDebInfo\ScarletMonasteryEvents.obj
+  modules.dir\RelWithDebInfo\ScholomanceEvents.obj
+  modules.dir\RelWithDebInfo\SethekkHallsEvents.obj
+  modules.dir\RelWithDebInfo\ShadowfangKeepEvents.obj
+  modules.dir\RelWithDebInfo\SharedConditions.obj
+  modules.dir\RelWithDebInfo\ShatteredHallsEvents.obj
+  modules.dir\RelWithDebInfo\SlavePensEvents.obj
+  modules.dir\RelWithDebInfo\SteamvaultEvents.obj
+  modules.dir\RelWithDebInfo\StratholmeEvents.obj
+  modules.dir\RelWithDebInfo\SunkenTempleEvents.obj
+  modules.dir\RelWithDebInfo\TempleOfAhnQirajEvents.obj
+  modules.dir\RelWithDebInfo\TrialOfTheChampionEvents.obj
+  modules.dir\RelWithDebInfo\UldamanEvents.obj
+  modules.dir\RelWithDebInfo\UnderbogEvents.obj
+  modules.dir\RelWithDebInfo\UtgardeKeepEvents.obj
+  modules.dir\RelWithDebInfo\UtgardePinnacleEvents.obj
+  modules.dir\RelWithDebInfo\VioletHoldEvents.obj
+  modules.dir\RelWithDebInfo\WailingCavernsEvents.obj
+  modules.dir\RelWithDebInfo\ZulFarrakEvents.obj
+  modules.dir\RelWithDebInfo\ZulGurubEvents.obj
+  modules.dir\RelWithDebInfo\DungeonClearMultiplier.obj
+  modules.dir\RelWithDebInfo\BlackMorassDriver.obj
+  modules.dir\RelWithDebInfo\BlackwingLairDriver.obj
+  modules.dir\RelWithDebInfo\BossRosterRegistry.obj
+  modules.dir\RelWithDebInfo\CullingOfStratholmeDriver.obj
+  modules.dir\RelWithDebInfo\HallsOfLightningDriver.obj
+  modules.dir\RelWithDebInfo\HallsOfReflectionDriver.obj
+  modules.dir\RelWithDebInfo\HallsOfStoneDriver.obj
+  modules.dir\RelWithDebInfo\KarazhanChessDriver.obj
+  modules.dir\RelWithDebInfo\ObjectiveHookRegistry.obj
+  modules.dir\RelWithDebInfo\OculusDriver.obj
+  modules.dir\RelWithDebInfo\PitOfSaronDriver.obj
+  modules.dir\RelWithDebInfo\TrialOfTheChampionDriver.obj
+  modules.dir\RelWithDebInfo\UtgardePinnacleDriver.obj
+  modules.dir\RelWithDebInfo\VioletHoldDriver.obj
+  modules.dir\RelWithDebInfo\DcSettings.obj
+  modules.dir\RelWithDebInfo\DungeonClearStrategy.obj
+  modules.dir\RelWithDebInfo\DungeonClearTriggers.obj
+  modules.dir\RelWithDebInfo\ChunkedPathfinder.obj
+  modules.dir\RelWithDebInfo\CorridorCenter.obj
+  modules.dir\RelWithDebInfo\DcBossStandDown.obj
+  modules.dir\RelWithDebInfo\DcBreathProvision.obj
+  modules.dir\RelWithDebInfo\DcCombatFlag.obj
+  modules.dir\RelWithDebInfo\DcCombatPurge.obj
+  modules.dir\RelWithDebInfo\DcDifficulty.obj
+  modules.dir\RelWithDebInfo\DcDoorIndex.obj
+  modules.dir\RelWithDebInfo\DcEngageGeometry.obj
+  modules.dir\RelWithDebInfo\DcFirstContact.obj
+  modules.dir\RelWithDebInfo\DcFlightLeg.obj
+  modules.dir\RelWithDebInfo\DcFollowerLifecycle.obj
+  modules.dir\RelWithDebInfo\DcHazard.obj
+  modules.dir\RelWithDebInfo\DcLeaderSignal.obj
+  modules.dir\RelWithDebInfo\DcLootPolicy.obj
+  modules.dir\RelWithDebInfo\DcMovement.obj
+  modules.dir\RelWithDebInfo\DcNoStopZone.obj
+  modules.dir\RelWithDebInfo\DcPartyState.obj
+  modules.dir\RelWithDebInfo\DcPartyWideChain.obj
+  modules.dir\RelWithDebInfo\DcPathWorker.obj
+  modules.dir\RelWithDebInfo\DcPullBrake.obj
+  modules.dir\RelWithDebInfo\DcPullDecision.obj
+  modules.dir\RelWithDebInfo\DcPullDecisionIo.obj
+  modules.dir\RelWithDebInfo\DcPullPlanner.obj
+  modules.dir\RelWithDebInfo\DcRaidMuster.obj
+  modules.dir\RelWithDebInfo\DcRegroupDecision.obj
+  modules.dir\RelWithDebInfo\DcRezRecovery.obj
+  modules.dir\RelWithDebInfo\DcRouteFilter.obj
+  modules.dir\RelWithDebInfo\DcRunProgress.obj
+  modules.dir\RelWithDebInfo\DcRunWing.obj
+  modules.dir\RelWithDebInfo\DcSmartRest.obj
+  modules.dir\RelWithDebInfo\DcSmartRestDecision.obj
+  modules.dir\RelWithDebInfo\DcSocialQuarantine.obj
+  modules.dir\RelWithDebInfo\DcStatusPublisher.obj
+  modules.dir\RelWithDebInfo\DcStrandedRecovery.obj
+  modules.dir\RelWithDebInfo\DcSuppressionTransit.obj
+  modules.dir\RelWithDebInfo\DcTankForm.obj
+  modules.dir\RelWithDebInfo\DcTargeting.obj
+  modules.dir\RelWithDebInfo\DcTickMemo.obj
+  modules.dir\RelWithDebInfo\DcWaitAtBossDecision.obj
+  modules.dir\RelWithDebInfo\DcZoneLine.obj
+  modules.dir\RelWithDebInfo\DungeonClearApproach.obj
+  modules.dir\RelWithDebInfo\DungeonClearApproachIo.obj
+  modules.dir\RelWithDebInfo\DungeonClearGeometry.obj
+  modules.dir\RelWithDebInfo\DungeonClearMath.obj
+  modules.dir\RelWithDebInfo\DungeonEventExecutor.obj
+  modules.dir\RelWithDebInfo\DungeonPathFollower.obj
+  modules.dir\RelWithDebInfo\LongRangePathfinder.obj
+  modules.dir\RelWithDebInfo\NavmeshSnap.obj
+  modules.dir\RelWithDebInfo\StridedPathfinder.obj
+  modules.dir\RelWithDebInfo\SwimPathfinder.obj
+  modules.dir\RelWithDebInfo\DungeonBossesValue.obj
+  modules.dir\RelWithDebInfo\DungeonClearBlockingDoorValue.obj
+  modules.dir\RelWithDebInfo\DungeonClearDpsTargetValue.obj
+  modules.dir\RelWithDebInfo\DungeonClearFarTargetsValue.obj
+  modules.dir\RelWithDebInfo\DungeonClearGroundHazardsValue.obj
+  modules.dir\RelWithDebInfo\DungeonClearHazardsValue.obj
+  modules.dir\RelWithDebInfo\DungeonClearHealTargetValue.obj
+  modules.dir\RelWithDebInfo\DungeonClearLiveBossValue.obj
+  modules.dir\RelWithDebInfo\DungeonClearPartyMemberToHealValue.obj
+  modules.dir\RelWithDebInfo\DungeonClearPartyTankValue.obj
+  modules.dir\RelWithDebInfo\DungeonClearPullModeCurrentValue.obj
+  modules.dir\RelWithDebInfo\DungeonClearPullTargetValue.obj
+  modules.dir\RelWithDebInfo\DungeonClearRoomTrashValue.obj
+  modules.dir\RelWithDebInfo\DungeonClearTrapHazardsValue.obj
+  modules.dir\RelWithDebInfo\NextDungeonBossValue.obj
+  modules.dir\RelWithDebInfo\DcBgQueueFillHooks.obj
+  modules.dir\RelWithDebInfo\DcBgQueueFillJob.obj
+  modules.dir\RelWithDebInfo\DcBgQueueFillManager.obj
+  modules.dir\RelWithDebInfo\DcBgQueueFillPlanner.obj
+  modules.dir\RelWithDebInfo\DcDungeonQueueFillHooks.obj
+  modules.dir\RelWithDebInfo\DcDungeonQueueFillJob.obj
+  modules.dir\RelWithDebInfo\DcDungeonQueueFillManager.obj
+  modules.dir\RelWithDebInfo\DcDungeonQueueFillPlanner.obj
+  modules.dir\RelWithDebInfo\DcLabHooks.obj
+  modules.dir\RelWithDebInfo\DcLabInject.obj
+  modules.dir\RelWithDebInfo\DcLabJob.obj
+  modules.dir\RelWithDebInfo\DcLabJson.obj
+  modules.dir\RelWithDebInfo\DcLabManager.obj
+  modules.dir\RelWithDebInfo\DcLabOracles.obj
+  modules.dir\RelWithDebInfo\DcLabPuppet.obj
+  modules.dir\RelWithDebInfo\DcLabRecorder.obj
+  modules.dir\RelWithDebInfo\DcLabScenario.obj
+  modules.dir\RelWithDebInfo\DcLabTrace.obj
+  modules.dir\RelWithDebInfo\DcLabTrigger.obj
+  modules.dir\RelWithDebInfo\DcDiagSnapshot.obj
+  modules.dir\RelWithDebInfo\DcTestAreaTriggers.obj
+  modules.dir\RelWithDebInfo\DcTestComp.obj
+  modules.dir\RelWithDebInfo\DcTestDriver.obj
+  modules.dir\RelWithDebInfo\DcTestDungeonRegistry.obj
+  modules.dir\RelWithDebInfo\DcTestGearTiers.obj
+  modules.dir\RelWithDebInfo\DcTestPlan.obj
+  modules.dir\RelWithDebInfo\DcTestPlanManager.obj
+  modules.dir\RelWithDebInfo\DcTestPlanSummary.obj
+  modules.dir\RelWithDebInfo\DcTestRoster.obj
+  modules.dir\RelWithDebInfo\DcTestRunJob.obj
+  modules.dir\RelWithDebInfo\DcTestRunLiveJson.obj
+  modules.dir\RelWithDebInfo\DcTestRunManager.obj
+  modules.dir\RelWithDebInfo\DcTestRunRecord.obj
+  modules.dir\RelWithDebInfo\DcTestRunSelect.obj
+  modules.dir\RelWithDebInfo\DcTestRunVerdict.obj
+  modules.dir\RelWithDebInfo\DcWipeContext.obj
+  modules.dir\RelWithDebInfo\DcBotProvisioning.obj
+  modules.dir\RelWithDebInfo\DcDungeonAccess.obj
+  modules.dir\RelWithDebInfo\DcPoolBots.obj
+  modules.dir\RelWithDebInfo\DcProvisionBudget.obj
+  modules.dir\RelWithDebInfo\DcSpectator.obj
+  modules.dir\RelWithDebInfo\DcWatchHop.obj
+  modules.dir\RelWithDebInfo\DungeonQuestNpc.obj
+  modules.dir\RelWithDebInfo\mod_dungeon_quest_npc_loader.obj
+  modules.dir\RelWithDebInfo\flightmaster_whistle.obj
+  modules.dir\RelWithDebInfo\mod_flightmaster_whistle_gift.obj
+  modules.dir\RelWithDebInfo\mod_flightmaster_whistle_itemscript.obj
+  modules.dir\RelWithDebInfo\mod_flightmaster_whistle_loader.obj
+  modules.dir\RelWithDebInfo\mod_flightmaster_whistle_worldscript.obj
+  modules.dir\RelWithDebInfo\ForeverDruid.obj
+  modules.dir\RelWithDebInfo\mod_forever_druid_loader.obj
+  modules.dir\RelWithDebInfo\ForeverHunter.obj
+  modules.dir\RelWithDebInfo\mod_forever_hunter_loader.obj
+  modules.dir\RelWithDebInfo\ForeverPaladin.obj
+  modules.dir\RelWithDebInfo\mod_forever_paladin_loader.obj
+  modules.dir\RelWithDebInfo\ForeverPeriodicCrit.obj
+  modules.dir\RelWithDebInfo\mod_forever_periodic_crit_loader.obj
+  modules.dir\RelWithDebInfo\ForeverRacials.obj
+  modules.dir\RelWithDebInfo\mod_forever_racials_loader.obj
+  modules.dir\RelWithDebInfo\ForeverRogue.obj
+  modules.dir\RelWithDebInfo\mod_forever_rogue_loader.obj
+  modules.dir\RelWithDebInfo\ForeverShaman.obj
+  modules.dir\RelWithDebInfo\mod_forever_shaman_loader.obj
+  modules.dir\RelWithDebInfo\GHG_loader.obj
+  modules.dir\RelWithDebInfo\GainHonorGuard.obj
+  modules.dir\RelWithDebInfo\IndividualProgression.obj
+  modules.dir\RelWithDebInfo\IndividualProgressionAwareness.obj
+  modules.dir\RelWithDebInfo\IndividualProgressionBG.obj
+  modules.dir\RelWithDebInfo\IndividualProgressionPlayer.obj
+  modules.dir\RelWithDebInfo\IndividualProgressionPvP.obj
+  modules.dir\RelWithDebInfo\IndividualProgression_loader.obj
+  modules.dir\RelWithDebInfo\cs_individualProgression.obj
+  modules.dir\RelWithDebInfo\boss_anubrekhan_40.obj
+  modules.dir\RelWithDebInfo\boss_faerlina_40.obj
+  modules.dir\RelWithDebInfo\boss_four_horsemen_40.obj
+  modules.dir\RelWithDebInfo\boss_gluth_40.obj
+  modules.dir\RelWithDebInfo\boss_gothik_40.obj
+  modules.dir\RelWithDebInfo\boss_grobbulus_40.obj
+  modules.dir\RelWithDebInfo\boss_heigan_40.obj
+  modules.dir\RelWithDebInfo\boss_kelthuzad_40.obj
+  modules.dir\RelWithDebInfo\boss_loatheb_40.obj
+  modules.dir\RelWithDebInfo\boss_maexxna_40.obj
+  modules.dir\RelWithDebInfo\boss_noth_40.obj
+  modules.dir\RelWithDebInfo\boss_patchwerk_40.obj
+  modules.dir\RelWithDebInfo\boss_razuvious_40.obj
+  modules.dir\RelWithDebInfo\boss_sapphiron_40.obj
+  modules.dir\RelWithDebInfo\boss_thaddius_40.obj
+  modules.dir\RelWithDebInfo\custom_creatures_40.obj
+  modules.dir\RelWithDebInfo\custom_gameobjects_40.obj
+  modules.dir\RelWithDebInfo\custom_scripts_40.obj
+  modules.dir\RelWithDebInfo\custom_spells_40.obj
+  modules.dir\RelWithDebInfo\instance_naxxramas.obj
+  modules.dir\RelWithDebInfo\omarion.obj
+  modules.dir\RelWithDebInfo\spellScripts.obj
+  modules.dir\RelWithDebInfo\caverns_of_time.obj
+  modules.dir\RelWithDebInfo\instance_karazhan.obj
+  modules.dir\RelWithDebInfo\isle_of_queldanas.obj
+  modules.dir\RelWithDebInfo\serpentshrine_cavern.obj
+  modules.dir\RelWithDebInfo\the_eye.obj
+  modules.dir\RelWithDebInfo\aq_scripts.obj
+  modules.dir\RelWithDebInfo\aq_we_progress.obj
+  modules.dir\RelWithDebInfo\aq_we_scripts.obj
+  modules.dir\RelWithDebInfo\boss_chromaggus.obj
+  modules.dir\RelWithDebInfo\boss_drakkisath.obj
+  modules.dir\RelWithDebInfo\boss_lord_kazzak.obj
+  modules.dir\RelWithDebInfo\boss_onyxia.obj
+  modules.dir\RelWithDebInfo\instance_blackrock_depths.obj
+  modules.dir\RelWithDebInfo\instance_blackrock_spire.obj
+  modules.dir\RelWithDebInfo\instance_maraudon.obj
+  modules.dir\RelWithDebInfo\instance_molten_core.obj
+  modules.dir\RelWithDebInfo\instance_onyxias_lair.obj
+  modules.dir\RelWithDebInfo\instance_stratholme.obj
+  modules.dir\RelWithDebInfo\quest_jail_break.obj
+  modules.dir\RelWithDebInfo\quest_the_masquerade.obj
+  modules.dir\RelWithDebInfo\IppWotlkModdedScripts.obj
+  modules.dir\RelWithDebInfo\npc_archmage_timear.obj
+  modules.dir\RelWithDebInfo\mod_instant_swing.obj
+  modules.dir\RelWithDebInfo\mod_instant_swing_loader.obj
+  modules.dir\RelWithDebInfo\mod_junk_to_gold.obj
+  modules.dir\RelWithDebInfo\mod_level_bag_reward.obj
+  modules.dir\RelWithDebInfo\mod_loot_beam.obj
+  modules.dir\RelWithDebInfo\mod_loot_beam_loader.obj
+  modules.dir\RelWithDebInfo\mo_loader.obj
+  modules.dir\RelWithDebInfo\MountScaling.obj
+  modules.dir\RelWithDebInfo\MountScaling_loader.obj
+  modules.dir\RelWithDebInfo\mod_player_boost.obj
+  modules.dir\RelWithDebInfo\PlayerbotAIConfig.obj
+  modules.dir\RelWithDebInfo\AcceptBattlegroundInvitationAction.obj
+  modules.dir\RelWithDebInfo\AcceptDuelAction.obj
+  modules.dir\RelWithDebInfo\AcceptInvitationAction.obj
+  modules.dir\RelWithDebInfo\AcceptQuestAction.obj
+  modules.dir\RelWithDebInfo\AcceptResurrectAction.obj
+  modules.dir\RelWithDebInfo\AddLootAction.obj
+  modules.dir\RelWithDebInfo\AreaTriggerAction.obj
+  modules.dir\RelWithDebInfo\ArenaTeamActions.obj
+  modules.dir\RelWithDebInfo\AttackAction.obj
+  modules.dir\RelWithDebInfo\AutoMaintenanceOnLevelupAction.obj
+  modules.dir\RelWithDebInfo\BankAction.obj
+  modules.dir\RelWithDebInfo\BattleGroundJoinAction.obj
+  modules.dir\RelWithDebInfo\BattleGroundTactics.obj
+  modules.dir\RelWithDebInfo\BossAuraActions.obj
+  modules.dir\RelWithDebInfo\BotStateActions.obj
+  modules.dir\RelWithDebInfo\BuffAction.obj
+  modules.dir\RelWithDebInfo\BuyAction.obj
+  modules.dir\RelWithDebInfo\CancelChannelAction.obj
+  modules.dir\RelWithDebInfo\CastCustomSpellAction.obj
+  modules.dir\RelWithDebInfo\ChangeChatAction.obj
+  modules.dir\RelWithDebInfo\ChangeStrategyAction.obj
+  modules.dir\RelWithDebInfo\ChangeTalentsAction.obj
+  modules.dir\RelWithDebInfo\ChatShortcutActions.obj
+  modules.dir\RelWithDebInfo\CheatAction.obj
+  modules.dir\RelWithDebInfo\CheckMailAction.obj
+  modules.dir\RelWithDebInfo\CheckMountStateAction.obj
+  modules.dir\RelWithDebInfo\CheckValuesAction.obj
+  modules.dir\RelWithDebInfo\ChooseRpgTargetAction.obj
+  modules.dir\RelWithDebInfo\ChooseTargetActions.obj
+  modules.dir\RelWithDebInfo\ChooseTravelTargetAction.obj
+  modules.dir\RelWithDebInfo\CustomStrategyEditAction.obj
+  modules.dir\RelWithDebInfo\DebugAction.obj
+  modules.dir\RelWithDebInfo\DelayAction.obj
+  modules.dir\RelWithDebInfo\DestroyItemAction.obj
+  modules.dir\RelWithDebInfo\DropQuestAction.obj
+  modules.dir\RelWithDebInfo\EmoteAction.obj
+  modules.dir\RelWithDebInfo\EquipAction.obj
+  modules.dir\RelWithDebInfo\EquipGlyphsAction.obj
+  modules.dir\RelWithDebInfo\FishingAction.obj
+  modules.dir\RelWithDebInfo\FlagAction.obj
+  modules.dir\RelWithDebInfo\FollowActions.obj
+  modules.dir\RelWithDebInfo\FoodActions.obj
+  modules.dir\RelWithDebInfo\GenericSpellActions.obj
+  modules.dir\RelWithDebInfo\GiveItemAction.obj
+  modules.dir\RelWithDebInfo\GoAction.obj
+  modules.dir\RelWithDebInfo\GossipHelloAction.obj
+  modules.dir\RelWithDebInfo\GreetAction.obj
+  modules.dir\RelWithDebInfo\GuildAcceptAction.obj
+  modules.dir\RelWithDebInfo\GuildBankAction.obj
+  modules.dir\RelWithDebInfo\GuildCreateActions.obj
+  modules.dir\RelWithDebInfo\GuildManagementActions.obj
+  modules.dir\RelWithDebInfo\HelpAction.obj
+  modules.dir\RelWithDebInfo\HireAction.obj
+  modules.dir\RelWithDebInfo\ImbueAction.obj
+  modules.dir\RelWithDebInfo\InventoryAction.obj
+  modules.dir\RelWithDebInfo\InventoryChangeFailureAction.obj
+  modules.dir\RelWithDebInfo\InviteToGroupAction.obj
+  modules.dir\RelWithDebInfo\LeaveGroupAction.obj
+  modules.dir\RelWithDebInfo\LfgActions.obj
+  modules.dir\RelWithDebInfo\ListQuestsActions.obj
+  modules.dir\RelWithDebInfo\ListSpellsAction.obj
+  modules.dir\RelWithDebInfo\LogLevelAction.obj
+  modules.dir\RelWithDebInfo\LootAction.obj
+  modules.dir\RelWithDebInfo\LootRollAction.obj
+  modules.dir\RelWithDebInfo\LootStrategyAction.obj
+  modules.dir\RelWithDebInfo\MailAction.obj
+  modules.dir\RelWithDebInfo\MoveToRpgTargetAction.obj
+  modules.dir\RelWithDebInfo\MoveToTravelTargetAction.obj
+  modules.dir\RelWithDebInfo\MovementActions.obj
+  modules.dir\RelWithDebInfo\OpenItemAction.obj
+  modules.dir\RelWithDebInfo\OutfitAction.obj
+  modules.dir\RelWithDebInfo\PassLeadershipToMasterAction.obj
+  modules.dir\RelWithDebInfo\PetitionSignAction.obj
+  modules.dir\RelWithDebInfo\PetsAction.obj
+  modules.dir\RelWithDebInfo\PositionAction.obj
+  modules.dir\RelWithDebInfo\PullActions.obj
+  modules.dir\RelWithDebInfo\QueryItemUsageAction.obj
+  modules.dir\RelWithDebInfo\QueryQuestAction.obj
+  modules.dir\RelWithDebInfo\QuestAction.obj
+  modules.dir\RelWithDebInfo\QuestConfirmAcceptAction.obj
+  modules.dir\RelWithDebInfo\RandomBotUpdateAction.obj
+  modules.dir\RelWithDebInfo\RangeAction.obj
+  modules.dir\RelWithDebInfo\ReachTargetActions.obj
+  modules.dir\RelWithDebInfo\ReadyCheckAction.obj
+  modules.dir\RelWithDebInfo\ReleaseSpiritAction.obj
+  modules.dir\RelWithDebInfo\RememberTaxiAction.obj
+  modules.dir\RelWithDebInfo\RemoveAuraAction.obj
+  modules.dir\RelWithDebInfo\RepairAllAction.obj
+  modules.dir\RelWithDebInfo\ResetAiAction.obj
+  modules.dir\RelWithDebInfo\ResetInstancesAction.obj
+  modules.dir\RelWithDebInfo\RevealGatheringItemAction.obj
+  modules.dir\RelWithDebInfo\ReviveFromCorpseAction.obj
+  modules.dir\RelWithDebInfo\RewardAction.obj
+  modules.dir\RelWithDebInfo\RtiAction.obj
+  modules.dir\RelWithDebInfo\RtscAction.obj
+  modules.dir\RelWithDebInfo\SayAction.obj
+  modules.dir\RelWithDebInfo\SecurityCheckAction.obj
+  modules.dir\RelWithDebInfo\SeeSpellAction.obj
+  modules.dir\RelWithDebInfo\SellAction.obj
+  modules.dir\RelWithDebInfo\SendMailAction.obj
+  modules.dir\RelWithDebInfo\SetCraftAction.obj
+  modules.dir\RelWithDebInfo\SetFocusHealTargetsAction.obj
+  modules.dir\RelWithDebInfo\SetHomeAction.obj
+  modules.dir\RelWithDebInfo\ShareQuestAction.obj
+  modules.dir\RelWithDebInfo\SkipSpellsListAction.obj
+  modules.dir\RelWithDebInfo\StatsAction.obj
+  modules.dir\RelWithDebInfo\StayActions.obj
+  modules.dir\RelWithDebInfo\SuggestWhatToDoAction.obj
+  modules.dir\RelWithDebInfo\TalkToQuestGiverAction.obj
+  modules.dir\RelWithDebInfo\TameAction.obj
+  modules.dir\RelWithDebInfo\TaxiAction.obj
+  modules.dir\RelWithDebInfo\TeleportAction.obj
+  modules.dir\RelWithDebInfo\TellCastFailedAction.obj
+  modules.dir\RelWithDebInfo\TellEmblemsAction.obj
+  modules.dir\RelWithDebInfo\TellGlyphsAction.obj
+  modules.dir\RelWithDebInfo\TellItemCountAction.obj
+  modules.dir\RelWithDebInfo\TellLosAction.obj
+  modules.dir\RelWithDebInfo\TellMasterAction.obj
+  modules.dir\RelWithDebInfo\TellPvpStatsAction.obj
+  modules.dir\RelWithDebInfo\TellReputationAction.obj
+  modules.dir\RelWithDebInfo\TellTargetAction.obj
+  modules.dir\RelWithDebInfo\TradeAction.obj
+  modules.dir\RelWithDebInfo\TradeStatusAction.obj
+  modules.dir\RelWithDebInfo\TradeStatusExtendedAction.obj
+  modules.dir\RelWithDebInfo\TradeValues.obj
+  modules.dir\RelWithDebInfo\TrainerAction.obj
+  modules.dir\RelWithDebInfo\TravelAction.obj
+  modules.dir\RelWithDebInfo\UnequipAction.obj
+  modules.dir\RelWithDebInfo\UnlockItemAction.obj
+  modules.dir\RelWithDebInfo\UnlockTradedItemAction.obj
+  modules.dir\RelWithDebInfo\UseItemAction.obj
+  modules.dir\RelWithDebInfo\UseMeetingStoneAction.obj
+  modules.dir\RelWithDebInfo\VehicleActions.obj
+  modules.dir\RelWithDebInfo\WaitForAttackAction.obj
+  modules.dir\RelWithDebInfo\WhoAction.obj
+  modules.dir\RelWithDebInfo\WipeAction.obj
+  modules.dir\RelWithDebInfo\WorldBuffAction.obj
+  modules.dir\RelWithDebInfo\WtsAction.obj
+  modules.dir\RelWithDebInfo\XpGainAction.obj
+  modules.dir\RelWithDebInfo\AggressiveStrategy.obj
+  modules.dir\RelWithDebInfo\AttackEnemyPlayersStrategy.obj
+  modules.dir\RelWithDebInfo\BattlegroundStrategy.obj
+  modules.dir\RelWithDebInfo\CastTimeStrategy.obj
+  modules.dir\RelWithDebInfo\ChatCommandHandlerStrategy.obj
+  modules.dir\RelWithDebInfo\CombatStrategy.obj
+  modules.dir\RelWithDebInfo\ConserveManaStrategy.obj
+  modules.dir\RelWithDebInfo\DeadStrategy.obj
+  modules.dir\RelWithDebInfo\DebugStrategy.obj
+  modules.dir\RelWithDebInfo\DpsAssistStrategy.obj
+  modules.dir\RelWithDebInfo\DuelStrategy.obj
+  modules.dir\RelWithDebInfo\EmoteStrategy.obj
+  modules.dir\RelWithDebInfo\FollowMasterStrategy.obj
+  modules.dir\RelWithDebInfo\GrindingStrategy.obj
+  modules.dir\RelWithDebInfo\GroupStrategy.obj
+  modules.dir\RelWithDebInfo\GuardStrategy.obj
+  modules.dir\RelWithDebInfo\GuildStrategy.obj
+  modules.dir\RelWithDebInfo\KiteStrategy.obj
+  modules.dir\RelWithDebInfo\LfgStrategy.obj
+  modules.dir\RelWithDebInfo\LootNonCombatStrategy.obj
+  modules.dir\RelWithDebInfo\MaintenanceStrategy.obj
+  modules.dir\RelWithDebInfo\MarkRtiStrategy.obj
+  modules.dir\RelWithDebInfo\MeleeCombatStrategy.obj
+  modules.dir\RelWithDebInfo\MoveFromGroupStrategy.obj
+  modules.dir\RelWithDebInfo\NonCombatStrategy.obj
+  modules.dir\RelWithDebInfo\PassThroughStrategy.obj
+  modules.dir\RelWithDebInfo\PassiveStrategy.obj
+  modules.dir\RelWithDebInfo\PullStrategy.obj
+  modules.dir\RelWithDebInfo\QuestStrategies.obj
+  modules.dir\RelWithDebInfo\RTSCStrategy.obj
+  modules.dir\RelWithDebInfo\RacialsStrategy.obj
+  modules.dir\RelWithDebInfo\RangedCombatStrategy.obj
+  modules.dir\RelWithDebInfo\ReactionStrategy.obj
+  modules.dir\RelWithDebInfo\ReturnStrategy.obj
+  modules.dir\RelWithDebInfo\RunawayStrategy.obj
+  modules.dir\RelWithDebInfo\SayStrategy.obj
+  modules.dir\RelWithDebInfo\StayStrategy.obj
+  modules.dir\RelWithDebInfo\TankAssistStrategy.obj
+  modules.dir\RelWithDebInfo\TellTargetStrategy.obj
+  modules.dir\RelWithDebInfo\ThreatStrategy.obj
+  modules.dir\RelWithDebInfo\TravelStrategy.obj
+  modules.dir\RelWithDebInfo\UseFoodStrategy.obj
+  modules.dir\RelWithDebInfo\UsePotionsStrategy.obj
+  modules.dir\RelWithDebInfo\WaitForAttackStrategy.obj
+  modules.dir\RelWithDebInfo\WorldPacketHandlerStrategy.obj
+  modules.dir\RelWithDebInfo\BossAuraTriggers.obj
+  modules.dir\RelWithDebInfo\BotStateTriggers.obj
+  modules.dir\RelWithDebInfo\ChatCommandTrigger.obj
+  modules.dir\RelWithDebInfo\CureTriggers.obj
+  modules.dir\RelWithDebInfo\FishingTriggers.obj
+  modules.dir\RelWithDebInfo\GenericTriggers.obj
+  modules.dir\RelWithDebInfo\GuildTriggers.obj
+  modules.dir\RelWithDebInfo\HealthTriggers.obj
+  modules.dir\RelWithDebInfo\LfgTriggers.obj
+  modules.dir\RelWithDebInfo\LootTriggers.obj
+  modules.dir\RelWithDebInfo\PullTriggers.obj
+  modules.dir\RelWithDebInfo\PvpTriggers.obj
+  modules.dir\RelWithDebInfo\RangeTriggers.obj
+  modules.dir\RelWithDebInfo\RpgTriggers.obj
+  modules.dir\RelWithDebInfo\RtiTriggers.obj
+  modules.dir\RelWithDebInfo\StuckTriggers.obj
+  modules.dir\RelWithDebInfo\TravelTriggers.obj
+  modules.dir\RelWithDebInfo\WithinAreaTrigger.obj
+  modules.dir\RelWithDebInfo\WorldPacketTrigger.obj
+  modules.dir\RelWithDebInfo\GenericBuffUtils.obj
+  modules.dir\RelWithDebInfo\ActiveSpellValue.obj
+  modules.dir\RelWithDebInfo\AggressiveTargetValue.obj
+  modules.dir\RelWithDebInfo\AlwaysLootListValue.obj
+  modules.dir\RelWithDebInfo\AoeHealValues.obj
+  modules.dir\RelWithDebInfo\AoeValues.obj
+  modules.dir\RelWithDebInfo\Arrow.obj
+  modules.dir\RelWithDebInfo\AttackerCountValues.obj
+  modules.dir\RelWithDebInfo\AttackerWithoutAuraTargetValue.obj
+  modules.dir\RelWithDebInfo\AttackersValue.obj
+  modules.dir\RelWithDebInfo\AvailableLootValue.obj
+  modules.dir\RelWithDebInfo\BudgetValues.obj
+  modules.dir\RelWithDebInfo\CcTargetValue.obj
+  modules.dir\RelWithDebInfo\CollisionValue.obj
+  modules.dir\RelWithDebInfo\CurrentCcTargetValue.obj
+  modules.dir\RelWithDebInfo\CurrentTargetValue.obj
+  modules.dir\RelWithDebInfo\DistanceValue.obj
+  modules.dir\RelWithDebInfo\DpsTargetValue.obj
+  modules.dir\RelWithDebInfo\DuelTargetValue.obj
+  modules.dir\RelWithDebInfo\EnemyHealerTargetValue.obj
+  modules.dir\RelWithDebInfo\EnemyPlayerValue.obj
+  modules.dir\RelWithDebInfo\EstimatedLifetimeValue.obj
+  modules.dir\RelWithDebInfo\FishValues.obj
+  modules.dir\RelWithDebInfo\Formations.obj
+  modules.dir\RelWithDebInfo\GrindTargetValue.obj
+  modules.dir\RelWithDebInfo\GroupLeaderValue.obj
+  modules.dir\RelWithDebInfo\GroupValues.obj
+  modules.dir\RelWithDebInfo\GuildValues.obj
+  modules.dir\RelWithDebInfo\HasAvailableLootValue.obj
+  modules.dir\RelWithDebInfo\HasTotemValue.obj
+  modules.dir\RelWithDebInfo\InvalidTargetValue.obj
+  modules.dir\RelWithDebInfo\IsBehindValue.obj
+  modules.dir\RelWithDebInfo\IsFacingValue.obj
+  modules.dir\RelWithDebInfo\IsMovingValue.obj
+  modules.dir\RelWithDebInfo\ItemCountValue.obj
+  modules.dir\RelWithDebInfo\ItemForSpellValue.obj
+  modules.dir\RelWithDebInfo\ItemUsageValue.obj
+  modules.dir\RelWithDebInfo\LastMovementValue.obj
+  modules.dir\RelWithDebInfo\LastSpellCastValue.obj
+  modules.dir\RelWithDebInfo\LeastHpTargetValue.obj
+  modules.dir\RelWithDebInfo\LineTargetValue.obj
+  modules.dir\RelWithDebInfo\LootStrategyValue.obj
+  modules.dir\RelWithDebInfo\LootValues.obj
+  modules.dir\RelWithDebInfo\MaintenanceValues.obj
+  modules.dir\RelWithDebInfo\NearestCorpsesValue.obj
+  modules.dir\RelWithDebInfo\NearestFriendlyPlayersValue.obj
+  modules.dir\RelWithDebInfo\NearestGameObjects.obj
+  modules.dir\RelWithDebInfo\NearestLootValue.obj
+  modules.dir\RelWithDebInfo\NearestNonBotPlayersValue.obj
+  modules.dir\RelWithDebInfo\NearestNpcsValue.obj
+  modules.dir\RelWithDebInfo\NearestUnitsValue.obj
+  modules.dir\RelWithDebInfo\NewPlayerNearbyValue.obj
+  modules.dir\RelWithDebInfo\OutfitListValue.obj
+  modules.dir\RelWithDebInfo\PartyMemberSnaredTargetValue.obj
+  modules.dir\RelWithDebInfo\PartyMemberToDispel.obj
+  modules.dir\RelWithDebInfo\PartyMemberToHeal.obj
+  modules.dir\RelWithDebInfo\PartyMemberToResurrect.obj
+  modules.dir\RelWithDebInfo\PartyMemberValue.obj
+  modules.dir\RelWithDebInfo\PartyMemberWithoutAuraValue.obj
+  modules.dir\RelWithDebInfo\PartyMemberWithoutItemValue.obj
+  modules.dir\RelWithDebInfo\PetTargetValue.obj
+  modules.dir\RelWithDebInfo\PositionValue.obj
+  modules.dir\RelWithDebInfo\PossibleRpgTargetsValue.obj
+  modules.dir\RelWithDebInfo\PossibleTargetsValue.obj
+  modules.dir\RelWithDebInfo\PvpValues.obj
+  modules.dir\RelWithDebInfo\QuestValues.obj
+  modules.dir\RelWithDebInfo\RTSCValues.obj
+  modules.dir\RelWithDebInfo\RangeValues.obj
+  modules.dir\RelWithDebInfo\RtiTargetValue.obj
+  modules.dir\RelWithDebInfo\RtiValue.obj
+  modules.dir\RelWithDebInfo\SelfTargetValue.obj
+  modules.dir\RelWithDebInfo\SkipSpellsListValue.obj
+  modules.dir\RelWithDebInfo\SnareTargetValue.obj
+  modules.dir\RelWithDebInfo\SpellCastUsefulValue.obj
+  modules.dir\RelWithDebInfo\SpellIdValue.obj
+  modules.dir\RelWithDebInfo\Stances.obj
+  modules.dir\RelWithDebInfo\StatsValues.obj
+  modules.dir\RelWithDebInfo\TankTargetValue.obj
+  modules.dir\RelWithDebInfo\TargetValue.obj
+  modules.dir\RelWithDebInfo\ThreatValues.obj
+  modules.dir\RelWithDebInfo\DKActions.obj
+  modules.dir\RelWithDebInfo\DKAiObjectContext.obj
+  modules.dir\RelWithDebInfo\DKTriggers.obj
+  modules.dir\RelWithDebInfo\BloodDKStrategy.obj
+  modules.dir\RelWithDebInfo\DeathKnightPullStrategy.obj
+  modules.dir\RelWithDebInfo\FrostDKStrategy.obj
+  modules.dir\RelWithDebInfo\GenericDKNonCombatStrategy.obj
+  modules.dir\RelWithDebInfo\GenericDKStrategy.obj
+  modules.dir\RelWithDebInfo\UnholyDKStrategy.obj
+  modules.dir\RelWithDebInfo\DruidAiObjectContext.obj
+  modules.dir\RelWithDebInfo\DruidTriggers.obj
+  modules.dir\RelWithDebInfo\DruidActions.obj
+  modules.dir\RelWithDebInfo\DruidBearActions.obj
+  modules.dir\RelWithDebInfo\DruidCatActions.obj
+  modules.dir\RelWithDebInfo\DruidShapeshiftActions.obj
+  modules.dir\RelWithDebInfo\BalanceDruidStrategy.obj
+  modules.dir\RelWithDebInfo\BearDruidStrategy.obj
+  modules.dir\RelWithDebInfo\CatDruidStrategy.obj
+  modules.dir\RelWithDebInfo\DruidPullStrategy.obj
+  modules.dir\RelWithDebInfo\FeralDruidStrategy.obj
+  modules.dir\RelWithDebInfo\GenericDruidNonCombatStrategy.obj
+  modules.dir\RelWithDebInfo\GenericDruidStrategy.obj
+  modules.dir\RelWithDebInfo\RestoDruidStrategy.obj
+  modules.dir\RelWithDebInfo\HunterActions.obj
+  modules.dir\RelWithDebInfo\HunterAiObjectContext.obj
+  modules.dir\RelWithDebInfo\HunterTriggers.obj
+  modules.dir\RelWithDebInfo\BeastMasteryHunterStrategy.obj
+  modules.dir\RelWithDebInfo\GenericHunterNonCombatStrategy.obj
+  modules.dir\RelWithDebInfo\GenericHunterStrategy.obj
+  modules.dir\RelWithDebInfo\HunterBuffStrategies.obj
+  modules.dir\RelWithDebInfo\MarksmanshipHunterStrategy.obj
+  modules.dir\RelWithDebInfo\SurvivalHunterStrategy.obj
+  modules.dir\RelWithDebInfo\MageActions.obj
+  modules.dir\RelWithDebInfo\MageAiObjectContext.obj
+  modules.dir\RelWithDebInfo\MageTriggers.obj
+  modules.dir\RelWithDebInfo\ArcaneMageStrategy.obj
+  modules.dir\RelWithDebInfo\FireMageStrategy.obj
+  modules.dir\RelWithDebInfo\FrostFireMageStrategy.obj
+  modules.dir\RelWithDebInfo\FrostMageStrategy.obj
+  modules.dir\RelWithDebInfo\GenericMageNonCombatStrategy.obj
+  modules.dir\RelWithDebInfo\GenericMageStrategy.obj
+  modules.dir\RelWithDebInfo\PaladinAiObjectContext.obj
+  modules.dir\RelWithDebInfo\PaladinTriggers.obj
+  modules.dir\RelWithDebInfo\PaladinActions.obj
+  modules.dir\RelWithDebInfo\PaladinBlessingAction.obj
+  modules.dir\RelWithDebInfo\DpsPaladinStrategy.obj
+  modules.dir\RelWithDebInfo\GenericPaladinNonCombatStrategy.obj
+  modules.dir\RelWithDebInfo\GenericPaladinStrategy.obj
+  modules.dir\RelWithDebInfo\HealPaladinStrategy.obj
+  modules.dir\RelWithDebInfo\OffhealRetPaladinStrategy.obj
+  modules.dir\RelWithDebInfo\PaladinBuffStrategies.obj
+  modules.dir\RelWithDebInfo\PaladinPullStrategy.obj
+  modules.dir\RelWithDebInfo\TankPaladinStrategy.obj
+  modules.dir\RelWithDebInfo\PriestActions.obj
+  modules.dir\RelWithDebInfo\PriestAiObjectContext.obj
+  modules.dir\RelWithDebInfo\PriestTriggers.obj
+  modules.dir\RelWithDebInfo\DiscPriestStrategy.obj
+  modules.dir\RelWithDebInfo\GenericPriestStrategy.obj
+  modules.dir\RelWithDebInfo\HolyPriestStrategy.obj
+  modules.dir\RelWithDebInfo\PriestNonCombatStrategy.obj
+  modules.dir\RelWithDebInfo\ShadowPriestStrategy.obj
+  modules.dir\RelWithDebInfo\RogueAiObjectContext.obj
+  modules.dir\RelWithDebInfo\RogueTriggers.obj
+  modules.dir\RelWithDebInfo\RogueActions.obj
+  modules.dir\RelWithDebInfo\RogueComboActions.obj
+  modules.dir\RelWithDebInfo\RogueOpeningActions.obj
+  modules.dir\RelWithDebInfo\AssassinationRogueStrategy.obj
+  modules.dir\RelWithDebInfo\CombatRogueStrategy.obj
+  modules.dir\RelWithDebInfo\GenericRogueNonCombatStrategy.obj
+  modules.dir\RelWithDebInfo\GenericRogueStrategy.obj
+  modules.dir\RelWithDebInfo\SubtletyRogueStrategy.obj
+  modules.dir\RelWithDebInfo\ShamanActions.obj
+  modules.dir\RelWithDebInfo\ShamanAiObjectContext.obj
+  modules.dir\RelWithDebInfo\ShamanTriggers.obj
+  modules.dir\RelWithDebInfo\ElementalShamanStrategy.obj
+  modules.dir\RelWithDebInfo\EnhancementShamanStrategy.obj
+  modules.dir\RelWithDebInfo\GenericShamanStrategy.obj
+  modules.dir\RelWithDebInfo\RestoShamanStrategy.obj
+  modules.dir\RelWithDebInfo\ShamanNonCombatStrategy.obj
+  modules.dir\RelWithDebInfo\TotemsShamanStrategy.obj
+  modules.dir\RelWithDebInfo\WarlockActions.obj
+  modules.dir\RelWithDebInfo\WarlockAiObjectContext.obj
+  modules.dir\RelWithDebInfo\WarlockTriggers.obj
+  modules.dir\RelWithDebInfo\AfflictionWarlockStrategy.obj
+  modules.dir\RelWithDebInfo\DemonologyWarlockStrategy.obj
+  modules.dir\RelWithDebInfo\DestructionWarlockStrategy.obj
+  modules.dir\RelWithDebInfo\GenericWarlockNonCombatStrategy.obj
+  modules.dir\RelWithDebInfo\GenericWarlockStrategy.obj
+  modules.dir\RelWithDebInfo\TankWarlockStrategy.obj
+  modules.dir\RelWithDebInfo\WarriorActions.obj
+  modules.dir\RelWithDebInfo\WarriorAiObjectContext.obj
+  modules.dir\RelWithDebInfo\WarriorTriggers.obj
+  modules.dir\RelWithDebInfo\ArmsWarriorStrategy.obj
+  modules.dir\RelWithDebInfo\FuryWarriorStrategy.obj
+  modules.dir\RelWithDebInfo\GenericWarriorNonCombatStrategy.obj
+  modules.dir\RelWithDebInfo\GenericWarriorStrategy.obj
+  modules.dir\RelWithDebInfo\TankWarriorStrategy.obj
+  modules.dir\RelWithDebInfo\WarriorPullStrategy.obj
+  modules.dir\RelWithDebInfo\ACActions.obj
+  modules.dir\RelWithDebInfo\ACMultipliers.obj
+  modules.dir\RelWithDebInfo\ACStrategy.obj
+  modules.dir\RelWithDebInfo\ACTriggers.obj
+  modules.dir\RelWithDebInfo\AKActions.obj
+  modules.dir\RelWithDebInfo\AKMultipliers.obj
+  modules.dir\RelWithDebInfo\AKStrategy.obj
+  modules.dir\RelWithDebInfo\AKTriggers.obj
+  modules.dir\RelWithDebInfo\ANActions.obj
+  modules.dir\RelWithDebInfo\ANMultipliers.obj
+  modules.dir\RelWithDebInfo\ANStrategy.obj
+  modules.dir\RelWithDebInfo\ANTriggers.obj
+  modules.dir\RelWithDebInfo\CoSActions.obj
+  modules.dir\RelWithDebInfo\CoSMultipliers.obj
+  modules.dir\RelWithDebInfo\CoSStrategy.obj
+  modules.dir\RelWithDebInfo\CoSTriggers.obj
+  modules.dir\RelWithDebInfo\DTKActions.obj
+  modules.dir\RelWithDebInfo\DTKMultipliers.obj
+  modules.dir\RelWithDebInfo\DTKStrategy.obj
+  modules.dir\RelWithDebInfo\DTKTriggers.obj
+  modules.dir\RelWithDebInfo\FoSActions.obj
+  modules.dir\RelWithDebInfo\FoSMultipliers.obj
+  modules.dir\RelWithDebInfo\FoSStrategy.obj
+  modules.dir\RelWithDebInfo\FoSTriggers.obj
+  modules.dir\RelWithDebInfo\GDActions.obj
+  modules.dir\RelWithDebInfo\GDMultipliers.obj
+  modules.dir\RelWithDebInfo\GDStrategy.obj
+  modules.dir\RelWithDebInfo\GDTriggers.obj
+  modules.dir\RelWithDebInfo\HoLActions.obj
+  modules.dir\RelWithDebInfo\HoLMultipliers.obj
+  modules.dir\RelWithDebInfo\HoLStrategy.obj
+  modules.dir\RelWithDebInfo\HoLTriggers.obj
+  modules.dir\RelWithDebInfo\HoSActions.obj
+  modules.dir\RelWithDebInfo\HoSMultipliers.obj
+  modules.dir\RelWithDebInfo\HoSStrategy.obj
+  modules.dir\RelWithDebInfo\HoSTriggers.obj
+  modules.dir\RelWithDebInfo\MechActions.obj
+  modules.dir\RelWithDebInfo\MechMultipliers.obj
+  modules.dir\RelWithDebInfo\MechShared.obj
+  modules.dir\RelWithDebInfo\MechStrategy.obj
+  modules.dir\RelWithDebInfo\MechTriggers.obj
+  modules.dir\RelWithDebInfo\MgTActions.obj
+  modules.dir\RelWithDebInfo\MgTMultipliers.obj
+  modules.dir\RelWithDebInfo\MgTShared.obj
+  modules.dir\RelWithDebInfo\MgTStrategy.obj
+  modules.dir\RelWithDebInfo\MgTTriggers.obj
+  modules.dir\RelWithDebInfo\NexActions.obj
+  modules.dir\RelWithDebInfo\NexMultipliers.obj
+  modules.dir\RelWithDebInfo\NexStrategy.obj
+  modules.dir\RelWithDebInfo\NexTriggers.obj
+  modules.dir\RelWithDebInfo\OCActions.obj
+  modules.dir\RelWithDebInfo\OCMultipliers.obj
+  modules.dir\RelWithDebInfo\OCStrategy.obj
+  modules.dir\RelWithDebInfo\OCTriggers.obj
+  modules.dir\RelWithDebInfo\PoSActions.obj
+  modules.dir\RelWithDebInfo\PoSMultipliers.obj
+  modules.dir\RelWithDebInfo\PoSStrategy.obj
+  modules.dir\RelWithDebInfo\PoSTriggers.obj
+  modules.dir\RelWithDebInfo\RampActions.obj
+  modules.dir\RelWithDebInfo\RampBossHelper.obj
+  modules.dir\RelWithDebInfo\RampMultipliers.obj
+  modules.dir\RelWithDebInfo\RampStrategy.obj
+  modules.dir\RelWithDebInfo\RampTriggers.obj
+  modules.dir\RelWithDebInfo\SethActions.obj
+  modules.dir\RelWithDebInfo\SethMultipliers.obj
+  modules.dir\RelWithDebInfo\SethStrategy.obj
+  modules.dir\RelWithDebInfo\SethTriggers.obj
+  modules.dir\RelWithDebInfo\TOCActions.obj
+  modules.dir\RelWithDebInfo\TOCMultipliers.obj
+  modules.dir\RelWithDebInfo\TOCStrategy.obj
+  modules.dir\RelWithDebInfo\TOCTriggers.obj
+  modules.dir\RelWithDebInfo\UBActions.obj
+  modules.dir\RelWithDebInfo\UBMultipliers.obj
+  modules.dir\RelWithDebInfo\UBShared.obj
+  modules.dir\RelWithDebInfo\UBStrategy.obj
+  modules.dir\RelWithDebInfo\UBTriggers.obj
+  modules.dir\RelWithDebInfo\UKActions.obj
+  modules.dir\RelWithDebInfo\UKMultipliers.obj
+  modules.dir\RelWithDebInfo\UKStrategy.obj
+  modules.dir\RelWithDebInfo\UKTriggers.obj
+  modules.dir\RelWithDebInfo\UPActions.obj
+  modules.dir\RelWithDebInfo\UPMultipliers.obj
+  modules.dir\RelWithDebInfo\UPStrategy.obj
+  modules.dir\RelWithDebInfo\UPTriggers.obj
+  modules.dir\RelWithDebInfo\VHActions.obj
+  modules.dir\RelWithDebInfo\VHMultipliers.obj
+  modules.dir\RelWithDebInfo\VHStrategy.obj
+  modules.dir\RelWithDebInfo\VHTriggers.obj
+  modules.dir\RelWithDebInfo\Aq20Actions.obj
+  modules.dir\RelWithDebInfo\Aq20Strategy.obj
+  modules.dir\RelWithDebInfo\Aq20Triggers.obj
+  modules.dir\RelWithDebInfo\Aq20Utils.obj
+  modules.dir\RelWithDebInfo\Aq40Actions.obj
+  modules.dir\RelWithDebInfo\Aq40Multipliers.obj
+  modules.dir\RelWithDebInfo\Aq40Strategy.obj
+  modules.dir\RelWithDebInfo\Aq40Triggers.obj
+  modules.dir\RelWithDebInfo\Aq40Helpers.obj
+  modules.dir\RelWithDebInfo\Aq40Scripts.obj
+  modules.dir\RelWithDebInfo\BTActions.obj
+  modules.dir\RelWithDebInfo\BTHelpers.obj
+  modules.dir\RelWithDebInfo\BTMultipliers.obj
+  modules.dir\RelWithDebInfo\BTScripts.obj
+  modules.dir\RelWithDebInfo\BTStrategy.obj
+  modules.dir\RelWithDebInfo\BTTriggers.obj
+  modules.dir\RelWithDebInfo\BWLActions.obj
+  modules.dir\RelWithDebInfo\BWLHelpers.obj
+  modules.dir\RelWithDebInfo\BWLMultipliers.obj
+  modules.dir\RelWithDebInfo\BWLStrategy.obj
+  modules.dir\RelWithDebInfo\BWLTriggers.obj
+  modules.dir\RelWithDebInfo\EoEActions.obj
+  modules.dir\RelWithDebInfo\EoEMultipliers.obj
+  modules.dir\RelWithDebInfo\EoEStrategy.obj
+  modules.dir\RelWithDebInfo\EoETriggers.obj
+  modules.dir\RelWithDebInfo\GruulActions.obj
+  modules.dir\RelWithDebInfo\GruulHelpers.obj
+  modules.dir\RelWithDebInfo\GruulMultipliers.obj
+  modules.dir\RelWithDebInfo\GruulStrategy.obj
+  modules.dir\RelWithDebInfo\GruulTriggers.obj
+  modules.dir\RelWithDebInfo\HyjalActions.obj
+  modules.dir\RelWithDebInfo\HyjalMultipliers.obj
+  modules.dir\RelWithDebInfo\HyjalStrategy.obj
+  modules.dir\RelWithDebInfo\HyjalTriggers.obj
+  modules.dir\RelWithDebInfo\HyjalHelpers.obj
+  modules.dir\RelWithDebInfo\HyjalScripts.obj
+  modules.dir\RelWithDebInfo\ICCMultipliers.obj
+  modules.dir\RelWithDebInfo\ICCScripts.obj
+  modules.dir\RelWithDebInfo\ICCShared.obj
+  modules.dir\RelWithDebInfo\ICCStrategy.obj
+  modules.dir\RelWithDebInfo\ICCTriggers.obj
+  modules.dir\RelWithDebInfo\ICCActions_BPC.obj
+  modules.dir\RelWithDebInfo\ICCActions_BQL.obj
+  modules.dir\RelWithDebInfo\ICCActions_DBS.obj
+  modules.dir\RelWithDebInfo\ICCActions_Dogs.obj
+  modules.dir\RelWithDebInfo\ICCActions_FG.obj
+  modules.dir\RelWithDebInfo\ICCActions_GSB.obj
+  modules.dir\RelWithDebInfo\ICCActions_LDW.obj
+  modules.dir\RelWithDebInfo\ICCActions_LK.obj
+  modules.dir\RelWithDebInfo\ICCActions_LM.obj
+  modules.dir\RelWithDebInfo\ICCActions_PP.obj
+  modules.dir\RelWithDebInfo\ICCActions_RF.obj
+  modules.dir\RelWithDebInfo\ICCActions_SG.obj
+  modules.dir\RelWithDebInfo\ICCActions_SS.obj
+  modules.dir\RelWithDebInfo\ICCActions_VT.obj
+  modules.dir\RelWithDebInfo\KaraActions.obj
+  modules.dir\RelWithDebInfo\KaraHelpers.obj
+  modules.dir\RelWithDebInfo\KaraMultipliers.obj
+  modules.dir\RelWithDebInfo\KaraStrategy.obj
+  modules.dir\RelWithDebInfo\KaraTriggers.obj
+  modules.dir\RelWithDebInfo\MCActions.obj
+  modules.dir\RelWithDebInfo\MCMultipliers.obj
+  modules.dir\RelWithDebInfo\MCStrategy.obj
+  modules.dir\RelWithDebInfo\MCTriggers.obj
+  modules.dir\RelWithDebInfo\MagActions.obj
+  modules.dir\RelWithDebInfo\MagMultipliers.obj
+  modules.dir\RelWithDebInfo\MagStrategy.obj
+  modules.dir\RelWithDebInfo\MagTriggers.obj
+  modules.dir\RelWithDebInfo\MagHelpers.obj
+  modules.dir\RelWithDebInfo\MagScripts.obj
+  modules.dir\RelWithDebInfo\NaxxBossHelper.obj
+  modules.dir\RelWithDebInfo\NaxxMultipliers.obj
+  modules.dir\RelWithDebInfo\NaxxStrategy.obj
+  modules.dir\RelWithDebInfo\NaxxTriggers.obj
+  modules.dir\RelWithDebInfo\NaxxActions_Anubrekhan.obj
+  modules.dir\RelWithDebInfo\NaxxActions_Faerlina.obj
+  modules.dir\RelWithDebInfo\NaxxActions_FourHorsemen.obj
+  modules.dir\RelWithDebInfo\NaxxActions_Gluth.obj
+  modules.dir\RelWithDebInfo\NaxxActions_Gothik.obj
+  modules.dir\RelWithDebInfo\NaxxActions_Grobbulus.obj
+  modules.dir\RelWithDebInfo\NaxxActions_Heigan.obj
+  modules.dir\RelWithDebInfo\NaxxActions_Kelthuzad.obj
+  modules.dir\RelWithDebInfo\NaxxActions_Loatheb.obj
+  modules.dir\RelWithDebInfo\NaxxActions_Maexxna.obj
+  modules.dir\RelWithDebInfo\NaxxActions_Noth.obj
+  modules.dir\RelWithDebInfo\NaxxActions_Patchwerk.obj
+  modules.dir\RelWithDebInfo\NaxxActions_Razuvious.obj
+  modules.dir\RelWithDebInfo\NaxxActions_Sapphiron.obj
+  modules.dir\RelWithDebInfo\NaxxActions_Shared.obj
+  modules.dir\RelWithDebInfo\NaxxActions_Thaddius.obj
+  modules.dir\RelWithDebInfo\OSActions.obj
+  modules.dir\RelWithDebInfo\OSMultipliers.obj
+  modules.dir\RelWithDebInfo\OSStrategy.obj
+  modules.dir\RelWithDebInfo\OSTriggers.obj
+  modules.dir\RelWithDebInfo\OnyActions.obj
+  modules.dir\RelWithDebInfo\OnyHelpers.obj
+  modules.dir\RelWithDebInfo\OnyMultipliers.obj
+  modules.dir\RelWithDebInfo\OnyStrategy.obj
+  modules.dir\RelWithDebInfo\OnyTriggers.obj
+  modules.dir\RelWithDebInfo\RSMultipliers.obj
+  modules.dir\RelWithDebInfo\RSScripts.obj
+  modules.dir\RelWithDebInfo\RSStrategy.obj
+  modules.dir\RelWithDebInfo\RSTriggers.obj
+  modules.dir\RelWithDebInfo\RSActions_ADD.obj
+  modules.dir\RelWithDebInfo\RSActions_BAL.obj
+  modules.dir\RelWithDebInfo\RSActions_HAL.obj
+  modules.dir\RelWithDebInfo\RSActions_SAV.obj
+  modules.dir\RelWithDebInfo\RSActions_ZAR.obj
+  modules.dir\RelWithDebInfo\SSCActions.obj
+  modules.dir\RelWithDebInfo\SSCMultipliers.obj
+  modules.dir\RelWithDebInfo\SSCStrategy.obj
+  modules.dir\RelWithDebInfo\SSCTriggers.obj
+  modules.dir\RelWithDebInfo\SSCHelpers.obj
+  modules.dir\RelWithDebInfo\SSCScripts.obj
+  modules.dir\RelWithDebInfo\TKActions.obj
+  modules.dir\RelWithDebInfo\TKMultipliers.obj
+  modules.dir\RelWithDebInfo\TKStrategy.obj
+  modules.dir\RelWithDebInfo\TKTriggers.obj
+  modules.dir\RelWithDebInfo\TKHelpers.obj
+  modules.dir\RelWithDebInfo\TKScripts.obj
+  modules.dir\RelWithDebInfo\UldActions.obj
+  modules.dir\RelWithDebInfo\UldStrategy.obj
+  modules.dir\RelWithDebInfo\UldTriggers.obj
+  modules.dir\RelWithDebInfo\UldBossHelper.obj
+  modules.dir\RelWithDebInfo\VoAActions.obj
+  modules.dir\RelWithDebInfo\VoAStrategy.obj
+  modules.dir\RelWithDebInfo\VoATriggers.obj
+  modules.dir\RelWithDebInfo\ZAActions.obj
+  modules.dir\RelWithDebInfo\ZAHelpers.obj
+  modules.dir\RelWithDebInfo\ZAMultipliers.obj
+  modules.dir\RelWithDebInfo\ZAStrategy.obj
+  modules.dir\RelWithDebInfo\ZATriggers.obj
+  modules.dir\RelWithDebInfo\ZGMultipliers.obj
+  modules.dir\RelWithDebInfo\ZGStrategy.obj
+  modules.dir\RelWithDebInfo\NewRpgHelpers.obj
+  modules.dir\RelWithDebInfo\NewRpgInfo.obj
+  modules.dir\RelWithDebInfo\NewRpgAction.obj
+  modules.dir\RelWithDebInfo\NewRpgBaseAction.obj
+  modules.dir\RelWithDebInfo\NewRpgDoGather.obj
+  modules.dir\RelWithDebInfo\NewRpgOutdoorPvP.obj
+  modules.dir\RelWithDebInfo\RpgAction.obj
+  modules.dir\RelWithDebInfo\RpgSubActions.obj
+  modules.dir\RelWithDebInfo\NewRpgMultipliers.obj
+  modules.dir\RelWithDebInfo\NewRpgStrategy.obj
+  modules.dir\RelWithDebInfo\RpgStrategy.obj
+  modules.dir\RelWithDebInfo\NewRpgTrigger.obj
+  modules.dir\RelWithDebInfo\NewRpgQuestGiverValue.obj
+  modules.dir\RelWithDebInfo\ForceRebuff.obj
+  modules.dir\RelWithDebInfo\PlayerbotAI.obj
+  modules.dir\RelWithDebInfo\PlayerbotMgr.obj
+  modules.dir\RelWithDebInfo\RandomBotLevelMgr.obj
+  modules.dir\RelWithDebInfo\RandomPlayerbotMgr.obj
+  modules.dir\RelWithDebInfo\ChatFilter.obj
+  modules.dir\RelWithDebInfo\ChatHelper.obj
+  modules.dir\RelWithDebInfo\PlayerbotCommandServer.obj
+  modules.dir\RelWithDebInfo\PerfMonitor.obj
+  modules.dir\RelWithDebInfo\AiObject.obj
+  modules.dir\RelWithDebInfo\AiObjectContext.obj
+  modules.dir\RelWithDebInfo\BuildSharedActionContexts.obj
+  modules.dir\RelWithDebInfo\BuildSharedStrategyContexts.obj
+  modules.dir\RelWithDebInfo\BuildSharedTriggerContexts.obj
+  modules.dir\RelWithDebInfo\BuildSharedValueContexts.obj
+  modules.dir\RelWithDebInfo\Engine.obj
+  modules.dir\RelWithDebInfo\ExternalEventHelper.obj
+  modules.dir\RelWithDebInfo\Multiplier.obj
+  modules.dir\RelWithDebInfo\NamedObjectContext.obj
+  modules.dir\RelWithDebInfo\PassiveMultiplier.obj
+  modules.dir\RelWithDebInfo\PlayerbotAIBase.obj
+  modules.dir\RelWithDebInfo\ReactionEngine.obj
+  modules.dir\RelWithDebInfo\Action.obj
+  modules.dir\RelWithDebInfo\CustomStrategy.obj
+  modules.dir\RelWithDebInfo\Strategy.obj
+  modules.dir\RelWithDebInfo\Trigger.obj
+  modules.dir\RelWithDebInfo\Value.obj
+  modules.dir\RelWithDebInfo\Event.obj
+  modules.dir\RelWithDebInfo\AiFactory.obj
+  modules.dir\RelWithDebInfo\PlayerbotFactory.obj
+  modules.dir\RelWithDebInfo\RandomPlayerbotFactory.obj
+  modules.dir\RelWithDebInfo\PlayerbotDungeonRepository.obj
+  modules.dir\RelWithDebInfo\PlayerbotRepository.obj
+  modules.dir\RelWithDebInfo\PlayerbotSpellRepository.obj
+  modules.dir\RelWithDebInfo\PlayerbotsDatabase.obj
+  modules.dir\RelWithDebInfo\GatherNodeMgr.obj
+  modules.dir\RelWithDebInfo\GuildTaskMgr.obj
+  modules.dir\RelWithDebInfo\PlayerbotGuildMgr.obj
+  modules.dir\RelWithDebInfo\BisListMgr.obj
+  modules.dir\RelWithDebInfo\ItemVisitors.obj
+  modules.dir\RelWithDebInfo\LootObjectStack.obj
+  modules.dir\RelWithDebInfo\RandomItemMgr.obj
+  modules.dir\RelWithDebInfo\StatsCollector.obj
+  modules.dir\RelWithDebInfo\StatsWeightCalculator.obj
+  modules.dir\RelWithDebInfo\FleeManager.obj
+  modules.dir\RelWithDebInfo\PlayerbotSecurity.obj
+  modules.dir\RelWithDebInfo\Talentspec.obj
+  modules.dir\RelWithDebInfo\PlayerbotTextMgr.obj
+  modules.dir\RelWithDebInfo\TravelMgr.obj
+  modules.dir\RelWithDebInfo\TravelNode.obj
+  modules.dir\RelWithDebInfo\PlayerbotCommandScript.obj
+  modules.dir\RelWithDebInfo\Playerbots.obj
+  modules.dir\RelWithDebInfo\PlayerbotsSecureLogin.obj
+  modules.dir\RelWithDebInfo\PlayerbotsSelfBotAfk.obj
+  modules.dir\RelWithDebInfo\playerbots_loader.obj
+  modules.dir\RelWithDebInfo\PlayerbotWorldThreadProcessor.obj
+  modules.dir\RelWithDebInfo\Queue.obj
+  modules.dir\RelWithDebInfo\BroadcastHelper.obj
+  modules.dir\RelWithDebInfo\EncounterHelpers.obj
+  modules.dir\RelWithDebInfo\Helpers.obj
+  modules.dir\RelWithDebInfo\JsonUtils.obj
+  modules.dir\RelWithDebInfo\PlaceholderHelper.obj
+  modules.dir\RelWithDebInfo\ServerFacade.obj
+  modules.dir\RelWithDebInfo\ThreatHelpers.obj
+  modules.dir\RelWithDebInfo\CityLifeBeggarTrade.obj
+  modules.dir\RelWithDebInfo\CityLifeChatLocale.obj
+  modules.dir\RelWithDebInfo\CityLifeCustomActivities.obj
+  modules.dir\RelWithDebInfo\CityLifeCustomAppearance.obj
+  modules.dir\RelWithDebInfo\CityLifeCustomBotPool.obj
+  modules.dir\RelWithDebInfo\CityLifeCustomSocial.obj
+  modules.dir\RelWithDebInfo\CityLifeHumanBehavior.obj
+  modules.dir\RelWithDebInfo\CityLifeLegendaryPersona.obj
+  modules.dir\RelWithDebInfo\CityLifeMgr.obj
+  modules.dir\RelWithDebInfo\CityLifeQuesting.obj
+  modules.dir\RelWithDebInfo\PvPLifeMgr.obj
+  modules.dir\RelWithDebInfo\mod_playerbots_city_life.obj
+  modules.dir\RelWithDebInfo\mod_playerbots_pvp_life.obj
+  modules.dir\RelWithDebInfo\playerbots_city_life_loader.obj
+  modules.dir\RelWithDebInfo\QuestieBridge.obj
+  modules.dir\RelWithDebInfo\QuestieBridgeICC.obj
+  modules.dir\RelWithDebInfo\QuestieBridgeKaluak.obj
+  modules.dir\RelWithDebInfo\QuestieBridgeProgress.obj
+  modules.dir\RelWithDebInfo\QuestieBridgeWintergrasp.obj
+  modules.dir\RelWithDebInfo\RareScout.obj
+  modules.dir\RelWithDebInfo\mod_retail_druid_forms_loader.obj
+  modules.dir\RelWithDebInfo\RetailPetsFlyer.obj
+  modules.dir\RelWithDebInfo\mod_retail_pets_loader.obj
+  modules.dir\RelWithDebInfo\mod_retail_shaman_totems_loader.obj
+  modules.dir\RelWithDebInfo\mod_retail_warlock_pets_loader.obj
+  modules.dir\RelWithDebInfo\LFG_loader.obj
+  modules.dir\RelWithDebInfo\Lfg_Solo.obj
+  modules.dir\RelWithDebInfo\mod_spell_autotarget.obj
+  modules.dir\RelWithDebInfo\mod_spell_autotarget_command.obj
+  modules.dir\RelWithDebInfo\mod_spell_autotarget_loader.obj
+  modules.dir\RelWithDebInfo\Transmog.obj
+  modules.dir\RelWithDebInfo\TransmogAddonProtocol.obj
+  modules.dir\RelWithDebInfo\TransmogBackpacks.obj
+  modules.dir\RelWithDebInfo\TransmogCollectScript.obj
+  modules.dir\RelWithDebInfo\TransmogCollection.obj
+  modules.dir\RelWithDebInfo\TransmogConfig.obj
+  modules.dir\RelWithDebInfo\TransmogData.obj
+  modules.dir\RelWithDebInfo\TransmogForms.obj
+  modules.dir\RelWithDebInfo\TransmogGlobalScript.obj
+  modules.dir\RelWithDebInfo\TransmogGossip.obj
+  modules.dir\RelWithDebInfo\TransmogPlayerScript.obj
+  modules.dir\RelWithDebInfo\TransmogRuleMatching.obj
+  modules.dir\RelWithDebInfo\TransmogRules.obj
+  modules.dir\RelWithDebInfo\TransmogUnitScript.obj
+  modules.dir\RelWithDebInfo\TransmogWorldScript.obj
+  modules.dir\RelWithDebInfo\transmog_plus_loader.obj
+  modules.dir\RelWithDebInfo\ZoneWeather.obj
+  modules.dir\RelWithDebInfo\mod_weather_loader.obj
+  "modules.dir\RelWithDebInfo\mod-diablo-elites/src/loader.cpp.obj"
+  "modules.dir\RelWithDebInfo\mod-questie-bridge/src/loader.cpp.obj"
+  "modules.dir\RelWithDebInfo\mod-rare-scout/src/loader.cpp.obj"
+  modules.vcxproj -> D:\repo\ezrothcore\build\modules\RelWithDebInfo\modules.lib
+PostBuildEvent:
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-TimeIsTime/conf/mod-time_is_time.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-ah-bot-plus/conf/mod_ahbot.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-aoe-loot/conf/mod_aoe_loot.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-auto-resurrect/conf/mod-auto-resurrect.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-autobalance/conf/AutoBalance.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-autofishing/conf/mod_autofishing.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-bonus-loot/conf/mod-bonus-loot.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-diablo-elites/conf/mod_diablo_elites.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-dot-infinite/conf/mod_dot_infinite.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-dungeon-clear/conf/mod_dungeon_clear.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-flightmaster-whistle/conf/mod_flightmaster_whistle.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-forever-druid/conf/mod_forever_druid.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-forever-hunter/conf/mod_forever_hunter.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-forever-paladin/conf/mod_forever_paladin.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-forever-periodic-crit/conf/mod_forever_periodic_crit.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-forever-racials/conf/mod_forever_racials.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-forever-rogue/conf/mod_forever_rogue.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-forever-shaman/conf/mod_forever_shaman.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-gain-honor-guard/conf/GainHonorGuard.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-individual-progression/conf/individualProgression.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-instant-swing/conf/mod_instant_swing.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-loot-beam/conf/mod_loot_beam.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-mount-scaling/conf/mount_scaling.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-player-boost/conf/mod_player_boost.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-playerbots/conf/playerbots.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-playerbots-city-life/conf/mod_playerbots_city_life.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-questie-bridge/conf/QuestieBridge.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-rare-scout/conf/mod_rare_scout.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-solo-lfg/conf/SoloLfg.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-spell-autotarget/conf/mod_spell_autotarget.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-transmog-plus/conf/mod_transmog_plus.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/modules/mod-weather/conf/mod_weather.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs/modules
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  :VCEnd
+FinalizeBuildStatus:
+  Suppression du fichier "modules.dir\RelWithDebInfo\modules.tlog\unsuccessfulbuild".
+  Mise à jour de l'horodatage "modules.dir\RelWithDebInfo\modules.tlog\modules.lastbuildstate".
+Génération du projet "D:\repo\ezrothcore\build\modules\modules.vcxproj" terminée (cibles par défaut).
+Le projet "D:\repo\ezrothcore\build\ALL_BUILD.vcxproj" (1) génère "D:\repo\ezrothcore\build\src\server\scripts\scripts.vcxproj" (19) sur le nœud 1 (cibles par défaut).
+PrepareForBuild:
+  La sortie structurée est activée. La mise en forme du compilateur diagnostics reflète la hiérarchie des erreurs. Pour plus d’informations, consultez https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Création de "scripts.dir\RelWithDebInfo\scripts.tlog\unsuccessfulbuild", car "AlwaysCreate" a été spécifié.
+  Mise à jour de l'horodatage "scripts.dir\RelWithDebInfo\scripts.tlog\unsuccessfulbuild".
+CustomBuild:
+  Toutes les sorties sont à jour.
+ComputeStdModulesCompileInputs:
+  Lecture du fichier manifeste de bibliothèque 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\modules.json' qui fournit des données pour les 'microsoft/STL' de bibliothèque.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.compat.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+ClCompile:
+  Toutes les sorties sont à jour.
+  Toutes les sorties sont à jour.
+Lib:
+  Toutes les sorties sont à jour.
+  scripts.vcxproj -> D:\repo\ezrothcore\build\src\server\scripts\RelWithDebInfo\scripts.lib
+FinalizeBuildStatus:
+  Suppression du fichier "scripts.dir\RelWithDebInfo\scripts.tlog\unsuccessfulbuild".
+  Mise à jour de l'horodatage "scripts.dir\RelWithDebInfo\scripts.tlog\scripts.lastbuildstate".
+Génération du projet "D:\repo\ezrothcore\build\src\server\scripts\scripts.vcxproj" terminée (cibles par défaut).
+Le projet "D:\repo\ezrothcore\build\ALL_BUILD.vcxproj" (1) génère "D:\repo\ezrothcore\build\src\server\apps\worldserver.vcxproj" (20) sur le nœud 1 (cibles par défaut).
+PrepareForBuild:
+  La sortie structurée est activée. La mise en forme du compilateur diagnostics reflète la hiérarchie des erreurs. Pour plus d’informations, consultez https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Mise à jour de l'horodatage "worldserver.dir\RelWithDebInfo\worldserver.tlog\unsuccessfulbuild".
+CustomBuild:
+  Toutes les sorties sont à jour.
+ComputeStdModulesCompileInputs:
+  Lecture du fichier manifeste de bibliothèque 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\modules.json' qui fournit des données pour les 'microsoft/STL' de bibliothèque.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+  L’ajout de la source de module 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\modules\std.compat.ixx' à partir de la bibliothèque 'microsoft/STL' à générer avec ce projet.
+ClCompile:
+  Toutes les sorties sont à jour.
+  Toutes les sorties sont à jour.
+ResourceCompile:
+  C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\rc.exe /D WIN32 /D _WINDOWS /D NDEBUG /D "AC_MODULES_LIST=\\\"mod-TimeIsTime,mod-ah-bot-plus,mod-aoe-loot,mod-auto-resurrect,mod-autobalance,mod-autofishing,mod-bonus-loot,mod-diablo-elites,mod-dot-infinite,mod-dungeon-clear,mod-dungeon-quest-npc,mod-flightmaster-whistle,mod-forever-druid,mod-forever-hunter,mod-forever-paladin,mod-forever-periodic-crit,mod-forever-racials,mod-forever-rogue,mod-forever-shaman,mod-gain-honor-guard,mod-individual-progression,mod-instant-swing,mod-junk-to-gold,mod-level-bag-reward,mod-loot-beam,mod-missing-objectives,mod-mount-scaling,mod-player-boost,mod-playerbots,mod-playerbots-city-life,mod-questie-bridge,mod-rare-scout,mod-retail-druid-forms,mod-retail-pets,mod-retail-shaman-totems,mod-retail-warlock-pets,mod-solo-lfg,mod-spell-autotarget,mod-transmog-plus,mod-weather,\\\"" /D "CONFIG_FILE_LIST=\\\"mod-time_is_time.conf,mod_ahbot.conf,mod_aoe_loot.conf,mod-auto-resurrect.conf,AutoBalance.conf,mod_autofishing.conf,mod-bonus-loot.conf,mod_diablo_elites.conf,mod_dot_infinite.conf,mod_dungeon_clear.conf,mod_flightmaster_whistle.conf,mod_forever_druid.conf,mod_forever_hunter.conf,mod_forever_paladin.conf,mod_forever_periodic_crit.conf,mod_forever_racials.conf,mod_forever_rogue.conf,mod_forever_shaman.conf,GainHonorGuard.conf,individualProgression.conf,mod_instant_swing.conf,mod_loot_beam.conf,mount_scaling.conf,mod_player_boost.conf,playerbots.conf,mod_playerbots_city_life.conf,QuestieBridge.conf,mod_rare_scout.conf,SoloLfg.conf,mod_spell_autotarget.conf,mod_transmog_plus.conf,mod_weather.conf,\\\"" /D MOD_PLAYERBOTS /D "_CONF_DIR=\\\"C:/Program Files (x86)/AzerothCore\\\"" /D ENABLE_VMAP_CHECKS /D "AC_BUILD_TYPE=\\\"RelWithDebInfo\\\"" /D AC_BUILD_HAS_DEBUG_INFO=1 /D _WIN64 /D _CRT_SECURE_CPP_OVERLOAD_STANDARD_NAMES /D _CRT_SECURE_NO_WARNINGS /D _CRT_NONSTDC_NO_WARNINGS /D __STDC_LIMIT_MACROS /D NOMINMAX /D BOOST_DATE_TIME_NO_LIB /D BOOST_REGEX_NO_LIB /D BOOST_CHRONO_NO_LIB /D BOOST_SERIALIZATION_NO_LIB /D BOOST_CONFIG_SUPPRESS_OUTDATED_MESSAGE /D BOOST_ASIO_NO_DEPRECATED /D BOOST_SYSTEM_USE_UTF8 /D BOOST_BIND_NO_PLACEHOLDERS /D SFMT_MEXP=19937 /D HAVE_SSE2 /D "CMAKE_INTDIR=\\\"RelWithDebInfo\\\"" /l"0x0409" /ID:\repo\ezrothcore\src\server\apps /ID:\repo\ezrothcore\src\server\apps\worldserver /ID:\repo\ezrothcore\src\server\apps\worldserver\ACSoap /ID:\repo\ezrothcore\src\server\apps\worldserver\CommandLine /ID:\repo\ezrothcore\src\server\apps\worldserver\RemoteAccess /ID:\repo\ezrothcore\build\src\server\apps\worldserver /ID:\repo\ezrothcore\modules /I"D:\repo\ezrothcore\modules\mod-TimeIsTime\src" /I"D:\repo\ezrothcore\modules\mod-ah-bot-plus\src" /I"D:\repo\ezrothcore\modules\mod-aoe-loot\src" /I"D:\repo\ezrothcore\modules\mod-auto-resurrect\src" /I"D:\repo\ezrothcore\modules\mod-autobalance\src" /I"D:\repo\ezrothcore\modules\mod-autofishing\src" /I"D:\repo\ezrothcore\modules\mod-bonus-loot\src" /I"D:\repo\ezrothcore\modules\mod-diablo-elites\src" /I"D:\repo\ezrothcore\modules\mod-dot-infinite\src" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\Ai" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\Ai\Dungeon" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\Ai\Dungeon\DungeonClear" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\Ai\Dungeon\DungeonClear\Action" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\Ai\Dungeon\DungeonClear\Data" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\Ai\Dungeon\DungeonClear\Data\Events" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\Ai\Dungeon\DungeonClear\Multiplier" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\Ai\Dungeon\DungeonClear\Overrides" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\Ai\Dungeon\DungeonClear\Settings" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\Ai\Dungeon\DungeonClear\Strategy" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\Ai\Dungeon\DungeonClear\Trigger" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\Ai\Dungeon\DungeonClear\Util" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\Ai\Dungeon\DungeonClear\Value" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\BgQueueFill" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\DungeonQueueFill" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\Lab" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\TestRun" /I"D:\repo\ezrothcore\modules\mod-dungeon-clear\src\Util" /I"D:\repo\ezrothcore\modules\mod-dungeon-quest-npc\src" /I"D:\repo\ezrothcore\modules\mod-flightmaster-whistle\src" /I"D:\repo\ezrothcore\modules\mod-forever-druid\src" /I"D:\repo\ezrothcore\modules\mod-forever-hunter\src" /I"D:\repo\ezrothcore\modules\mod-forever-paladin\src" /I"D:\repo\ezrothcore\modules\mod-forever-periodic-crit\src" /I"D:\repo\ezrothcore\modules\mod-forever-racials\src" /I"D:\repo\ezrothcore\modules\mod-forever-rogue\src" /I"D:\repo\ezrothcore\modules\mod-forever-shaman\src" /I"D:\repo\ezrothcore\modules\mod-gain-honor-guard\src" /I"D:\repo\ezrothcore\modules\mod-individual-progression\src" /I"D:\repo\ezrothcore\modules\mod-individual-progression\src\naxx40Scripts" /I"D:\repo\ezrothcore\modules\mod-individual-progression\src\spellScripts" /I"D:\repo\ezrothcore\modules\mod-individual-progression\src\tbcScripts" /I"D:\repo\ezrothcore\modules\mod-individual-progression\src\vanillaScripts" /I"D:\repo\ezrothcore\modules\mod-individual-progression\src\wotlkScripts" /I"D:\repo\ezrothcore\modules\mod-instant-swing\src" /I"D:\repo\ezrothcore\modules\mod-junk-to-gold\src" /I"D:\repo\ezrothcore\modules\mod-level-bag-reward\src" /I"D:\repo\ezrothcore\modules\mod-loot-beam\src" /I"D:\repo\ezrothcore\modules\mod-missing-objectives\src" /I"D:\repo\ezrothcore\modules\mod-mount-scaling\src" /I"D:\repo\ezrothcore\modules\mod-player-boost\src" /I"D:\repo\ezrothcore\modules\mod-playerbots\src" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Base" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Base\Actions" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Base\Strategy" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Base\Trigger" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Base\Util" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Base\Value" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Dk" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Dk\Strategy" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Druid" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Druid\Action" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Druid\Strategy" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Hunter" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Hunter\Strategy" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Mage" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Mage\Strategy" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Paladin" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Paladin\Actions" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Paladin\Strategy" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Priest" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Priest\Strategy" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Rogue" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Rogue\Action" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Rogue\Strategy" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Shaman" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Shaman\Strategy" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Warlock" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Warlock\Strategy" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Warrior" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Class\Warrior\Strategy" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\AC" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\AK" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\AN" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\CoS" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\DTK" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\FoS" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\GD" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\HoL" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\HoS" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\Mech" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\MgT" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\Nex" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\OC" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\PoS" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\Ramp" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\Seth" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\TOC" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\UB" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\UK" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\UP" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Dungeon\VH" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\Aq20" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\Aq40" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\Aq40\Util" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\BT" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\BWL" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\EoE" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\Gruul" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\Hyjal" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\Hyjal\Util" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\ICC" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\ICC\Action" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\Kara" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\MC" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\Mag" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\Mag\Util" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\Naxx" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\Naxx\Action" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\OS" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\Ony" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\RS" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\RS\Action" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\SSC" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\SSC\Util" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\TK" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\TK\Util" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\Uld" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\Uld\Util" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\VoA" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\ZA" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\Raid\ZG" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\World" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\World\Rpg" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\World\Rpg\Action" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\World\Rpg\Multiplier" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\World\Rpg\Strategy" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\World\Rpg\Trigger" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Ai\World\Rpg\Value" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Bot" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Bot\Cmd" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Bot\Debug" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Bot\Engine" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Bot\Engine\Action" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Bot\Engine\Strategy" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Bot\Engine\Trigger" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Bot\Engine\Value" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Bot\Engine\WorldPacket" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Bot\Factory" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Db" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Mgr" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Mgr\GatherNode" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Mgr\Guild" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Mgr\Item" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Mgr\Move" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Mgr\Security" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Mgr\Talent" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Mgr\Text" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Mgr\Travel" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Script" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Script\WorldThr" /I"D:\repo\ezrothcore\modules\mod-playerbots\src\Util" /I"D:\repo\ezrothcore\modules\mod-playerbots-city-life\src" /I"D:\repo\ezrothcore\modules\mod-questie-bridge\src" /I"D:\repo\ezrothcore\modules\mod-rare-scout\src" /I"D:\repo\ezrothcore\modules\mod-retail-druid-forms\src" /I"D:\repo\ezrothcore\modules\mod-retail-pets\src" /I"D:\repo\ezrothcore\modules\mod-retail-shaman-totems\src" /I"D:\repo\ezrothcore\modules\mod-retail-warlock-pets\src" /I"D:\repo\ezrothcore\modules\mod-solo-lfg\src" /I"D:\repo\ezrothcore\modules\mod-spell-autotarget\src" /I"D:\repo\ezrothcore\modules\mod-transmog-plus\src" /I"D:\repo\ezrothcore\modules\mod-weather\src" /ID:\repo\ezrothcore\src\server\game /ID:\repo\ezrothcore\src\server\game\AI /ID:\repo\ezrothcore\src\server\game\AI\CoreAI /ID:\repo\ezrothcore\src\server\game\AI\ScriptedAI /ID:\repo\ezrothcore\src\server\game\AI\SmartScripts /ID:\repo\ezrothcore\src\server\game\Accounts /ID:\repo\ezrothcore\src\server\game\Achievements /ID:\repo\ezrothcore\src\server\game\Addons /ID:\repo\ezrothcore\src\server\game\ArenaSpectator /ID:\repo\ezrothcore\src\server\game\AuctionHouse /ID:\repo\ezrothcore\src\server\game\Autobroadcast /ID:\repo\ezrothcore\src\server\game\Battlefield /ID:\repo\ezrothcore\src\server\game\Battlefield\Zones /ID:\repo\ezrothcore\src\server\game\Battlegrounds /ID:\repo\ezrothcore\src\server\game\Battlegrounds\ArenaSeason /ID:\repo\ezrothcore\src\server\game\Battlegrounds\Zones /ID:\repo\ezrothcore\src\server\game\Cache /ID:\repo\ezrothcore\src\server\game\Calendar /ID:\repo\ezrothcore\src\server\game\Chat /ID:\repo\ezrothcore\src\server\game\Chat\Channels /ID:\repo\ezrothcore\src\server\game\Chat\ChatCommands /ID:\repo\ezrothcore\src\server\game\Combat /ID:\repo\ezrothcore\src\server\game\Conditions /ID:\repo\ezrothcore\src\server\game\DataStores /ID:\repo\ezrothcore\src\server\game\DungeonFinding /ID:\repo\ezrothcore\src\server\game\Entities /ID:\repo\ezrothcore\src\server\game\Entities\Corpse /ID:\repo\ezrothcore\src\server\game\Entities\Creature /ID:\repo\ezrothcore\src\server\game\Entities\DynamicObject /ID:\repo\ezrothcore\src\server\game\Entities\GameObject /ID:\repo\ezrothcore\src\server\game\Entities\Item /ID:\repo\ezrothcore\src\server\game\Entities\Item\Container /ID:\repo\ezrothcore\src\server\game\Entities\Object /ID:\repo\ezrothcore\src\server\game\Entities\Object\Updates /ID:\repo\ezrothcore\src\server\game\Entities\Pet /ID:\repo\ezrothcore\src\server\game\Entities\Player /ID:\repo\ezrothcore\src\server\game\Entities\Totem /ID:\repo\ezrothcore\src\server\game\Entities\Transport /ID:\repo\ezrothcore\src\server\game\Entities\Unit /ID:\repo\ezrothcore\src\server\game\Entities\Vehicle /ID:\repo\ezrothcore\src\server\game\Events /ID:\repo\ezrothcore\src\server\game\Globals /ID:\repo\ezrothcore\src\server\game\Grids /ID:\repo\ezrothcore\src\server\game\Grids\Cells /ID:\repo\ezrothcore\src\server\game\Grids\Notifiers /ID:\repo\ezrothcore\src\server\game\Groups /ID:\repo\ezrothcore\src\server\game\Guilds /ID:\repo\ezrothcore\src\server\game\Handlers /ID:\repo\ezrothcore\src\server\game\Instances /ID:\repo\ezrothcore\src\server\game\Loot /ID:\repo\ezrothcore\src\server\game\Mails /ID:\repo\ezrothcore\src\server\game\Maps /ID:\repo\ezrothcore\src\server\game\Misc /ID:\repo\ezrothcore\src\server\game\Miscellaneous /ID:\repo\ezrothcore\src\server\game\Modules /ID:\repo\ezrothcore\src\server\game\Motd /ID:\repo\ezrothcore\src\server\game\Movement /ID:\repo\ezrothcore\src\server\game\Movement\MovementGenerators /ID:\repo\ezrothcore\src\server\game\Movement\Spline /ID:\repo\ezrothcore\src\server\game\Movement\Waypoints /ID:\repo\ezrothcore\src\server\game\OutdoorPvP /ID:\repo\ezrothcore\src\server\game\Petitions /ID:\repo\ezrothcore\src\server\game\Pools /ID:\repo\ezrothcore\src\server\game\Quests /ID:\repo\ezrothcore\src\server\game\Reputation /ID:\repo\ezrothcore\src\server\game\Scripting /ID:\repo\ezrothcore\src\server\game\Scripting\ScriptDefines /ID:\repo\ezrothcore\src\server\game\Server /ID:\repo\ezrothcore\src\server\game\Server\Packets /ID:\repo\ezrothcore\src\server\game\Server\Protocol /ID:\repo\ezrothcore\src\server\game\Skills /ID:\repo\ezrothcore\src\server\game\Spells /ID:\repo\ezrothcore\src\server\game\Spells\Auras /ID:\repo\ezrothcore\src\server\game\TC9Sidecar /ID:\repo\ezrothcore\src\server\game\Texts /ID:\repo\ezrothcore\src\server\game\Tickets /ID:\repo\ezrothcore\src\server\game\Time /ID:\repo\ezrothcore\src\server\game\Tools /ID:\repo\ezrothcore\src\server\game\Warden /ID:\repo\ezrothcore\src\server\game\Warden\Modules /ID:\repo\ezrothcore\src\server\game\Weather /ID:\repo\ezrothcore\src\server\game\World /ID:\repo\ezrothcore\src\server\shared /ID:\repo\ezrothcore\src\server\shared\DataStores /ID:\repo\ezrothcore\src\server\shared\Network /ID:\repo\ezrothcore\src\server\shared\Packets /ID:\repo\ezrothcore\src\server\shared\Realms /ID:\repo\ezrothcore\src\server\shared\Secrets /ID:\repo\ezrothcore\src\server\database /ID:\repo\ezrothcore\src\server\database\Database /ID:\repo\ezrothcore\src\server\database\Database\Implementation /ID:\repo\ezrothcore\src\server\database\Logging /ID:\repo\ezrothcore\src\server\database\Updater /ID:\repo\ezrothcore\build /ID:\repo\ezrothcore\src\common /ID:\repo\ezrothcore\src\common\Asio /ID:\repo\ezrothcore\src\common\Collision /ID:\repo\ezrothcore\src\common\Collision\Management /ID:\repo\ezrothcore\src\common\Collision\Maps /ID:\repo\ezrothcore\src\common\Collision\Models /ID:\repo\ezrothcore\src\common\Configuration /ID:\repo\ezrothcore\src\common\Cryptography /ID:\repo\ezrothcore\src\common\Cryptography\Authentication /ID:\repo\ezrothcore\src\common\DataStores /ID:\repo\ezrothcore\src\common\Debugging /ID:\repo\ezrothcore\src\common\Dynamic /ID:\repo\ezrothcore\src\common\Dynamic\LinkedReference /ID:\repo\ezrothcore\src\common\Encoding /ID:\repo\ezrothcore\src\common\IPLocation /ID:\repo\ezrothcore\src\common\Logging /ID:\repo\ezrothcore\src\common\Metric /ID:\repo\ezrothcore\src\common\Navigation /ID:\repo\ezrothcore\src\common\Platform /ID:\repo\ezrothcore\src\common\Threading /ID:\repo\ezrothcore\src\common\Utilities /IC:\local\boost_1_81_0 /ID:\repo\ezrothcore\deps\argon2 /ID:\repo\ezrothcore\deps\SFMT /ID:\repo\ezrothcore\deps\utf8cpp /ID:\repo\ezrothcore\deps\fmt\include /ID:\repo\ezrothcore\deps\g3dlite\include /ID:\repo\ezrothcore\deps\zlib /ID:\repo\ezrothcore\deps\recastnavigation\Detour\Include /ID:\repo\ezrothcore\src\server\scripts /ID:\repo\ezrothcore\deps\libsidecar\stub /ID:\repo\ezrothcore\deps\gsoap /I"C:\OpenSSL-Win64\include" /nologo /fo"worldserver.dir\RelWithDebInfo\worldserver.res" D:\repo\ezrothcore\src\server\apps\worldserver\worldserver.rc 
+Link:
+  C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\bin\HostX64\x64\link.exe /OUT:"D:\repo\ezrothcore\build\bin\RelWithDebInfo\worldserver.exe" /INCREMENTAL:NO /NOLOGO ..\..\..\modules\RelWithDebInfo\modules.lib ..\scripts\RelWithDebInfo\scripts.lib ..\game\RelWithDebInfo\game.lib ..\..\..\deps\gsoap\RelWithDebInfo\gsoap.lib ..\..\..\deps\libsidecar\RelWithDebInfo\libsidecar.lib ..\shared\RelWithDebInfo\shared.lib ..\database\RelWithDebInfo\database.lib "C:\Program Files\MySQL\MySQL Server 8.4\lib\libmysql.lib" ..\..\common\RelWithDebInfo\common.lib "C:\local\boost_1_81_0\lib64-msvc-14.3\libboost_filesystem-vc143-mt-x64-1_81.lib" "C:\local\boost_1_81_0\lib64-msvc-14.3\libboost_program_options-vc143-mt-x64-1_81.lib" "C:\local\boost_1_81_0\lib64-msvc-14.3\libboost_iostreams-vc143-mt-x64-1_81.lib" "C:\local\boost_1_81_0\lib64-msvc-14.3\libboost_regex-vc143-mt-x64-1_81.lib" "C:\local\boost_1_81_0\lib64-msvc-14.3\libboost_thread-vc143-mt-x64-1_81.lib" "C:\local\boost_1_81_0\lib64-msvc-14.3\libboost_chrono-vc143-mt-x64-1_81.lib" "C:\local\boost_1_81_0\lib64-msvc-14.3\libboost_atomic-vc143-mt-x64-1_81.lib" ..\..\..\deps\argon2\RelWithDebInfo\argon2.lib ..\..\..\deps\SFMT\RelWithDebInfo\sfmt.lib "C:\OpenSSL-Win64\lib\VC\x64\MD\libssl.lib" "C:\OpenSSL-Win64\lib\VC\x64\MD\libcrypto.lib" ..\..\..\deps\fmt\RelWithDebInfo\fmt.lib ..\..\..\deps\g3dlite\RelWithDebInfo\g3dlib.lib ..\..\..\deps\recastnavigation\Detour\RelWithDebInfo\Detour.lib ..\..\..\deps\zlib\RelWithDebInfo\zlib.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:/repo/ezrothcore/build/bin/RelWithDebInfo/worldserver.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"D:/repo/ezrothcore/build/src/server/apps/RelWithDebInfo/worldserver.lib" /MACHINE:X64  /machine:x64 worldserver.dir\RelWithDebInfo\worldserver.res
+  worldserver.dir\RelWithDebInfo\cmake_pch.obj
+  worldserver.dir\RelWithDebInfo\Main.obj
+  worldserver.dir\RelWithDebInfo\ACSoap.obj
+  worldserver.dir\RelWithDebInfo\CliRunnable.obj
+  worldserver.dir\RelWithDebInfo\RASession.obj
+  worldserver.dir\RelWithDebInfo\WheatyExceptionReport.obj
+  worldserver.dir\RelWithDebInfo\ServiceWin32.obj
+     Création de la bibliothèque D:/repo/ezrothcore/build/src/server/apps/RelWithDebInfo/worldserver.lib et de l'objet D:/repo/ezrothcore/build/src/server/apps/RelWithDebInfo/worldserver.exp
+  worldserver.vcxproj -> D:\repo\ezrothcore\build\bin\RelWithDebInfo\worldserver.exe
+PostBuildEvent:
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E make_directory D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy D:/repo/ezrothcore/src/server/apps/worldserver/worldserver.conf.dist D:/repo/ezrothcore/build/bin/RelWithDebInfo/configs
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  :VCEnd
+FinalizeBuildStatus:
+  Suppression du fichier "worldserver.dir\RelWithDebInfo\worldserver.tlog\unsuccessfulbuild".
+  Mise à jour de l'horodatage "worldserver.dir\RelWithDebInfo\worldserver.tlog\worldserver.lastbuildstate".
+Génération du projet "D:\repo\ezrothcore\build\src\server\apps\worldserver.vcxproj" terminée (cibles par défaut).
+PrepareForBuild:
+  La sortie structurée est activée. La mise en forme du compilateur diagnostics reflète la hiérarchie des erreurs. Pour plus d’informations, consultez https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Création de "x64\RelWithDebInfo\ALL_BUILD\ALL_BUILD.tlog\unsuccessfulbuild", car "AlwaysCreate" a été spécifié.
+  Mise à jour de l'horodatage "x64\RelWithDebInfo\ALL_BUILD\ALL_BUILD.tlog\unsuccessfulbuild".
+CustomBuild:
+  Toutes les sorties sont à jour.
+FinalizeBuildStatus:
+  Suppression du fichier "x64\RelWithDebInfo\ALL_BUILD\ALL_BUILD.tlog\unsuccessfulbuild".
+  Mise à jour de l'horodatage "x64\RelWithDebInfo\ALL_BUILD\ALL_BUILD.tlog\ALL_BUILD.lastbuildstate".
+Génération du projet "D:\repo\ezrothcore\build\ALL_BUILD.vcxproj" terminée (cibles par défaut).
+
+La génération a réussi.
+    0 Avertissement(s)
+    0 Erreur(s)
+
+Temps écoulé 00:01:11.69

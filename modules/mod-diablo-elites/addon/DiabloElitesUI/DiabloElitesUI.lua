@@ -179,10 +179,10 @@ local function BuildTitle()
     end
 
     if #names == 0 then
-        return labels.ELITE
+        return ""
     end
 
-    return labels.ELITE .. "  |  " .. table.concat(names, "  |  ")
+    return table.concat(names, "  |  ")
 end
 
 local function ApplyAppearance()
@@ -190,7 +190,8 @@ local function ApplyAppearance()
         return
     end
 
-    local title = DiabloElitesUIDB.enabled and UnitExists("target") and BuildTitle()
+    local title = DiabloElitesUIDB.enabled and activeAffixeCode ~= nil
+        and UnitExists("target") and BuildTitle()
     if not title then
         titleText:Hide()
         if portraitDecoration then
@@ -234,6 +235,7 @@ local function ApplyAppearance()
     titleText:SetFontObject(_G[style.font])
     titleText:SetTextColor(unpack(style.text))
     titleText:SetText(title)
+    titleText:SetWidth(math.max(145, titleText:GetStringWidth()))
     titleText:Show()
 end
 

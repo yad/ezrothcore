@@ -2,6 +2,15 @@
 setlocal
 
 set "ROOT=%~dp0"
+set "BUILD_LOG=%ROOT%build.log"
+if defined BUILD_LOG_ACTIVE goto :main
+set BUILD_LOG_ACTIVE=1
+call "%~f0" > "%BUILD_LOG%" 2>&1
+set "BUILD_EXIT=%ERRORLEVEL%"
+type "%BUILD_LOG%"
+exit /b %BUILD_EXIT%
+
+:main
 set "BUILD_DIR=%ROOT%build"
 set "VSWHERE=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
 set "VSWHERE_OPTIONS=-latest -products * -requires Microsoft.Component.MSBuild"

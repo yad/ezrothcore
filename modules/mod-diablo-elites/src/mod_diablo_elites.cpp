@@ -23,6 +23,7 @@
 #include "CreatureData.h"
 #include "GlobalScript.h"
 #include "GridNotifiers.h"
+#include "GridNotifiersImpl.h"
 #include "ItemTemplate.h"
 #include "LootMgr.h"
 #include "Log.h"
