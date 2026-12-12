@@ -2,7 +2,8 @@ local ADDON_NAME = "DiabloElitesUI"
 local PREFIX = "DEUI"
 local PROTOCOL = "1"
 local MAX_REQUEST_ID = 999999
-local NAMEPLATE_SCAN_INTERVAL = 2
+local NAMEPLATE_SCAN_INTERVAL = 1
+local NAMEPLATE_REFRESH_INTERVAL = 0.25
 local NAMEPLATE_ICON_SIZE = 22
 local NAMEPLATE_ICON_TEXTURE = "Interface\\AddOns\\DiabloElitesUI\\Textures\\elite_icon_red_copper.tga"
 local NORMAL_TARGET_FRAME_TEXTURE = "Interface\\TargetingFrame\\UI-TargetingFrame"
@@ -10,6 +11,7 @@ local addon = CreateFrame("Frame")
 local requestId = 0
 local nameplateRequestId = 0
 local nameplateScanElapsed = 0
+local nameplateRefreshElapsed = 0
 local activeAffixCodes
 local activeNameplateEliteCounters = {}
 local pendingNameplateRequestId
@@ -29,9 +31,9 @@ local LABELS = {
         ELITE = "ÉLITE",
         F = "Fortifié",
         T = "Tyrannique",
-        M = "Ennemis multiples",
+        M = "Multiples",
         E = "Enragé",
-        R = "Racines entravantes",
+        R = "Racines",
         S = "Sanguin",
         B = "Explosion",
         O = "Renforcement",
@@ -40,9 +42,9 @@ local LABELS = {
         ELITE = "ELITE",
         F = "Fortified",
         T = "Tyrannical",
-        M = "Multiple Enemies",
+        M = "Multiple",
         E = "Enrage",
-        R = "Entangling Roots",
+        R = "Roots",
         S = "Sanguine",
         B = "Bursting",
         O = "Bolstering",
@@ -104,11 +106,11 @@ local function GetNameplateGUIDCounter(guid)
     end
 
     local hex = string.match(guid, "([%x]+)$")
-    if not hex or #hex < 8 then
+    if not hex or #hex < 6 then
         return nil
     end
 
-    return string.format("%08X", tonumber(string.sub(hex, -8), 16))
+    return string.format("%08X", tonumber(string.sub(hex, -6), 16))
 end
 
 local function HideNameplateEliteIcon(plateData)
@@ -161,6 +163,15 @@ local function UpdateNameplateEliteIcons()
 
     for _, plateData in pairs(plates) do
         local counter = GetNameplateGUIDCounter(plateData.guid)
+        if counter then
+            plateData._diabloElitesCounter = counter
+            plateData._diabloElitesName = plateData.name
+        elseif plateData._diabloElitesName and plateData._diabloElitesName == plateData.plateName then
+            counter = plateData._diabloElitesCounter
+        else
+            plateData._diabloElitesCounter = nil
+            plateData._diabloElitesName = nil
+        end
         if counter and activeNameplateEliteCounters[counter] then
             ShowNameplateEliteIcon(nameplates, plateData)
         else
@@ -190,7 +201,7 @@ local function ApplyAppearance()
         return
     end
 
-    local title = DiabloElitesUIDB.enabled and activeAffixeCode ~= nil
+    local title = DiabloElitesUIDB.enabled and activeAffixCodes ~= nil
         and UnitExists("target") and BuildTitle()
     if not title then
         titleText:Hide()
@@ -417,6 +428,12 @@ addon:SetScript("OnUpdate", function(_, elapsed)
     if not DiabloElitesUIDB.enabled or not GetDragonUINameplates() then
         nameplateScanElapsed = 0
         return
+    end
+
+    nameplateRefreshElapsed = nameplateRefreshElapsed + elapsed
+    if nameplateRefreshElapsed >= NAMEPLATE_REFRESH_INTERVAL then
+        nameplateRefreshElapsed = 0
+        UpdateNameplateEliteIcons()
     end
 
     nameplateScanElapsed = nameplateScanElapsed + elapsed
