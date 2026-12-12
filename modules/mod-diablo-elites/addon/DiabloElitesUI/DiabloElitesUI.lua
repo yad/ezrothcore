@@ -2,14 +2,22 @@ local ADDON_NAME = "DiabloElitesUI"
 local PREFIX = "DEUI"
 local PROTOCOL = "1"
 local MAX_REQUEST_ID = 999999
+local NAMEPLATE_SCAN_INTERVAL = 2
+local NAMEPLATE_ICON_SIZE = 22
+local NAMEPLATE_ICON_TEXTURE = "Interface\\AddOns\\DiabloElitesUI\\Textures\\elite_icon_red_copper.tga"
 local NORMAL_TARGET_FRAME_TEXTURE = "Interface\\TargetingFrame\\UI-TargetingFrame"
 local addon = CreateFrame("Frame")
 local requestId = 0
+local nameplateRequestId = 0
+local nameplateScanElapsed = 0
 local activeAffixCodes
+local activeNameplateEliteCounters = {}
+local pendingNameplateRequestId
+local pendingNameplateEliteCounters
+local overlayFrame
 local titleText
 local targetFrameTexture
 local targetPortrait
-local portraitDecorationFrame
 local portraitDecoration
 local eliteIcon
 local targetFrameHooked
@@ -47,8 +55,9 @@ local STYLES = {
         text = { 1.0, 0.80, 0.52 },
         font = "GameFontNormalSmall",
         portraitTexture = "Interface\\AddOns\\DiabloElitesUI\\Textures\\retail_bronze.tga",
-        portraitWidthScale = 1.25,
-        portraitHeightScale = 1.23,
+        portraitWidth = 80,
+        portraitHeight = 79,
+        portraitTexCoords = { 0.1875, 0.8125, 0.19140625, 0.80859375 },
         portraitX = 4.75,
         portraitY = -0.25,
     },
@@ -57,8 +66,9 @@ local STYLES = {
         text = { 1.0, 0.86, 0.60 },
         font = "GameFontHighlightSmall",
         portraitTexture = "Interface\\AddOns\\DiabloElitesUI\\Textures\\forever_bronze.tga",
-        portraitWidthScale = 1.56,
-        portraitHeightScale = 1.56,
+        portraitWidth = 100,
+        portraitHeight = 100,
+        portraitTexCoords = { 0.109375, 0.890625, 0.109375, 0.890625 },
         portraitX = 5.25,
         portraitY = -1.5,
     },
@@ -74,6 +84,89 @@ end
 
 local function GetStyle()
     return STYLES[DiabloElitesUIDB.style] or STYLES.retail
+end
+
+local function IsDragonUILoaded()
+    return type(IsAddOnLoaded) == "function" and IsAddOnLoaded("DragonUI")
+end
+
+local function GetDragonUINameplates()
+    local nameplates = _G.DragonUI and _G.DragonUI.Nameplates
+    if not nameplates or not nameplates.module or not nameplates.module.applied then
+        return nil
+    end
+    return nameplates
+end
+
+local function GetNameplateGUIDCounter(guid)
+    if type(guid) ~= "string" then
+        return nil
+    end
+
+    local hex = string.match(guid, "([%x]+)$")
+    if not hex or #hex < 8 then
+        return nil
+    end
+
+    return string.format("%08X", tonumber(string.sub(hex, -8), 16))
+end
+
+local function HideNameplateEliteIcon(plateData)
+    if plateData and plateData._diabloElitesIcon then
+        plateData._diabloElitesIcon:Hide()
+    end
+end
+
+local function ShowNameplateEliteIcon(nameplates, plateData)
+    local hp = plateData.minaHp
+    if not hp then
+        HideNameplateEliteIcon(plateData)
+        return
+    end
+
+    local cfg = nameplates.config.GetCfg()
+    if cfg.showEliteIcon == false or plateData._questElite then
+        HideNameplateEliteIcon(plateData)
+        return
+    end
+
+    local icon = plateData._diabloElitesIcon
+    if not icon then
+        icon = hp:CreateTexture(nil, "OVERLAY", nil, 7)
+        plateData._diabloElitesIcon = icon
+    elseif icon.SetParent and icon:GetParent() ~= hp then
+        icon:SetParent(hp)
+    end
+
+    icon:SetTexture(NAMEPLATE_ICON_TEXTURE)
+    icon:SetTexCoord(0, 1, 0, 1)
+    icon:SetSize(NAMEPLATE_ICON_SIZE, NAMEPLATE_ICON_SIZE)
+    icon:ClearAllPoints()
+    if nameplates.config.IsRetailSkin() then
+        local _, barHeight = nameplates.config.GetBarRefSize()
+        local gap = math.max(2, math.floor(4 * barHeight / 20 + 0.5))
+        icon:SetPoint("RIGHT", hp, "LEFT", -gap, cfg.eliteIconOffsetY or 0)
+    else
+        icon:SetPoint("LEFT", hp, "LEFT", -20, nameplates.layout.GetNameOverlayIconY())
+    end
+    icon:Show()
+end
+
+local function UpdateNameplateEliteIcons()
+    local nameplates = GetDragonUINameplates()
+    local plates = nameplates and nameplates.module.plates
+    if not plates then
+        return
+    end
+
+    for _, plateData in pairs(plates) do
+        local counter = GetNameplateGUIDCounter(plateData.guid)
+        if counter and activeNameplateEliteCounters[counter] then
+            ShowNameplateEliteIcon(nameplates, plateData)
+        else
+            HideNameplateEliteIcon(plateData)
+        end
+    end
 end
 
 local function BuildTitle()
@@ -100,33 +193,38 @@ local function ApplyAppearance()
     local title = DiabloElitesUIDB.enabled and UnitExists("target") and BuildTitle()
     if not title then
         titleText:Hide()
-        if portraitDecorationFrame then
-            portraitDecorationFrame:Hide()
+        if portraitDecoration then
+            portraitDecoration:Hide()
         end
         if eliteIcon then
             eliteIcon:Hide()
         end
-        if targetFrameTexture then
+        if targetFrameTexture and not IsDragonUILoaded() then
             targetFrameTexture:SetVertexColor(1, 1, 1, 1)
         end
         return
     end
 
     local style = GetStyle()
-    if targetFrameTexture then
+    if targetFrameTexture and not IsDragonUILoaded() then
         targetFrameTexture:SetTexture(NORMAL_TARGET_FRAME_TEXTURE)
         targetFrameTexture:SetVertexColor(unpack(style.frame))
     end
-    if portraitDecorationFrame and targetPortrait then
+    if overlayFrame and TargetFrame then
+        overlayFrame:SetFrameLevel(TargetFrame:GetFrameLevel() + 10)
+    end
+    if portraitDecorationFrame and TargetFrame then
+        portraitDecorationFrame:SetFrameLevel(TargetFrame:GetFrameLevel() + 4)
+    end
+    if portraitDecoration and targetPortrait then
         local portraitSize = math.max(targetPortrait:GetWidth(), targetPortrait:GetHeight())
         if portraitSize > 0 then
             portraitDecoration:SetTexture(style.portraitTexture)
-            portraitDecorationFrame:ClearAllPoints()
-            portraitDecorationFrame:SetPoint("CENTER", targetPortrait, "CENTER", style.portraitX, style.portraitY)
-            portraitDecorationFrame:SetSize(
-                portraitSize * style.portraitWidthScale,
-                portraitSize * style.portraitHeightScale)
-            portraitDecorationFrame:Show()
+            portraitDecoration:SetTexCoord(unpack(style.portraitTexCoords))
+            portraitDecoration:ClearAllPoints()
+            portraitDecoration:SetPoint("CENTER", targetPortrait, "CENTER", style.portraitX, style.portraitY)
+            portraitDecoration:SetSize(style.portraitWidth, style.portraitHeight)
+            portraitDecoration:Show()
         end
     end
     if eliteIcon then
@@ -146,9 +244,15 @@ local function InitializeTargetFrame()
 
     targetFrameTexture = TargetFrameTextureFrameTexture
     targetPortrait = _G.TargetFramePortrait
-    titleText = TargetFrame:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    if TargetFrame.name then
-        titleText:SetPoint("TOPLEFT", TargetFrame.name, "BOTTOMLEFT", 0, -1)
+    overlayFrame = CreateFrame("Frame", nil, TargetFrame)
+    overlayFrame:SetAllPoints(TargetFrame)
+    overlayFrame:SetFrameStrata(TargetFrame:GetFrameStrata())
+    overlayFrame:SetFrameLevel(TargetFrame:GetFrameLevel() + 10)
+
+    titleText = overlayFrame:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    local targetName = _G.TargetFrameTextureFrameName or TargetFrame.name
+    if targetName then
+        titleText:SetPoint("BOTTOMLEFT", targetName, "TOPLEFT", 0, 2)
     else
         titleText:SetPoint("TOPLEFT", TargetFrame, "TOPLEFT", 106, -28)
     end
@@ -158,19 +262,17 @@ local function InitializeTargetFrame()
     titleText:Hide()
 
     if targetPortrait then
-        local portraitParent = targetPortrait:GetParent()
-        if portraitParent then
-            portraitDecorationFrame = CreateFrame("Frame", nil, portraitParent)
-            portraitDecorationFrame:SetFrameLevel(portraitParent:GetFrameLevel() + 2)
-            portraitDecoration = portraitDecorationFrame:CreateTexture(nil, "OVERLAY")
-            portraitDecoration:SetAllPoints(portraitDecorationFrame)
-            portraitDecorationFrame:Hide()
-        end
+        portraitDecorationFrame = CreateFrame("Frame", nil, TargetFrame)
+        portraitDecorationFrame:SetAllPoints(TargetFrame)
+        portraitDecorationFrame:SetFrameStrata(TargetFrame:GetFrameStrata())
+        portraitDecorationFrame:SetFrameLevel(TargetFrame:GetFrameLevel() + 4)
+        portraitDecoration = portraitDecorationFrame:CreateTexture(nil, "OVERLAY", nil, 7)
+        portraitDecoration:Hide()
     end
 
     local targetHealthBar = _G.TargetFrameHealthBar
     if targetHealthBar then
-        eliteIcon = TargetFrame:CreateTexture(nil, "OVERLAY")
+        eliteIcon = overlayFrame:CreateTexture(nil, "OVERLAY", nil, 7)
         eliteIcon:SetTexture("Interface\\AddOns\\DiabloElitesUI\\Textures\\elite_icon_red_copper.tga")
         eliteIcon:SetSize(22, 22)
         eliteIcon:SetPoint("RIGHT", targetHealthBar, "LEFT", -3, 0)
@@ -192,7 +294,7 @@ end
 local function ResetTargetFrame()
     if TargetFrame and type(TargetFrame_Update) == "function" then
         TargetFrame_Update(TargetFrame)
-    elseif targetFrameTexture then
+    elseif targetFrameTexture and not IsDragonUILoaded() then
         targetFrameTexture:SetTexture("Interface\\TargetingFrame\\UI-TargetingFrame")
         targetFrameTexture:SetVertexColor(1, 1, 1, 1)
     end
@@ -232,6 +334,44 @@ local function ReceiveTargetState(message)
     ApplyAppearance()
 end
 
+local function RequestNameplateEliteState()
+    if not DiabloElitesUIDB.enabled or not GetDragonUINameplates() then
+        return
+    end
+
+    nameplateRequestId = (nameplateRequestId % MAX_REQUEST_ID) + 1
+    pendingNameplateRequestId = nameplateRequestId
+    pendingNameplateEliteCounters = {}
+    SendAddonMessage(PREFIX, "SCAN~" .. PROTOCOL .. "~" .. nameplateRequestId, "WHISPER", UnitName("player"))
+end
+
+local function ReceiveNameplateEliteState(message)
+    local fields = {}
+    for field in (message .. "~"):gmatch("(.-)~") do
+        table.insert(fields, field)
+    end
+
+    local responseId = tonumber(fields[3])
+    if fields[1] ~= "PLATES" or fields[2] ~= PROTOCOL
+        or responseId ~= nameplateRequestId or responseId ~= pendingNameplateRequestId then
+        return
+    end
+
+    for counter in (fields[5] or ""):gmatch("[^,]+") do
+        local numericCounter = tonumber(counter)
+        if numericCounter and numericCounter >= 0 and numericCounter <= 0xFFFFFF then
+            pendingNameplateEliteCounters[string.format("%08X", numericCounter)] = true
+        end
+    end
+
+    if fields[4] == "1" then
+        activeNameplateEliteCounters = pendingNameplateEliteCounters
+        pendingNameplateEliteCounters = nil
+        pendingNameplateRequestId = nil
+        UpdateNameplateEliteIcons()
+    end
+end
+
 addon:RegisterEvent("ADDON_LOADED")
 addon:RegisterEvent("PLAYER_LOGIN")
 addon:RegisterEvent("PLAYER_ENTERING_WORLD")
@@ -254,13 +394,33 @@ addon:SetScript("OnEvent", function(_, event, ...)
     elseif event == "PLAYER_LOGIN" or event == "PLAYER_ENTERING_WORLD" then
         InitializeTargetFrame()
         RequestTargetState()
+        if event == "PLAYER_ENTERING_WORLD" then
+            RequestNameplateEliteState()
+        end
     elseif event == "PLAYER_TARGET_CHANGED" then
         RequestTargetState()
     elseif event == "CHAT_MSG_ADDON" then
         local prefix, message = ...
         if prefix == PREFIX then
-            ReceiveTargetState(message)
+            if string.match(message or "", "^PLATES~") then
+                ReceiveNameplateEliteState(message)
+            else
+                ReceiveTargetState(message)
+            end
         end
+    end
+end)
+
+addon:SetScript("OnUpdate", function(_, elapsed)
+    if not DiabloElitesUIDB.enabled or not GetDragonUINameplates() then
+        nameplateScanElapsed = 0
+        return
+    end
+
+    nameplateScanElapsed = nameplateScanElapsed + elapsed
+    if nameplateScanElapsed >= NAMEPLATE_SCAN_INTERVAL then
+        nameplateScanElapsed = nameplateScanElapsed % NAMEPLATE_SCAN_INTERVAL
+        RequestNameplateEliteState()
     end
 end)
 
@@ -273,7 +433,11 @@ SlashCmdList.DIABLOELITESUI = function(message)
     elseif command == "off" then
         DiabloElitesUIDB.enabled = false
         activeAffixCodes = nil
+        activeNameplateEliteCounters = {}
+        pendingNameplateEliteCounters = nil
+        pendingNameplateRequestId = nil
         ResetTargetFrame()
+        UpdateNameplateEliteIcons()
     elseif command == "style" and STYLES[value] then
         DiabloElitesUIDB.style = value
         ApplyAppearance()

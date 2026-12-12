@@ -32,6 +32,8 @@ The optional `addon/DiabloElitesUI` folder contains a WoW 3.3.5a addon. Copy `Di
 client's `Interface/AddOns` directory. When the target is a server-selected elite, it shows a red-copper portrait
 frame and an elite icon before the health bar, plus a subtitle listing its affixes. Use `/deui style retail` or
 `/deui style forever` to switch between the two included frame styles; `/deui off` and `/deui on` toggle it.
+When DragonUI is installed, the addon layers its portrait decoration and icon above DragonUI's target frame and
+anchors the affix subtitle to DragonUI's target name.
 
 The addon gets affixes from the server module. Its red-copper TGA frames are cropped and recolored:
 Retail uses the elite cell from the RetailUI-derived `UnitFrames/uiunitframeboss2x.blp` sheet, while Forever uses the

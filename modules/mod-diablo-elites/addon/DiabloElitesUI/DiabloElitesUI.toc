@@ -4,5 +4,6 @@
 ## Author: AzerothCore module
 ## Version: 1.0.0
 ## SavedVariables: DiabloElitesUIDB
+## OptionalDeps: DragonUI
 
 DiabloElitesUI.lua

@@ -92,6 +92,9 @@ using SpawnEntry = std::pair<ObjectGuid::LowType, uint32>;
 using SpawnPoolKey = std::tuple<uint16, uint32, uint32>;
 
 constexpr std::string_view AddonQueryPrefix = "DEUI\tQUERY~1~";
+constexpr std::string_view AddonPlateScanPrefix = "DEUI\tSCAN~1~";
+constexpr float AddonPlateScanRange = 80.0f;
+constexpr std::size_t AddonPlatePayloadLimit = 180;
 
 // Adapted from Old-Man-Warcraft/mod-mythic-enhanced by silviu20092; see the module README for the MIT notice.
 enum class EliteAffix : uint8
@@ -146,6 +149,7 @@ std::set<SpawnEntry> EliteSpawnEntries;
 std::map<SpawnEntry, std::vector<EliteAffix>> EliteAffixes;
 std::mutex RuntimeStateMutex;
 std::map<uint64, CreatureAffixTimers> CreatureAffixTimerStates;
+std::map<uint64, std::chrono::steady_clock::time_point> AddonPlateScanTimes;
 std::vector<SanguinePool> SanguinePools;
 std::map<uint64, uint32> SanguineTickTimers;
 std::map<uint64, BurstingPlayerState> BurstingPlayerStates;
@@ -265,16 +269,26 @@ bool HasAffix(Creature const* creature, EliteAffix affix)
         && std::find(itr->second.begin(), itr->second.end(), affix) != itr->second.end();
 }
 
-bool ParseAddonQuery(std::string const& message, uint32& requestId)
+bool ParseAddonRequest(std::string const& message, std::string_view prefix, uint32& requestId)
 {
     std::string_view const messageView(message);
-    if (!messageView.starts_with(AddonQueryPrefix))
+    if (!messageView.starts_with(prefix))
         return false;
 
-    std::string_view const requestView = messageView.substr(AddonQueryPrefix.size());
+    std::string_view const requestView = messageView.substr(prefix.size());
     auto const result = std::from_chars(requestView.data(), requestView.data() + requestView.size(), requestId);
     return result.ec == std::errc{} && result.ptr == requestView.data() + requestView.size()
         && requestId > 0 && requestId <= 999999;
+}
+
+bool ParseAddonQuery(std::string const& message, uint32& requestId)
+{
+    return ParseAddonRequest(message, AddonQueryPrefix, requestId);
+}
+
+bool ParseAddonPlateScan(std::string const& message, uint32& requestId)
+{
+    return ParseAddonRequest(message, AddonPlateScanPrefix, requestId);
 }
 
 void AppendAddonAffixCode(std::string& codes, char code)
@@ -668,6 +682,13 @@ void TryCreateEliteClone(Creature* creature)
     clone->SetFullHealth();
 }
 
+void SendAddonMessage(Player* player, std::string const& message)
+{
+    WorldPacket packet;
+    ChatHandler::BuildChatPacket(packet, CHAT_MSG_WHISPER, LANG_ADDON, player, player, message);
+    player->SendDirectMessage(&packet);
+}
+
 void SendAddonTargetState(Player* player, uint32 requestId)
 {
     Unit* selectedUnit = player->GetSelectedUnit();
@@ -684,9 +705,75 @@ void SendAddonTargetState(Player* player, uint32 requestId)
         message += affixCodes;
     }
 
-    WorldPacket packet;
-    ChatHandler::BuildChatPacket(packet, CHAT_MSG_WHISPER, LANG_ADDON, player, player, message);
-    player->SendDirectMessage(&packet);
+    SendAddonMessage(player, message);
+}
+
+struct DiabloElitePlateRangeCheck
+{
+    WorldObject const* Observer;
+
+    bool operator()(Unit* unit) const
+    {
+        Creature* creature = unit ? unit->ToCreature() : nullptr;
+        return creature && creature->IsAlive() && IsElite(creature)
+            && Observer->IsWithinDist(creature, AddonPlateScanRange, false);
+    }
+};
+
+bool AllowAddonPlateScan(Player* player)
+{
+    uint64 const guid = player->GetGUID().GetRawValue();
+    auto const now = std::chrono::steady_clock::now();
+
+    std::lock_guard<std::mutex> lock(RuntimeStateMutex);
+    auto const itr = AddonPlateScanTimes.find(guid);
+    if (itr != AddonPlateScanTimes.end() && now - itr->second < std::chrono::seconds(1))
+        return false;
+
+    AddonPlateScanTimes[guid] = now;
+    return true;
+}
+
+void SendAddonPlateStates(Player* player, uint32 requestId)
+{
+    std::list<Creature*> elites;
+    if (player->GetMap())
+    {
+        DiabloElitePlateRangeCheck check{ player };
+        Acore::CreatureListSearcher<DiabloElitePlateRangeCheck> searcher(player, elites, check);
+        Cell::VisitObjects(player, searcher, AddonPlateScanRange);
+    }
+
+    std::set<ObjectGuid::LowType> counters;
+    for (Creature* creature : elites)
+        counters.insert(creature->GetGUID().GetCounter());
+
+    std::vector<std::string> chunks;
+    std::string chunk;
+    for (ObjectGuid::LowType counter : counters)
+    {
+        std::string const value = std::to_string(counter);
+        if (!chunk.empty() && chunk.size() + value.size() + 1 > AddonPlatePayloadLimit)
+        {
+            chunks.push_back(chunk);
+            chunk.clear();
+        }
+
+        if (!chunk.empty())
+            chunk += ',';
+
+        chunk += value;
+    }
+    chunks.push_back(chunk);
+
+    for (std::size_t i = 0; i < chunks.size(); ++i)
+    {
+        std::string message = "DEUI\tPLATES~1~";
+        message += std::to_string(requestId);
+        message += i + 1 == chunks.size() ? "~1~" : "~0~";
+        message += chunks[i];
+        SendAddonMessage(player, message);
+    }
 }
 
 void ClearCreatureAffixState(Creature* creature)
@@ -876,11 +963,19 @@ public:
         if (language != LANG_ADDON || !std::string_view(message).starts_with("DEUI\t"))
             return true;
 
-        uint32 requestId = 0;
-        if (!player || receiver != player || type != CHAT_MSG_WHISPER || !ParseAddonQuery(message, requestId))
+        if (!player || receiver != player || type != CHAT_MSG_WHISPER)
             return false;
 
-        SendAddonTargetState(player, requestId);
+        uint32 requestId = 0;
+        if (ParseAddonQuery(message, requestId))
+        {
+            SendAddonTargetState(player, requestId);
+            return false;
+        }
+
+        if (ParseAddonPlateScan(message, requestId) && AllowAddonPlateScan(player))
+            SendAddonPlateStates(player, requestId);
+
         return false;
     }
 
@@ -905,6 +1000,7 @@ public:
 
         std::lock_guard<std::mutex> lock(RuntimeStateMutex);
         uint64 const guid = player->GetGUID().GetRawValue();
+        AddonPlateScanTimes.erase(guid);
         SanguineTickTimers.erase(guid);
         BurstingPlayerStates.erase(guid);
         HasActiveBurstingPlayers.store(!BurstingPlayerStates.empty(), std::memory_order_relaxed);
