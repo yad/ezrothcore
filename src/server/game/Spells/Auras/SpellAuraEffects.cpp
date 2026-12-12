@@ -2332,7 +2332,7 @@ void AuraEffect::HandleAuraTransform(AuraApplication const* aurApp, uint8 mode, 
                             if (!target->IsPlayer())
                                 return;
 
-                            switch (target->getRace())
+                            switch (GetStartingRace(target->getRace()))
                             {
                                 // Blood Elf
                                 case RACE_BLOODELF:
@@ -2391,7 +2391,7 @@ void AuraEffect::HandleAuraTransform(AuraApplication const* aurApp, uint8 mode, 
                             if (!target->IsPlayer())
                                 return;
 
-                            switch (target->getRace())
+                            switch (GetStartingRace(target->getRace()))
                             {
                                 // Blood Elf
                                 case RACE_BLOODELF:

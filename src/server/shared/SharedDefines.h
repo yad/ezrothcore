@@ -76,20 +76,84 @@ enum Races
     RACE_TAUREN             = 6,  // TITLE Tauren
     RACE_GNOME              = 7,  // TITLE Gnome
     RACE_TROLL              = 8,  // TITLE Troll
-    //RACE_GOBLIN             = 9,
+    RACE_GOBLIN              = 9,  // TITLE Goblin
     RACE_BLOODELF           = 10, // TITLE Blood Elf
-    RACE_DRAENEI            = 11 //, TITLE Draenei
-    //RACE_FEL_ORC        = 12,
-    //RACE_NAGA           = 13,
-    //RACE_BROKEN         = 14,
-    //RACE_SKELETON       = 15,
-    //RACE_VRYKUL         = 16,
-    //RACE_TUSKARR        = 17,
-    //RACE_FOREST_TROLL   = 18,
-    //RACE_TAUNKA         = 19,
-    //RACE_NORTHREND_SKELETON = 20,
-    //RACE_ICE_TROLL      = 21
+    RACE_DRAENEI            = 11, // TITLE Draenei
+    RACE_FEL_ORC            = 12, // TITLE Fel Orc
+    RACE_NAGA               = 13, // TITLE Naga
+    RACE_BROKEN             = 14, // TITLE Broken
+    RACE_LIGHTFORGED_DRAENEI = 15, // TITLE Lightforged Draenei
+    RACE_VRYKUL              = 16, // TITLE Vrykul
+    RACE_NIGHTBORNE          = 17, // TITLE Nightborne
+    RACE_FOREST_TROLL        = 18, // TITLE Forest Troll
+    RACE_TAUNKA              = 19, // TITLE Taunka
+    RACE_ILLIDARI_BLOOD_ELF  = 20, // TITLE Illidari Blood Elf
+    RACE_ICE_TROLL           = 21, // TITLE Ice Troll
+    RACE_WORGEN              = 22, // TITLE Worgen
+    RACE_HIGH_ELF            = 23, // TITLE High Elf
+    RACE_VOID_ELF            = 24, // TITLE Void Elf
+    RACE_PANDAREN            = 25, // TITLE Pandaren
+    RACE_DRAKKARI_TROLL      = 26, // TITLE Drakkari Troll
+    RACE_MECHAGNOME          = 27, // TITLE Mechagnome
+    RACE_HIGHMOUNTAIN_TAUREN = 28, // TITLE Highmountain Tauren
+    RACE_MAGHAR_ORC          = 29, // TITLE Mag'har Orc
+    RACE_DARK_IRON_DWARF     = 30, // TITLE Dark Iron Dwarf
+    RACE_ZANDALARI_TROLL     = 31, // TITLE Zandalari Troll
+    RACE_KUL_TIRAN           = 32  // TITLE Kul Tiran
 };
+
+uint32 constexpr MAX_RACES = 33;
+
+constexpr uint32 GetRaceMaskForId(uint32 raceId)
+{
+    return raceId > RACE_NONE && raceId < MAX_RACES ? (uint32(1) << (raceId - 1)) : 0u;
+}
+
+// Base race whose starting area (taxi nodes, starter vouchers) an extended race uses;
+// mirrors "server_start_from" in reforge-allies/merge-config.json
+constexpr uint32 GetStartingRace(uint32 raceId)
+{
+    switch (raceId)
+    {
+        case RACE_HIGH_ELF:
+        case RACE_KUL_TIRAN:
+        case RACE_VOID_ELF:
+            return RACE_HUMAN;
+        case RACE_FEL_ORC:
+        case RACE_MAGHAR_ORC:
+            return RACE_ORC;
+        case RACE_PANDAREN:
+        case RACE_DARK_IRON_DWARF:
+            return RACE_DWARF;
+        case RACE_MECHAGNOME:
+            return RACE_GNOME;
+        case RACE_WORGEN:
+        case RACE_NIGHTBORNE:
+            return RACE_NIGHTELF;
+        case RACE_BROKEN:
+        case RACE_HIGHMOUNTAIN_TAUREN:
+            return RACE_TAUREN;
+        case RACE_GOBLIN:
+        case RACE_NAGA:
+        case RACE_FOREST_TROLL:
+        case RACE_ICE_TROLL:
+        case RACE_DRAKKARI_TROLL:
+        case RACE_ZANDALARI_TROLL:
+            return RACE_TROLL;
+        case RACE_ILLIDARI_BLOOD_ELF:
+            return RACE_BLOODELF;
+        case RACE_LIGHTFORGED_DRAENEI:
+            return RACE_DRAENEI;
+        default:
+            return raceId;
+    }
+}
+
+// Faction.dbc base reputation masks only know the original races: extended races inherit those of their starting race
+constexpr uint32 GetReputationRaceMask(uint32 raceId)
+{
+    return GetRaceMaskForId(raceId) | GetRaceMaskForId(GetStartingRace(raceId));
+}
 
 // DisplayRace values from CreatureDisplayInfoExtra.dbc
 enum class DisplayRace : uint8

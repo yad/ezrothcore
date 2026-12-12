@@ -2291,6 +2291,66 @@ public:
             case RACE_DRAENEI:
                 raceStr = "Draenei";
                 break;
+            case RACE_GOBLIN:
+                raceStr = "Goblin";
+                break;
+            case RACE_FEL_ORC:
+                raceStr = "Fel Orc";
+                break;
+            case RACE_NAGA:
+                raceStr = "Naga";
+                break;
+            case RACE_BROKEN:
+                raceStr = "Broken";
+                break;
+            case RACE_LIGHTFORGED_DRAENEI:
+                raceStr = "Lightforged Draenei";
+                break;
+            case RACE_NIGHTBORNE:
+                raceStr = "Nightborne";
+                break;
+            case RACE_FOREST_TROLL:
+                raceStr = "Forest Troll";
+                break;
+            case RACE_ILLIDARI_BLOOD_ELF:
+                raceStr = "Illidari Blood Elf";
+                break;
+            case RACE_ICE_TROLL:
+                raceStr = "Ice Troll";
+                break;
+            case RACE_WORGEN:
+                raceStr = "Worgen";
+                break;
+            case RACE_HIGH_ELF:
+                raceStr = "High Elf";
+                break;
+            case RACE_VOID_ELF:
+                raceStr = "Void Elf";
+                break;
+            case RACE_PANDAREN:
+                raceStr = "Pandaren";
+                break;
+            case RACE_DRAKKARI_TROLL:
+                raceStr = "Drakkari Troll";
+                break;
+            case RACE_MECHAGNOME:
+                raceStr = "Mechagnome";
+                break;
+            case RACE_HIGHMOUNTAIN_TAUREN:
+                raceStr = "Highmountain Tauren";
+                break;
+            case RACE_MAGHAR_ORC:
+                raceStr = "Mag'har Orc";
+                break;
+            case RACE_DARK_IRON_DWARF:
+                raceStr = "Dark Iron Dwarf";
+                break;
+            case RACE_ZANDALARI_TROLL:
+                raceStr = "Zandalari Troll";
+                break;
+            case RACE_KUL_TIRAN:
+                raceStr = "Kul Tiran";
+                break;
         }
 
         switch (classid)

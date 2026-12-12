@@ -1350,7 +1350,7 @@ bool Guardian::InitStatsForLevel(uint8 petlevel)
                             AddAura(SPELL_FERAL_SPIRIT_SCALING_02, this);
                             AddAura(SPELL_FERAL_SPIRIT_SCALING_03, this);
 
-                            if (owner->getRace() == RACE_ORC)
+                            if (GetStartingRace(owner->getRace()) == RACE_ORC)
                             {
                                 CastSpell(this, SPELL_ORC_RACIAL_COMMAND_SHAMAN, true, nullptr, nullptr, owner->GetGUID());
                             }

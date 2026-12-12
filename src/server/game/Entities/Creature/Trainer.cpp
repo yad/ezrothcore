@@ -233,7 +233,7 @@ namespace Trainer
                 return player->getClass() == GetTrainerRequirement();
             case Type::Mount:
                 // check race for mount trainers
-                return player->getRace() == GetTrainerRequirement();
+                return player->getRace() == GetTrainerRequirement() || GetStartingRace(player->getRace()) == GetTrainerRequirement();
             case Type::Tradeskill:
                 // check spell for profession trainers
                 return player->HasSpell(GetTrainerRequirement());

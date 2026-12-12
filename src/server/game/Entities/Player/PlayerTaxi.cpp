@@ -34,7 +34,7 @@ void PlayerTaxi::InitTaxiNodesForLevel(uint32 race, uint32 chrClass, uint8 level
     }
 
     // race specific initial known nodes: capital and taxi hub masks
-    switch (race)
+    switch (GetStartingRace(race))
     {
         case RACE_HUMAN:
             SetTaximaskNode(2);

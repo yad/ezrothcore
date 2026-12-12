@@ -683,7 +683,7 @@ bool Player::Create(ObjectGuid::LowType guidlow, CharacterCreateInfo* createInfo
             voucherId = 39713; // Ebon Hold Gift Voucher
         else
         {
-            switch (createInfo->Race)
+            switch (GetStartingRace(createInfo->Race))
             {
                 case RACE_HUMAN:
                     voucherId = 14646; break; // Goldshire Gift Voucher

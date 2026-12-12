@@ -280,6 +280,14 @@ void WorldSession::HandleCharCreateOpcode(WorldPacket& recvData)
              >> createInfo->FacialHair
              >> createInfo->OutfitId;
 
+    if (!GetRaceMaskForId(createInfo->Race))
+    {
+        SendCharCreate(CHAR_CREATE_FAILED);
+        LOG_ERROR("network.opcode", "Unsupported race ({}) while creating a character for account (ID: {})",
+            createInfo->Race, GetAccountId());
+        return;
+    }
+
     if (!HasPermission(rbac::RBAC_PERM_SKIP_CHECK_CHARACTER_CREATION_TEAMMASK))
     {
         if (uint32 mask = sWorld->getIntConfig(CONFIG_CHARACTER_CREATING_DISABLED))
@@ -327,7 +335,7 @@ void WorldSession::HandleCharCreateOpcode(WorldPacket& recvData)
     if (!HasPermission(rbac::RBAC_PERM_SKIP_CHECK_CHARACTER_CREATION_RACEMASK))
     {
         uint32 raceMaskDisabled = sWorld->getIntConfig(CONFIG_CHARACTER_CREATING_DISABLED_RACEMASK);
-        if ((1 << (createInfo->Race - 1)) & raceMaskDisabled)
+        if (GetRaceMaskForId(createInfo->Race) & raceMaskDisabled)
         {
             SendCharCreate(CHAR_CREATE_DISABLED);
             return;
@@ -2010,7 +2018,7 @@ void WorldSession::HandleCharFactionOrRaceChangeCallback(std::shared_ptr<Charact
     uint8 playerClass = playerData->Class;
     uint8 level = playerData->Level;
 
-    if (!sObjectMgr->GetPlayerInfo(factionChangeInfo->Race, playerClass))
+    if (!GetRaceMaskForId(factionChangeInfo->Race) || !sObjectMgr->GetPlayerInfo(factionChangeInfo->Race, playerClass))
     {
         SendCharFactionChange(CHAR_CREATE_ERROR, factionChangeInfo.get());
         return;
@@ -2057,7 +2065,7 @@ void WorldSession::HandleCharFactionOrRaceChangeCallback(std::shared_ptr<Charact
 
         for (uint8 i = 0; i < 2; ++i) // check both neutral and faction-specific AH
         {
-            AuctionHouseObject* auctionHouse = sAuctionMgr->GetAuctionsMap(i == 0 ? 0 : (((1 << (playerData->Race - 1)) & sRaceMgr->GetAllianceRaceMask()) ? 12 : 29));
+            AuctionHouseObject* auctionHouse = sAuctionMgr->GetAuctionsMap(i == 0 ? 0 : ((GetRaceMaskForId(playerData->Race) & sRaceMgr->GetAllianceRaceMask()) ? 12 : 29));
 
             for (auto const& [auID, Aentry] : auctionHouse->GetAuctions())
             {
@@ -2106,7 +2114,7 @@ void WorldSession::HandleCharFactionOrRaceChangeCallback(std::shared_ptr<Charact
     if (!HasPermission(rbac::RBAC_PERM_SKIP_CHECK_CHARACTER_CREATION_RACEMASK))
     {
         uint32 raceMaskDisabled = sWorld->getIntConfig(CONFIG_CHARACTER_CREATING_DISABLED_RACEMASK);
-        if ((1 << (factionChangeInfo->Race - 1)) & raceMaskDisabled)
+        if (GetRaceMaskForId(factionChangeInfo->Race) & raceMaskDisabled)
         {
             SendCharFactionChange(CHAR_CREATE_ERROR, factionChangeInfo.get());
             return;
@@ -2201,38 +2209,58 @@ void WorldSession::HandleCharFactionOrRaceChangeCallback(std::shared_ptr<Charact
         // Race specific languages
         if (factionChangeInfo->Race != RACE_ORC && factionChangeInfo->Race != RACE_HUMAN)
         {
-            stmt = CharacterDatabase.GetPreparedStatement(CHAR_INS_CHAR_SKILL_LANGUAGE);
-            stmt->SetData(0, lowGuid);
-
+            uint32 raceLanguage = 0;
             switch (factionChangeInfo->Race)
             {
             case RACE_DWARF:
-                stmt->SetData(1, 111);
+            case RACE_DARK_IRON_DWARF:
+                raceLanguage = 111;
                 break;
             case RACE_DRAENEI:
-                stmt->SetData(1, 759);
+            case RACE_BROKEN:
+            case RACE_LIGHTFORGED_DRAENEI:
+            case RACE_PANDAREN:
+                raceLanguage = 759;
                 break;
             case RACE_GNOME:
-                stmt->SetData(1, 313);
+            case RACE_MECHAGNOME:
+                raceLanguage = 313;
                 break;
             case RACE_NIGHTELF:
-                stmt->SetData(1, 113);
+            case RACE_NIGHTBORNE:
+            case RACE_WORGEN:
+                raceLanguage = 113;
                 break;
             case RACE_UNDEAD_PLAYER:
-                stmt->SetData(1, 673);
+                raceLanguage = 673;
                 break;
             case RACE_TAUREN:
-                stmt->SetData(1, 115);
+            case RACE_HIGHMOUNTAIN_TAUREN:
+                raceLanguage = 115;
                 break;
             case RACE_TROLL:
-                stmt->SetData(1, 315);
+            case RACE_NAGA:
+            case RACE_FOREST_TROLL:
+            case RACE_ICE_TROLL:
+            case RACE_DRAKKARI_TROLL:
+            case RACE_ZANDALARI_TROLL:
+                raceLanguage = 315;
                 break;
             case RACE_BLOODELF:
-                stmt->SetData(1, 137);
+            case RACE_ILLIDARI_BLOOD_ELF:
+            case RACE_HIGH_ELF:
+            case RACE_VOID_ELF:
+                raceLanguage = 137;
                 break;
             }
 
-            trans->Append(stmt);
+            if (raceLanguage)
+            {
+                stmt = CharacterDatabase.GetPreparedStatement(CHAR_INS_CHAR_SKILL_LANGUAGE);
+                stmt->SetData(0, lowGuid);
+                stmt->SetData(1, raceLanguage);
+                trans->Append(stmt);
+            }
         }
 
         if (factionChangeInfo->FactionChange)

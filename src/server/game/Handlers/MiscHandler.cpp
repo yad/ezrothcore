@@ -323,7 +323,7 @@ void WorldSession::HandleWhoOpcode(WorldPacket& recvData)
 
         // check if race matches racemask
         uint32 race = target.GetRace();
-        if (!(racemask & (1 << race)))
+        if (!(racemask & GetRaceMaskForId(race)))
         {
             continue;
         }

@@ -57,15 +57,17 @@ void RaceMgr::LoadRaces()
             continue;
 
         uint8 alliance = raceEntry->alliance;
-        uint8 raceId = raceEntry->RaceID;
+        uint32 raceId = raceEntry->RaceID;
 
         if (raceEntry->Flags & CHRRACES_FLAGS_NOT_PLAYABLE)
             continue;
 
-        if (GetMaxRaces() <= raceId)
-            SetMaxRaces(raceId + 1);
+        uint32 raceBit = GetRaceMaskForId(raceId);
+        if (!raceBit)
+            continue;
 
-        uint32 raceBit = (1 << (raceId - 1));
+        if (GetMaxRaces() <= raceId)
+            SetMaxRaces(static_cast<uint8>(raceId + 1));
 
         _playableRaceMask |= raceBit;
 
