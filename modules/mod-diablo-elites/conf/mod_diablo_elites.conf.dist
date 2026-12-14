@@ -17,14 +17,17 @@ DiabloElites.RatioDenominator = 20
 # Default: 2.0
 DiabloElites.SizeMultiplier = 2.0
 # Range: 1-100
-# Default: 5.0
-DiabloElites.ExperienceMultiplier = 5.0
+# Default: 10.0
+DiabloElites.ExperienceMultiplier = 10.0
+# Range: 1-100
+# Default: 10.0
+DiabloElites.GoldMultiplier = 10.0
 
 # Normal creature loot only. Green (uncommon), rare, and epic drop chances are multiplied by this value, capped at 100%.
 # Item stack counts are unchanged; quest loot, skinning, and pickpocket loot are unaffected.
 # Range: 1-100
-# Default: 5.0
-DiabloElites.RareEpicChanceMultiplier = 5.0
+# Default: 25.0
+DiabloElites.RareEpicChanceMultiplier = 25.0
 
 # Fortified/Tyrannical apply only to spawns selected as elites by MinPoolSize and RatioDenominator.
 # Fortified affects non-boss elites; Tyrannical affects bosses.

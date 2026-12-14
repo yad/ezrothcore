@@ -102,8 +102,8 @@ local function CreatePin(parent)
         Id = 0,
         Type = "rarescout",
         Name = "",
-        IconScale = 0.5,
-        GetIconScale = function() return 0.5 end,
+        IconScale = 1.0,
+        GetIconScale = function(self) return self.IconScale end,
     }
     pin.texture = icon
     -- Questie's map scaler calls this after resizing its own pins.
@@ -115,7 +115,6 @@ local function CreatePin(parent)
 end
 
 local function UpdatePin(pin, rare)
-    pin:SetSize(9, 9)
     pin.rareName = LocalizedName(rare.entry, rare.name, rare.serverLocalized)
     pin.rareRank = rare.rank
     pin.rareAlive = rare.alive

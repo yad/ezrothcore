@@ -33,6 +33,7 @@
 #include "Player.h"
 #include "PlayerScript.h"
 #include "Random.h"
+#include "SpellInfo.h"
 #include "TemporarySummon.h"
 #include "UnitScript.h"
 #include "WorldPacket.h"
@@ -64,8 +65,9 @@ struct DiabloElitesConfig
     uint32 MinPoolSize = 10;
     uint32 RatioDenominator = 20;
     float SizeMultiplier = 2.0f;
-    float ExperienceMultiplier = 5.0f;
-    float RareEpicChanceMultiplier = 5.0f;
+    float ExperienceMultiplier = 10.0f;
+    float GoldMultiplier = 10.0f;
+    float RareEpicChanceMultiplier = 25.0f;
     bool AffixesEnabled = true;
     uint32 AffixesPerElite = 1;
     float FortifiedHealthPct = 400.0f;
@@ -177,8 +179,9 @@ void LoadConfig()
     Config.MinPoolSize = ReadBoundedOption<uint32>("DiabloElites.MinPoolSize", 10, 2, 100000);
     Config.RatioDenominator = ReadBoundedOption<uint32>("DiabloElites.RatioDenominator", 20, 1, 10000);
     Config.SizeMultiplier = ReadBoundedOption<float>("DiabloElites.SizeMultiplier", 2.0f, 1.0f, 5.0f);
-    Config.ExperienceMultiplier = ReadBoundedOption<float>("DiabloElites.ExperienceMultiplier", 5.0f, 1.0f, 100.0f);
-    Config.RareEpicChanceMultiplier = ReadBoundedOption<float>("DiabloElites.RareEpicChanceMultiplier", 5.0f, 1.0f, 100.0f);
+    Config.ExperienceMultiplier = ReadBoundedOption<float>("DiabloElites.ExperienceMultiplier", 10.0f, 1.0f, 100.0f);
+    Config.GoldMultiplier = ReadBoundedOption<float>("DiabloElites.GoldMultiplier", 10.0f, 1.0f, 100.0f);
+    Config.RareEpicChanceMultiplier = ReadBoundedOption<float>("DiabloElites.RareEpicChanceMultiplier", 25.0f, 1.0f, 100.0f);
     Config.AffixesEnabled = sConfigMgr->GetOption<bool>("DiabloElites.Affixes.Enable", true);
     Config.AffixesPerElite = ReadBoundedOption<uint32>("DiabloElites.Affixes.PerElite", 1, 1, 6);
     Config.FortifiedHealthPct = ReadBoundedOption<float>(
@@ -664,23 +667,26 @@ void TryCreateEliteClone(Creature* creature)
         || !roll_chance_f(Config.MultipleEnemiesChance))
         return;
 
-    float const x = creature->GetPositionX() + irand(-10, 10);
-    float const y = creature->GetPositionY() + irand(-10, 10);
-    TempSummon* clone = creature->SummonCreature(creature->GetEntry(), x, y, creature->GetPositionZ(),
-        creature->GetOrientation(), TEMPSUMMON_CORPSE_DESPAWN);
-    if (!clone)
+    for (int i = 0; i < 3; ++i)
     {
-        LOG_WARN("module", "[mod-diablo-elites] Could not summon an extra enemy for elite spawn {}.",
-            creature->GetSpawnId());
-        return;
+        Position pos = creature->GetRandomNearPosition(6.0f);
+        pos.SetOrientation(creature->GetOrientation());
+
+        TempSummon* clone = creature->SummonCreature(creature->GetEntry(), pos, TEMPSUMMON_CORPSE_DESPAWN);
+        if (!clone)
+        {
+            LOG_WARN("module", "[mod-diablo-elites] Could not summon an extra enemy for elite spawn {}.",
+                creature->GetSpawnId());
+            continue;
+        }
+
+        clone->SetLootRewardDisabled(true);
+        float const nativeScale = clone->GetNativeObjectScale();
+        if (nativeScale > 0.0f)
+            clone->SetObjectScale(nativeScale * 1.5f);
+
+        clone->SetFullHealth();
     }
-
-    clone->SetLootRewardDisabled(true);
-    float const nativeScale = clone->GetNativeObjectScale();
-    if (nativeScale > 0.0f)
-        clone->SetObjectScale(nativeScale * Config.SizeMultiplier);
-
-    clone->SetFullHealth();
 }
 
 void SendAddonMessage(Player* player, std::string const& message)
@@ -908,7 +914,7 @@ class DiabloElitesUnitScript final : public UnitScript
 {
 public:
     DiabloElitesUnitScript()
-        : UnitScript("DiabloElitesUnitScript", true, {UNITHOOK_ON_DAMAGE, UNITHOOK_ON_UNIT_DEATH}) { }
+        : UnitScript("DiabloElitesUnitScript", true, {UNITHOOK_ON_DAMAGE, UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK, UNITHOOK_ON_UNIT_DEATH}) { }
 
     void OnDamage(Unit* attacker, Unit* /*victim*/, uint32& damage) override
     {
@@ -916,6 +922,8 @@ public:
             return;
 
         Creature* creature = attacker->ToCreature();
+        if (creature->IsSummon())
+            damage = MultiplyAndClamp(damage, 0.5f);
         CreatureStatAffix statAffix = GetCreatureStatAffix(creature);
         float damagePct = 0.0f;
         if (statAffix == CreatureStatAffix::Fortified)
@@ -948,6 +956,15 @@ public:
         if (IsElite(creature))
             HandleEliteDeath(creature);
     }
+
+    void ModifyPeriodicDamageAurasTick(Unit* /*target*/, Unit* attacker, uint32& damage, SpellInfo const* spellInfo) override
+    {
+        if (!Config.Enabled || !damage || !spellInfo || spellInfo->Id != 57095)
+            return;
+
+        if (attacker && attacker->IsCreature() && IsElite(attacker->ToCreature()))
+            damage = 0;
+    }
 };
 
 class DiabloElitesPlayerScript final : public PlayerScript
@@ -955,8 +972,8 @@ class DiabloElitesPlayerScript final : public PlayerScript
 public:
     DiabloElitesPlayerScript()
         : PlayerScript("DiabloElitesPlayerScript",
-            {PLAYERHOOK_CAN_PLAYER_USE_PRIVATE_CHAT, PLAYERHOOK_ON_GIVE_EXP, PLAYERHOOK_ON_UPDATE,
-                PLAYERHOOK_ON_LOGOUT}) { }
+            {PLAYERHOOK_CAN_PLAYER_USE_PRIVATE_CHAT, PLAYERHOOK_ON_GIVE_EXP,
+                PLAYERHOOK_ON_BEFORE_LOOT_MONEY, PLAYERHOOK_ON_UPDATE, PLAYERHOOK_ON_LOGOUT}) { }
 
     bool OnPlayerCanUseChat(Player* player, uint32 type, uint32 language, std::string& message,
         Player* receiver) override
@@ -989,6 +1006,16 @@ public:
         amount = MultiplyAndClamp(amount, Config.ExperienceMultiplier);
     }
 
+    void OnPlayerBeforeLootMoney(Player* player, Loot* loot) override
+    {
+        if (!Config.Enabled || !player || !loot || !loot->gold || !loot->sourceWorldObjectGUID)
+            return;
+
+        Creature* creature = ObjectAccessor::GetCreature(*player, loot->sourceWorldObjectGUID);
+        if (IsElite(creature))
+            loot->gold = MultiplyAndClamp(loot->gold, Config.GoldMultiplier);
+    }
+
     void OnPlayerUpdate(Player* player, uint32 diff) override
     {
         UpdatePlayerAffixes(player, diff);
@@ -1016,18 +1043,31 @@ public:
     bool OnItemRoll(Player const* player, LootStoreItem const* lootItem, float& chance, Loot& loot,
         LootStore const& store) override
     {
-        if (!Config.Enabled || &store != &LootTemplates_Creature || !player || !lootItem || lootItem->reference
-            || !loot.sourceWorldObjectGUID)
+        if (!Config.Enabled || !player || !lootItem || !loot.sourceWorldObjectGUID)
+            return true;
+
+        // Autorise les tables de créatures ET les tables de référence (où se trouvent les objets rares)
+        if (&store != &LootTemplates_Creature && &store != &LootTemplates_Reference)
             return true;
 
         Creature* creature = ObjectAccessor::GetCreature(*player, loot.sourceWorldObjectGUID);
         if (!IsElite(creature))
             return true;
 
+        // Si c'est un appel vers une sous-table d'objets (reference > 0), on booste sa chance d'ouverture
+        if (lootItem->reference > 0)
+        {
+            chance = std::min(chance * Config.RareEpicChanceMultiplier, 100.0f);
+            return true;
+        }
+
+        // Booste les objets peu communs (verts), rares (bleus) et épiques (violets)
         ItemTemplate const* itemTemplate = sObjectMgr->GetItemTemplate(lootItem->itemid);
         if (itemTemplate && (itemTemplate->Quality == ITEM_QUALITY_UNCOMMON
             || itemTemplate->Quality == ITEM_QUALITY_RARE || itemTemplate->Quality == ITEM_QUALITY_EPIC))
+        {
             chance = std::min(chance * Config.RareEpicChanceMultiplier, 100.0f);
+        }
 
         return true;
     }

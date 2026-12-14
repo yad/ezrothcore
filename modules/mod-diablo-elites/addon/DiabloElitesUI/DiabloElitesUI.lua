@@ -263,16 +263,17 @@ local function InitializeTargetFrame()
     overlayFrame:SetFrameLevel(TargetFrame:GetFrameLevel() + 10)
 
     titleText = overlayFrame:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    local targetName = _G.TargetFrameTextureFrameName or TargetFrame.name
-    if targetName then
-        titleText:SetPoint("BOTTOMLEFT", targetName, "TOPLEFT", 0, 2)
+    local anchorFrame = _G.TargetFrameManaBar or _G.TargetFrameHealthBar
+    if anchorFrame then
+        titleText:SetPoint("TOPLEFT", anchorFrame, "BOTTOMLEFT", -30, -4)
     else
-        titleText:SetPoint("TOPLEFT", TargetFrame, "TOPLEFT", 106, -28)
+        titleText:SetPoint("TOPLEFT", TargetFrame, "BOTTOMLEFT", 6, 18)
     end
     titleText:SetWidth(145)
     titleText:SetHeight(14)
-    titleText:SetJustifyH("LEFT")
+    titleText:SetJustifyH("RIGHT")
     titleText:Hide()
+
 
     if targetPortrait then
         portraitDecorationFrame = CreateFrame("Frame", nil, TargetFrame)
