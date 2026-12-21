@@ -21,6 +21,7 @@
 #include "Config.h"
 #include "Creature.h"
 #include "CreatureData.h"
+#include "DBCStores.h"
 #include "GlobalScript.h"
 #include "GridNotifiers.h"
 #include "GridNotifiersImpl.h"
@@ -240,6 +241,21 @@ bool IsBossCreature(Creature const* creature)
 
     return creature->IsDungeonBoss() || creature->isWorldBoss()
         || IsBossTemplate(sObjectMgr->GetCreatureTemplate(creature->GetEntry()));
+}
+
+bool IsHostileToBothFactions(CreatureTemplate const* creatureTemplate)
+{
+    if (!creatureTemplate)
+        return false;
+
+    FactionTemplateEntry const* factionTemplate =
+        sFactionTemplateStore.LookupEntry(creatureTemplate->faction);
+
+    if (!factionTemplate)
+        return false;
+
+    return factionTemplate->IsHostileToAlliancePlayers()
+        && factionTemplate->IsHostileToHordePlayers();
 }
 
 CreatureStatAffix GetCreatureStatAffix(Creature const* creature)
@@ -819,9 +835,14 @@ void BuildEliteSpawnList()
             if (!entry || !seenEntries.insert(entry).second)
                 continue;
 
-            CreatureTemplate const* creatureTemplate = sObjectMgr->GetCreatureTemplate(entry);
-            if (!creatureTemplate || creatureTemplate->rank != CREATURE_ELITE_NORMAL || creatureTemplate->npcflag
-                || creatureTemplate->HasFlagsExtra(CREATURE_FLAG_EXTRA_TRIGGER))
+            CreatureTemplate const* creatureTemplate =
+                sObjectMgr->GetCreatureTemplate(entry);
+
+            if (!creatureTemplate
+                || creatureTemplate->rank != CREATURE_ELITE_NORMAL
+                || creatureTemplate->npcflag
+                || creatureTemplate->HasFlagsExtra(CREATURE_FLAG_EXTRA_TRIGGER)
+                || !IsHostileToBothFactions(creatureTemplate))
                 continue;
 
             spawnPools[{data.mapid, zoneId, entry}].emplace_back(spawnId, entry);
