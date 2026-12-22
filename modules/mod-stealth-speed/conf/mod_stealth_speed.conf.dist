@@ -1,0 +1,11 @@
+[worldserver]
+
+#
+#    StealthSpeed.Enable
+#        Description: Camouflage (voleur) et Rôder (druide) ne réduisent plus la vitesse.
+#        Important:   Redémarrer le worldserver après modification.
+#        Default:     1 - Activé
+#                     0 - Désactivé
+#
+
+StealthSpeed.Enable = 1
