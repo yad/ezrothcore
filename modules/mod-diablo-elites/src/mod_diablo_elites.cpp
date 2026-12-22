@@ -22,13 +22,14 @@
 #include "Creature.h"
 #include "CreatureData.h"
 #include "DBCStores.h"
-#include "GlobalScript.h"
 #include "GridNotifiers.h"
 #include "GridNotifiersImpl.h"
+#include "Group.h"
 #include "ItemTemplate.h"
 #include "LootMgr.h"
 #include "Log.h"
 #include "MapMgr.h"
+#include "MiscScript.h"
 #include "ObjectAccessor.h"
 #include "ObjectMgr.h"
 #include "Player.h"
@@ -68,7 +69,7 @@ struct DiabloElitesConfig
     float SizeMultiplier = 2.0f;
     float ExperienceMultiplier = 10.0f;
     float GoldMultiplier = 10.0f;
-    float RareEpicChanceMultiplier = 25.0f;
+    float BonusQualityLootPct = 100.0f;
     bool AffixesEnabled = true;
     uint32 AffixesPerElite = 1;
     float FortifiedHealthPct = 400.0f;
@@ -99,6 +100,12 @@ constexpr std::string_view AddonQueryPrefix = "DEUI\tQUERY~1~";
 constexpr std::string_view AddonPlateScanPrefix = "DEUI\tSCAN~1~";
 constexpr float AddonPlateScanRange = 80.0f;
 constexpr std::size_t AddonPlatePayloadLimit = 180;
+constexpr uint32 EliteCloneCount = 3;
+constexpr float EliteCloneScale = 1.5f;
+constexpr uint32 BolsteringIdleResetMs = 30000;
+constexpr uint32 BolsteringAuraSpellId = 55285;
+constexpr char const* CloneMarkerKey = "DiabloElitesClone";
+constexpr char const* EliteStateKey = "DiabloElitesState";
 
 // Adapted from Old-Man-Warcraft/mod-mythic-enhanced by silviu20092; see the module README for the MIT notice.
 enum class EliteAffix : uint8
@@ -108,7 +115,8 @@ enum class EliteAffix : uint8
     EntanglingRoots,
     Sanguine,
     Bursting,
-    Bolstering
+    Bolstering,
+    Tyrannical
 };
 
 enum class CreatureStatAffix : uint8
@@ -146,10 +154,21 @@ struct BolsteringCreatureState
 {
     uint32 BaseHealth = 0;
     uint32 Stacks = 0;
+    uint32 IdleMs = 0;
 };
+
+// Attached to the Creature object itself, so it disappears with it.
+struct EliteCreatureState : public DataMap::Base
+{
+    bool CloneCheckPending = true;
+};
+
+// Keyed by spawn so that surviving clones are still counted when the elite is removed and re-created.
+using CloneKey = std::tuple<uint32, uint32, ObjectGuid::LowType>;
 
 DiabloElitesConfig Config;
 std::set<SpawnEntry> EliteSpawnEntries;
+std::map<CloneKey, std::vector<ObjectGuid>> EliteCloneGuids;
 std::map<SpawnEntry, std::vector<EliteAffix>> EliteAffixes;
 std::mutex RuntimeStateMutex;
 std::map<uint64, CreatureAffixTimers> CreatureAffixTimerStates;
@@ -182,9 +201,9 @@ void LoadConfig()
     Config.SizeMultiplier = ReadBoundedOption<float>("DiabloElites.SizeMultiplier", 2.0f, 1.0f, 5.0f);
     Config.ExperienceMultiplier = ReadBoundedOption<float>("DiabloElites.ExperienceMultiplier", 10.0f, 1.0f, 100.0f);
     Config.GoldMultiplier = ReadBoundedOption<float>("DiabloElites.GoldMultiplier", 10.0f, 1.0f, 100.0f);
-    Config.RareEpicChanceMultiplier = ReadBoundedOption<float>("DiabloElites.RareEpicChanceMultiplier", 25.0f, 1.0f, 100.0f);
+    Config.BonusQualityLootPct = ReadBoundedOption<float>("DiabloElites.BonusQualityLootPct", 100.0f, 0.0f, 5000.0f);
     Config.AffixesEnabled = sConfigMgr->GetOption<bool>("DiabloElites.Affixes.Enable", true);
-    Config.AffixesPerElite = ReadBoundedOption<uint32>("DiabloElites.Affixes.PerElite", 1, 1, 6);
+    Config.AffixesPerElite = ReadBoundedOption<uint32>("DiabloElites.Affixes.PerElite", 1, 1, 7);
     Config.FortifiedHealthPct = ReadBoundedOption<float>(
         "DiabloElites.Affixes.FortifiedHealthPct", 400.0f, 0.0f, 1000.0f);
     Config.FortifiedDamagePct = ReadBoundedOption<float>(
@@ -333,7 +352,7 @@ std::string GetAddonAffixCodes(Creature const* creature)
     CreatureStatAffix const statAffix = GetCreatureStatAffix(creature);
     if (statAffix == CreatureStatAffix::Fortified)
         AppendAddonAffixCode(codes, 'F');
-    else if (statAffix == CreatureStatAffix::Tyrannical)
+    if (statAffix == CreatureStatAffix::Tyrannical || HasAffix(creature, EliteAffix::Tyrannical))
         AppendAddonAffixCode(codes, 'T');
 
     if (HasAffix(creature, EliteAffix::MultipleEnemies))
@@ -358,16 +377,36 @@ uint32 MultiplyAndClamp(uint32 value, float multiplier)
     return static_cast<uint32>(std::min(scaled, static_cast<double>(std::numeric_limits<uint32>::max())));
 }
 
-void ApplyCreatureStatAffix(Creature* creature, CreatureStatAffix statAffix)
+// Bosses get Tyrannical as their stat affix. Other elites get Fortified, and Tyrannical stacks on top
+// of it (additively) when it was drawn as their random affix.
+std::pair<float, float> GetStatBonusPct(Creature const* creature)
 {
-    if (!creature || statAffix == CreatureStatAffix::None)
+    float healthPct = 0.0f;
+    float damagePct = 0.0f;
+    CreatureStatAffix const statAffix = GetCreatureStatAffix(creature);
+    if (statAffix == CreatureStatAffix::Fortified)
+    {
+        healthPct = Config.FortifiedHealthPct;
+        damagePct = Config.FortifiedDamagePct;
+    }
+
+    if (statAffix == CreatureStatAffix::Tyrannical || HasAffix(creature, EliteAffix::Tyrannical))
+    {
+        healthPct += Config.TyrannicalHealthPct;
+        damagePct += Config.TyrannicalDamagePct;
+    }
+
+    return {healthPct, damagePct};
+}
+
+void ApplyCreatureStatAffix(Creature* creature)
+{
+    if (!creature)
         return;
 
-    float healthPct = 0.0f;
-    if (statAffix == CreatureStatAffix::Fortified)
-        healthPct = Config.FortifiedHealthPct;
-    else if (statAffix == CreatureStatAffix::Tyrannical)
-        healthPct = Config.TyrannicalHealthPct;
+    float const healthPct = GetStatBonusPct(creature).first;
+    if (healthPct <= 0.0f)
+        return;
 
     uint32 const baseHealth = creature->GetCreateHealth();
     if (!baseHealth)
@@ -401,14 +440,15 @@ void BuildEliteAffixList()
     if (!Config.AffixesEnabled)
         return;
 
-    std::array<EliteAffix, 6> const affixPool =
+    std::array<EliteAffix, 7> const affixPool =
     {
         EliteAffix::MultipleEnemies,
         EliteAffix::Enrage,
         EliteAffix::EntanglingRoots,
         EliteAffix::Sanguine,
         EliteAffix::Bursting,
-        EliteAffix::Bolstering
+        EliteAffix::Bolstering,
+        EliteAffix::Tyrannical
     };
 
     for (SpawnEntry const& spawn : EliteSpawnEntries)
@@ -605,6 +645,7 @@ void ApplyBolstering(Creature* creature)
             return;
 
         ++state.Stacks;
+        state.IdleMs = 0;
         float const multiplier = 1.0f + Config.BolsteringHealthPct * state.Stacks / 100.0f;
         newMaxHealth = MultiplyAndClamp(state.BaseHealth, multiplier);
         HasActiveBolstering.store(true, std::memory_order_relaxed);
@@ -615,7 +656,62 @@ void ApplyBolstering(Creature* creature)
     creature->SetStatFlatModifier(UNIT_MOD_HEALTH, BASE_VALUE, static_cast<float>(newMaxHealth));
     creature->SetHealth(static_cast<uint32>(newMaxHealth * (healthPct / 100.0f)));
     creature->ResetPlayerDamageReq();
-    creature->CastSpell(creature, 55285, true);
+    creature->CastSpell(creature, BolsteringAuraSpellId, true);
+}
+
+void ResetBolstering(Creature* creature)
+{
+    if (!creature || !HasActiveBolstering.load(std::memory_order_relaxed))
+        return;
+
+    uint32 baseHealth = 0;
+    {
+        std::lock_guard<std::mutex> lock(RuntimeStateMutex);
+        auto const itr = BolsteringCreatureStates.find(creature->GetGUID().GetRawValue());
+        if (itr == BolsteringCreatureStates.end())
+            return;
+
+        baseHealth = itr->second.BaseHealth;
+        BolsteringCreatureStates.erase(itr);
+        HasActiveBolstering.store(!BolsteringCreatureStates.empty(), std::memory_order_relaxed);
+    }
+
+    if (!baseHealth || !creature->IsAlive())
+        return;
+
+    float const healthPct = creature->GetHealthPct();
+    creature->RemoveAurasDueToSpell(BolsteringAuraSpellId);
+    creature->SetCreateHealth(baseHealth);
+    creature->SetMaxHealth(baseHealth);
+    creature->SetStatFlatModifier(UNIT_MOD_HEALTH, BASE_VALUE, static_cast<float>(baseHealth));
+    creature->SetHealth(static_cast<uint32>(baseHealth * (healthPct / 100.0f)));
+    creature->ResetPlayerDamageReq();
+}
+
+// Catches the cases without an evade, such as a bolstered elite that was never pulled.
+void UpdateBolsteringReset(Creature* creature, uint32 diff)
+{
+    if (!creature->IsAlive() || !HasActiveBolstering.load(std::memory_order_relaxed))
+        return;
+
+    {
+        std::lock_guard<std::mutex> lock(RuntimeStateMutex);
+        auto const itr = BolsteringCreatureStates.find(creature->GetGUID().GetRawValue());
+        if (itr == BolsteringCreatureStates.end())
+            return;
+
+        if (creature->IsInCombat())
+        {
+            itr->second.IdleMs = 0;
+            return;
+        }
+
+        itr->second.IdleMs += diff;
+        if (itr->second.IdleMs < BolsteringIdleResetMs)
+            return;
+    }
+
+    ResetBolstering(creature);
 }
 
 void HandleEliteDeath(Creature* creature)
@@ -683,15 +779,35 @@ void HandleEliteDeath(Creature* creature)
     }
 }
 
-void TryCreateEliteClone(Creature* creature)
+// Brings the pack back to EliteCloneCount clones, after a spawn, a respawn or an evade.
+void UpdateEliteClones(Creature* creature)
 {
-    if (!creature || creature->IsDungeonBoss() || creature->isWorldBoss()
-        || !HasAffix(creature, EliteAffix::MultipleEnemies)
-        || Config.MultipleEnemiesChance <= 0.0f
-        || !roll_chance_f(Config.MultipleEnemiesChance))
+    EliteCreatureState* state = creature->CustomData.GetDefault<EliteCreatureState>(EliteStateKey);
+    if (!state->CloneCheckPending || !creature->IsAlive() || creature->IsInEvadeMode() || !creature->GetMap())
         return;
 
-    for (int i = 0; i < 3; ++i)
+    state->CloneCheckPending = false;
+    if (!HasAffix(creature, EliteAffix::MultipleEnemies))
+        return;
+
+    CloneKey const key{creature->GetMapId(), creature->GetMap()->GetInstanceId(), creature->GetSpawnId()};
+    std::vector<ObjectGuid> clones;
+    {
+        std::lock_guard<std::mutex> lock(RuntimeStateMutex);
+        clones = EliteCloneGuids[key];
+    }
+
+    std::erase_if(clones, [creature](ObjectGuid const& guid)
+    {
+        Creature* clone = ObjectAccessor::GetCreature(*creature, guid);
+        return !clone || !clone->IsAlive();
+    });
+
+    // The chance only decides whether a new pack appears; a damaged pack is always refilled.
+    if (clones.empty() && !roll_chance_f(Config.MultipleEnemiesChance))
+        return;
+
+    while (clones.size() < EliteCloneCount)
     {
         Position pos = creature->GetRandomNearPosition(6.0f);
         pos.SetOrientation(creature->GetOrientation());
@@ -701,16 +817,21 @@ void TryCreateEliteClone(Creature* creature)
         {
             LOG_WARN("module", "[mod-diablo-elites] Could not summon an extra enemy for elite spawn {}.",
                 creature->GetSpawnId());
-            continue;
+            break;
         }
 
+        clone->CustomData.GetDefault<DataMap::Base>(CloneMarkerKey);
         clone->SetLootRewardDisabled(true);
         float const nativeScale = clone->GetNativeObjectScale();
         if (nativeScale > 0.0f)
-            clone->SetObjectScale(nativeScale * 1.5f);
+            clone->SetObjectScale(nativeScale * EliteCloneScale);
 
         clone->SetFullHealth();
+        clones.push_back(clone->GetGUID());
     }
+
+    std::lock_guard<std::mutex> lock(RuntimeStateMutex);
+    EliteCloneGuids[key] = std::move(clones);
 }
 
 void SendAddonMessage(Player* player, std::string const& message)
@@ -882,7 +1003,8 @@ class DiabloElitesWorldScript final : public WorldScript
 public:
     DiabloElitesWorldScript() : WorldScript("DiabloElitesWorldScript") { }
 
-    void OnStartup() override
+    // Runs before the optional preload of all map grids, unlike OnStartup.
+    void OnBeforeWorldInitialized() override
     {
         LoadConfig();
         if (!Config.Enabled)
@@ -905,7 +1027,9 @@ public:
     void OnCreatureSelectLevel(CreatureTemplate const* /*creatureTemplate*/, Creature* creature) override
     {
         ClearCreatureAffixState(creature);
-        ApplyCreatureStatAffix(creature, GetCreatureStatAffix(creature));
+        ApplyCreatureStatAffix(creature);
+        if (IsElite(creature))
+            creature->CustomData.GetDefault<EliteCreatureState>(EliteStateKey)->CloneCheckPending = true;
     }
 
     void OnCreatureAddWorld(Creature* creature) override
@@ -918,7 +1042,7 @@ public:
             creature->SetObjectScale(nativeScale * Config.SizeMultiplier);
 
         creature->SetFullHealth();
-        TryCreateEliteClone(creature);
+        creature->CustomData.GetDefault<EliteCreatureState>(EliteStateKey)->CloneCheckPending = true;
     }
 
     void OnAllCreatureUpdate(Creature* creature, uint32 diff) override
@@ -929,8 +1053,13 @@ public:
         if (HasActiveSanguinePools.load(std::memory_order_relaxed))
             UpdateSanguineUnit(creature, diff);
 
+        UpdateBolsteringReset(creature, diff);
+
         if (Config.AffixesEnabled && IsElite(creature))
+        {
+            UpdateEliteClones(creature);
             UpdateEliteCombatAffixes(creature, diff);
+        }
     }
 
     void OnCreatureRemoveWorld(Creature* creature) override
@@ -943,7 +1072,8 @@ class DiabloElitesUnitScript final : public UnitScript
 {
 public:
     DiabloElitesUnitScript()
-        : UnitScript("DiabloElitesUnitScript", true, {UNITHOOK_ON_DAMAGE, UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK, UNITHOOK_ON_UNIT_DEATH}) { }
+        : UnitScript("DiabloElitesUnitScript", true, {UNITHOOK_ON_DAMAGE, UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK, UNITHOOK_ON_UNIT_DEATH,
+            UNITHOOK_ON_UNIT_ENTER_EVADE_MODE}) { }
 
     void OnDamage(Unit* attacker, Unit* /*victim*/, uint32& damage) override
     {
@@ -951,14 +1081,9 @@ public:
             return;
 
         Creature* creature = attacker->ToCreature();
-        if (creature->IsSummon())
+        if (creature->CustomData.Get<DataMap::Base>(CloneMarkerKey))
             damage = MultiplyAndClamp(damage, 0.5f);
-        CreatureStatAffix statAffix = GetCreatureStatAffix(creature);
-        float damagePct = 0.0f;
-        if (statAffix == CreatureStatAffix::Fortified)
-            damagePct = Config.FortifiedDamagePct;
-        else if (statAffix == CreatureStatAffix::Tyrannical)
-            damagePct = Config.TyrannicalDamagePct;
+        float const damagePct = GetStatBonusPct(creature).second;
 
         if (damagePct > 0.0f)
             damage = MultiplyAndClamp(damage, 1.0f + damagePct / 100.0f);
@@ -984,6 +1109,17 @@ public:
         Creature* creature = unit->ToCreature();
         if (IsElite(creature))
             HandleEliteDeath(creature);
+    }
+
+    void OnUnitEnterEvadeMode(Unit* unit, uint8 /*evadeReason*/) override
+    {
+        if (!Config.Enabled || !unit || !unit->IsCreature())
+            return;
+
+        Creature* creature = unit->ToCreature();
+        ResetBolstering(creature);
+        if (IsElite(creature))
+            creature->CustomData.GetDefault<EliteCreatureState>(EliteStateKey)->CloneCheckPending = true;
     }
 
     void ModifyPeriodicDamageAurasTick(Unit* /*target*/, Unit* attacker, uint32& damage, SpellInfo const* spellInfo) override
@@ -1064,41 +1200,69 @@ public:
     }
 };
 
-class DiabloElitesLootChanceScript final : public GlobalScript
+bool CanAnyoneSeeLoot(Player const* owner, LootItem const& item, ObjectGuid source)
+{
+    Group const* group = owner->GetGroup();
+    if (!group)
+        return item.AllowedForPlayer(owner, source);
+
+    for (GroupReference const* itr = group->GetFirstMember(); itr != nullptr; itr = itr->next())
+        if (Player const* member = itr->GetSource())
+            if (item.AllowedForPlayer(member, source))
+                return true;
+
+    return false;
+}
+
+// Rolls the creature loot table again and keeps only the green, blue and purple items. Drop chances
+// are left untouched, so the relative odds between items stay those of the database.
+class DiabloElitesBonusLootScript final : public MiscScript
 {
 public:
-    DiabloElitesLootChanceScript() : GlobalScript("DiabloElitesLootChanceScript", {GLOBALHOOK_ON_ITEM_ROLL}) { }
+    DiabloElitesBonusLootScript()
+        : MiscScript("DiabloElitesBonusLootScript", {MISCHOOK_ON_AFTER_LOOT_TEMPLATE_PROCESS}) { }
 
-    bool OnItemRoll(Player const* player, LootStoreItem const* lootItem, float& chance, Loot& loot,
-        LootStore const& store) override
+    void OnAfterLootTemplateProcess(Loot* loot, LootTemplate const* tab, LootStore const& store, Player* lootOwner,
+        bool personal, bool /*noEmptyError*/, uint16 lootMode) override
     {
-        if (!Config.Enabled || !player || !lootItem || !loot.sourceWorldObjectGUID)
-            return true;
+        if (!Config.Enabled || Config.BonusQualityLootPct <= 0.0f || !loot || !tab || !lootOwner
+            || &store != &LootTemplates_Creature)
+            return;
 
-        // Autorise les tables de créatures ET les tables de référence (où se trouvent les objets rares)
-        if (&store != &LootTemplates_Creature && &store != &LootTemplates_Reference)
-            return true;
+        if (!IsElite(ObjectAccessor::GetCreature(*lootOwner, loot->sourceWorldObjectGUID)))
+            return;
 
-        Creature* creature = ObjectAccessor::GetCreature(*player, loot.sourceWorldObjectGUID);
-        if (!IsElite(creature))
-            return true;
+        // 100 = one extra roll, 250 = two extra rolls and a 50% chance of a third.
+        uint32 rolls = static_cast<uint32>(Config.BonusQualityLootPct / 100.0f);
+        if (roll_chance_f(Config.BonusQualityLootPct - rolls * 100.0f))
+            ++rolls;
 
-        // Si c'est un appel vers une sous-table d'objets (reference > 0), on booste sa chance d'ouverture
-        if (lootItem->reference > 0)
+        for (uint32 i = 0; i < rolls && loot->items.size() < MAX_NR_LOOT_ITEMS; ++i)
         {
-            chance = std::min(chance * Config.RareEpicChanceMultiplier, 100.0f);
-            return true;
-        }
+            Loot extra;
+            extra.sourceWorldObjectGUID = loot->sourceWorldObjectGUID;
+            extra.lootOwnerGUID = loot->lootOwnerGUID;
+            tab->Process(extra, store, lootMode, lootOwner, 0, true, personal);
 
-        // Booste les objets peu communs (verts), rares (bleus) et épiques (violets)
-        ItemTemplate const* itemTemplate = sObjectMgr->GetItemTemplate(lootItem->itemid);
-        if (itemTemplate && (itemTemplate->Quality == ITEM_QUALITY_UNCOMMON
-            || itemTemplate->Quality == ITEM_QUALITY_RARE || itemTemplate->Quality == ITEM_QUALITY_EPIC))
-        {
-            chance = std::min(chance * Config.RareEpicChanceMultiplier, 100.0f);
-        }
+            for (LootItem& item : extra.items)
+            {
+                if (loot->items.size() >= MAX_NR_LOOT_ITEMS)
+                    break;
 
-        return true;
+                ItemTemplate const* itemTemplate = sObjectMgr->GetItemTemplate(item.itemid);
+                if (!itemTemplate || itemTemplate->Quality < ITEM_QUALITY_UNCOMMON
+                    || itemTemplate->Quality > ITEM_QUALITY_EPIC)
+                    continue;
+
+                item.itemIndex = loot->items.size();
+                loot->items.push_back(item);
+
+                // Same counting rule as Loot::AddItem.
+                if (item.conditions.empty() && !itemTemplate->HasFlag(ITEM_FLAG_MULTI_DROP)
+                    && CanAnyoneSeeLoot(lootOwner, item, loot->sourceWorldObjectGUID))
+                    ++loot->unlootedCount;
+            }
+        }
     }
 };
 
@@ -1110,5 +1274,5 @@ void AddSC_diablo_elites()
     new DiabloElitesCreatureScript();
     new DiabloElitesUnitScript();
     new DiabloElitesPlayerScript();
-    new DiabloElitesLootChanceScript();
+    new DiabloElitesBonusLootScript();
 }

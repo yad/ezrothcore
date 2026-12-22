@@ -23,14 +23,15 @@ DiabloElites.ExperienceMultiplier = 10.0
 # Default: 10.0
 DiabloElites.GoldMultiplier = 10.0
 
-# Normal creature loot only. Green (uncommon), rare, and epic drop chances are multiplied by this value, capped at 100%.
-# Item stack counts are unchanged; quest loot, skinning, and pickpocket loot are unaffected.
-# Range: 1-100
-# Default: 25.0
-DiabloElites.RareEpicChanceMultiplier = 25.0
+# Extra green, blue and purple items. The creature loot table is rolled again and only items of those
+# qualities are kept. 100 = one extra roll (about twice as many), 500 = five extra rolls, 0 = disabled.
+# Range: 0-5000
+# Default: 100.0
+DiabloElites.BonusQualityLootPct = 100.0
 
 # Fortified/Tyrannical apply only to spawns selected as elites by MinPoolSize and RatioDenominator.
-# Fortified affects non-boss elites; Tyrannical affects bosses.
+# Fortified affects non-boss elites; Tyrannical affects bosses. Tyrannical is also one of the random
+# affixes of non-boss elites, and then stacks with Fortified (+800% health, +400% damage by default).
 # The defaults preserve the former elite multipliers: +400% health is x5, +200% damage is x3.
 # Random affixes are not assigned to boss templates and are suppressed for dungeon bosses at runtime.
 # Out-of-range values are logged and replaced with the option's default.
@@ -52,10 +53,11 @@ DiabloElites.Affixes.TyrannicalDamagePct = 200.0
 # Out-of-range values are logged and replaced with the option's default.
 DiabloElites.Affixes.Enable = 1
 # Number of different affixes assigned to each elite.
-# Range: 1-6
+# Range: 1-7
 # Default: 1
 DiabloElites.Affixes.PerElite = 1
-# Multiple Enemies: chance for an affixed elite to spawn one extra copy.
+# Multiple Enemies: chance for an affixed elite to spawn 3 smaller copies (scale 1.5). Missing copies
+# are summoned again after a respawn or an evade.
 # Copies receive no affixes, loot, or kill rewards.
 # Range: 0-100
 # Default: 100.0
@@ -102,7 +104,8 @@ DiabloElites.Affixes.BurstingMaxStacks = 6
 # Default: 40.0
 DiabloElites.Affixes.BurstingRadius = 40.0
 
-# Bolstering: a slain elite empowers nearby selected normal-rank elites.
+# Bolstering: a slain elite empowers nearby selected normal-rank elites. Stacks are removed on evade,
+# or after 30 seconds out of combat.
 # Range: 0-100
 # Default: 20.0
 DiabloElites.Affixes.BolsteringHealthPct = 20.0

@@ -7,21 +7,22 @@ and template entry. Groups below `DiabloElites.MinPoolSize` are ignored; each re
 Elite state is kept in memory and is rerolled at the next startup. The module does not write to or alter the database.
 Elite selection is limited to normal-rank creatures without NPC flags.
 
-Only spawns selected as elites by the pool-size and ratio roll receive affixes. Fortified and Tyrannical replace the
-previous custom health/damage multipliers: Fortified affects selected non-boss elites, while Tyrannical affects selected
-bosses. Defaults are +400% health and +200% damage (equivalent to the former ×5 and ×3). Random affixes are not
-assigned to boss templates and are suppressed at runtime for dungeon bosses as well. Selected elites additionally
-receive the configured size and XP multipliers. Their normal creature loot favors green (uncommon), rare, and epic items
-by increasing their drop chances, while item stack counts remain unchanged. Quest loot, skinning, and pickpocket loot
-are unaffected.
+Only spawns selected as elites by the pool-size and ratio roll receive affixes. Fortified applies to selected
+non-boss elites and Tyrannical to selected bosses. Tyrannical is also one of the random affixes of non-boss elites,
+with the same odds as the others, and then stacks with Fortified. Defaults for each are +400% health and +200% damage.
+Random affixes are not assigned to boss templates and are suppressed at runtime for dungeon bosses as well. Selected
+elites additionally receive the configured size and XP multipliers. When their creature loot is generated, the loot
+table is rolled again and only green, blue and purple items are kept (`DiabloElites.BonusQualityLootPct`). Quest loot,
+skinning, and pickpocket loot are unaffected.
 
 Each eligible non-boss elite is assigned a random, non-repeating affix set at startup. By default, it gets one of
-Multiple Enemies, Enrage, Entangling Roots, Sanguine, Bursting, or Bolstering. Multiple Enemies creates one copy by
-default; the copy keeps the elite's size but receives no affixes or rewards. Enrage and Entangling Roots use existing
-WotLK spells; Sanguine creates a 12-second area that damages players and heals nearby selected elites; Bursting applies
-a stacking damage effect to players within 40 yards when the elite dies; Bolstering empowers nearby selected elites
-when the elite dies. Affix count and effect values can be changed in the module configuration. The selected affixes
-remain fixed until the next server restart. Runtime state is in memory only, and the module makes no database changes.
+Multiple Enemies, Enrage, Entangling Roots, Sanguine, Bursting, Bolstering, or Tyrannical. Multiple Enemies creates
+three smaller copies (scale 1.5) that receive no affixes or rewards; missing copies are summoned again after a respawn
+or an evade. Enrage and Entangling Roots use existing WotLK spells; Sanguine creates a 12-second area that damages
+players and heals nearby selected elites; Bursting applies a stacking damage effect to players within 40 yards when
+the elite dies; Bolstering empowers nearby selected elites when the elite dies, until they evade or stay out of combat
+for 30 seconds. Affix count and effect values can be changed in the module configuration. The selected affixes remain
+fixed until the next server restart. Runtime state is in memory only, and the module makes no database changes.
 
 The module is enabled by default. Set `DiabloElites.Enable = 0` in its configuration file to disable it. Restart the
 server to apply configuration changes.
