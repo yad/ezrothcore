@@ -254,8 +254,16 @@ bool IsHostileToBothFactions(CreatureTemplate const* creatureTemplate)
     if (!factionTemplate)
         return false;
 
-    return factionTemplate->IsHostileToAlliancePlayers()
-        && factionTemplate->IsHostileToHordePlayers();
+    // Generic PLAYER mask: hostile to both factions.
+    bool const hostileToAlliance =
+        factionTemplate->IsHostileToPlayers()
+        || factionTemplate->IsHostileToAlliancePlayers();
+
+    bool const hostileToHorde =
+        factionTemplate->IsHostileToPlayers()
+        || factionTemplate->IsHostileToHordePlayers();
+
+    return hostileToAlliance && hostileToHorde;
 }
 
 CreatureStatAffix GetCreatureStatAffix(Creature const* creature)
